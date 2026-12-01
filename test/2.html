@@ -1,43 +1,39 @@
 <!DOCTYPE html>
-<html lang="pl">
+<html lang="en">
 
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>1000cv</title>
+  <title>1000cv | The Job Market Investigation</title>
+  <meta name="description" content="A personal analysis of 1,027 job applications, tested against the claim that the job market is broken.">
+
+  <script>document.documentElement.classList.add("js");</script>
 
   <style>
-    /* ============================================
-       ZMIENNE (kolory) - tu zmieniasz wygląd
-       ============================================ */
+    /* ============ KOLORY ============ */
     :root {
       --bg: #010a03;
       --green: #00ff41;
       --dim: #0f6b27;
       --ink: #c2ffd2;
+      --red: #ff4d4d;
       color-scheme: dark;
     }
 
-    /* ============================================
-       PODSTAWY
-       ============================================ */
-    * {
-      box-sizing: border-box;
-    }
-
-    html {
-      background: var(--bg);
-    }
+    /* ============ PODSTAWY ============ */
+    * { box-sizing: border-box; }
+    html { background: var(--bg); scroll-behavior: smooth; }
 
     body {
       margin: 0;
       background: transparent;
       color: var(--ink);
       font-family: ui-monospace, "Cascadia Mono", "SF Mono", Menlo, Consolas, monospace;
-      line-height: 1.6;
+      line-height: 1.65;
     }
 
-    /* Deszcz znaków: płótno na całym ekranie, pod całą treścią */
+    a { color: var(--green); }
+
     #rain {
       position: fixed;
       inset: 0;
@@ -47,41 +43,7 @@
       background: var(--bg);
     }
 
-    /* ============================================
-       NAGŁÓWEK I MENU
-       ============================================ */
-    header {
-      position: fixed;
-      top: 0;
-      left: 0;
-      right: 0;
-      z-index: 5;
-      display: flex;
-      justify-content: space-between;
-      gap: 1rem;
-      padding: calc(env(safe-area-inset-top, 0px) + 0.8rem) 1.2rem 0.8rem;
-      background: linear-gradient(var(--bg), transparent);
-    }
-
-    header a {
-      color: var(--green);
-      text-decoration: none;
-    }
-
-    header a:hover,
-    header a:focus-visible {
-      text-decoration: underline;
-      outline: none;
-    }
-
-    nav {
-      display: flex;
-      gap: 1.2rem;
-    }
-
-    /* ============================================
-       EKRAN STARTOWY (hero)
-       ============================================ */
+    /* ============ HERO ============ */
     .hero {
       min-height: 100vh;
       display: grid;
@@ -90,23 +52,8 @@
       padding: 6rem 1.2rem 3rem;
     }
 
-    /* ZMIANA: zawartość ekranu startowego jest ukryta,
-       pojawia się po 2 sekundach (klasa "show" dodawana w JavaScript) */
-    .hero-content {
-      opacity: 0;
-      transition: opacity 1.4s ease;
-    }
-
-    .hero-content.show {
-      opacity: 1;
-    }
-
-    .hero .subtitle {
-    font-size: clamp(1.2rem, 3vw, 2rem);
-    font-weight: bold;
-    letter-spacing: 0.12em;
-    color: var(--green);
-    }
+    .js .hero-content { opacity: 0; transition: opacity 1.4s ease; }
+    .js .hero-content.show { opacity: 1; }
 
     .hero h1 {
       margin: 0;
@@ -116,37 +63,21 @@
       text-shadow: 0 0 18px rgba(0, 255, 65, 0.55);
     }
 
-    .hero p {
-      margin: 1rem 0 0;
-      color: var(--ink);
+    .hero .subtitle {
+      font-size: clamp(1.1rem, 3vw, 2rem);
+      font-weight: bold;
+      letter-spacing: 0.12em;
+      color: var(--green);
     }
 
-    /* Napis "przewijaj" z migającym kursorem */
-    .hint {
-      margin-top: 3rem;
-      color: var(--dim);
-    }
+    .hero p { margin: 1rem 0 0; }
 
-    .hint::after {
-      content: "_";
-      animation: blink 1s steps(1) infinite;
-    }
+    .hint { margin-top: 3rem; color: var(--dim); }
+    .hint::after { content: "_"; animation: blink 1s steps(1) infinite; }
+    @keyframes blink { 50% { opacity: 0; } }
 
-    @keyframes blink {
-      50% {
-        opacity: 0;
-      }
-    }
-
-    /* ============================================
-       SEKCJE Z TEKSTEM ODSŁANIANYM PRZY SCROLLU
-       .stage = wysoka sekcja (daje miejsce na przewijanie)
-       .pin   = ekran przyklejony na środku, gdy przewijasz
-       ============================================ */
-    .stage {
-      height: 320vh;
-      position: relative;
-    }
+    /* ============ SEKCJE Z ODSŁANIANYM NAGŁÓWKIEM ============ */
+    .stage { height: 200vh; position: relative; }
 
     .pin {
       position: sticky;
@@ -161,45 +92,135 @@
       margin: 0;
       text-align: center;
       font-weight: 700;
-      font-size: clamp(2rem, 9vw, 6rem);
+      font-size: clamp(1.8rem, 7vw, 4.5rem);
       letter-spacing: 0.06em;
       color: var(--green);
       text-shadow: 0 0 16px rgba(0, 255, 65, 0.5);
       overflow-wrap: anywhere;
     }
 
-    /* Każda litera jest osobnym <span>: domyślnie ukryta, klasa "on" ją pokazuje */
-    .reveal span {
-      opacity: 0;
-      transition: opacity 0.12s;
-    }
-
-    .reveal span.on {
-      opacity: 1;
-    }
+    .reveal span { opacity: 0; transition: opacity 0.12s; }
+    .reveal span.on { opacity: 1; }
 
     .caption {
       text-align: center;
-      color: var(--ink);
       margin: 1.2rem auto 0;
-      max-width: 52ch;
+      max-width: 46ch;
       min-height: 3.2em;
     }
 
-    /* Ramka na wykres lub screenshot */
-    .slot {
-      width: min(92vw, 760px);
-      aspect-ratio: 16 / 9;
+    /* ============ PANELE Z TREŚCIĄ ============ */
+    .panel {
+      max-width: 62rem;
+      margin: 0 auto 6rem;
+      padding: clamp(1.2rem, 4vw, 2.5rem);
+      background: rgba(1, 10, 3, 0.86);
       border: 1px solid var(--dim);
-      display: grid;
-      place-items: center;
-      color: var(--dim);
-      background: rgba(1, 10, 3, 0.75);
     }
 
-    /* ============================================
-       STOPKA
-       ============================================ */
+    .js .panel { opacity: 0; transform: translateY(24px); transition: opacity 0.9s ease, transform 0.9s ease; }
+    .js .panel.in { opacity: 1; transform: none; }
+
+    .panel h2, .panel h3 { color: var(--green); margin: 0 0 0.8rem; }
+    .panel h2 { font-size: clamp(1.3rem, 3.5vw, 2rem); }
+    .panel h3 { font-size: 1.1rem; margin-top: 1.8rem; }
+    .panel p { margin: 0 0 1rem; max-width: 70ch; }
+    .panel ul { margin: 0 0 1rem; padding-left: 1.2rem; max-width: 70ch; }
+    .panel li { margin-bottom: 0.6rem; }
+
+    .lead { font-size: 1.15rem; color: var(--green); }
+    .small { color: var(--dim); font-size: 0.9rem; }
+
+    /* ============ ZNACZNIKI DOWODÓW ============ */
+    .tag {
+      display: inline-block;
+      padding: 0 0.45em;
+      margin-right: 0.4em;
+      font-size: 0.78rem;
+      letter-spacing: 0.06em;
+      border: 1px solid var(--green);
+      color: var(--green);
+      white-space: nowrap;
+    }
+
+    .tag.observed { border-style: dashed; color: var(--ink); border-color: var(--ink); }
+    .tag.hypothesis { border-style: dotted; color: var(--dim); border-color: var(--dim); }
+
+    .legend { display: flex; flex-wrap: wrap; gap: 0.6rem 1.4rem; margin: 1rem 0 1.5rem; font-size: 0.9rem; }
+
+    /* ============ KPI ============ */
+    .kpis {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+      gap: 0.8rem;
+      margin-top: 1.5rem;
+    }
+
+    .kpi { border: 1px solid var(--dim); padding: 0.8rem 1rem; }
+    .kpi b { display: block; font-size: clamp(1.6rem, 4vw, 2.3rem); color: var(--ink); line-height: 1.2; }
+    .kpi.zero b { color: var(--red); }
+    .kpi span { font-size: 0.85rem; color: var(--dim); }
+
+    /* ============ DWA RODZAJE CISZY ============ */
+    .two {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+      gap: 0.8rem;
+      margin: 1rem 0 1.5rem;
+    }
+
+    .two div { border: 1px solid var(--dim); padding: 1rem; }
+    .two b { display: block; color: var(--green); }
+    .two .num { font-size: 2rem; color: var(--ink); }
+
+    /* ============ SCREENSHOTY ============ */
+    figure { margin: 1.5rem 0; }
+
+    .zoom {
+      display: block;
+      width: 100%;
+      padding: 0;
+      background: none;
+      border: 1px solid var(--dim);
+      cursor: zoom-in;
+    }
+
+    .zoom:focus-visible { outline: 2px solid var(--green); outline-offset: 3px; }
+    .zoom img { display: block; width: 100%; height: auto; }
+
+    figcaption { margin-top: 0.6rem; font-size: 0.9rem; color: var(--dim); }
+
+    .ph {
+      display: none;
+      aspect-ratio: 16 / 9;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 1rem;
+      color: var(--dim);
+      border: 1px dashed var(--dim);
+    }
+
+    .missing .zoom { display: none; }
+    .missing .ph { display: flex; }
+
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 20;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      background: rgba(0, 0, 0, 0.94);
+      cursor: zoom-out;
+      overflow: auto;
+    }
+
+    .lightbox.open { display: flex; }
+    .lightbox img { max-width: none; width: min(1400px, 200vw); height: auto; }
+
+    /* ============ STOPKA ============ */
     footer {
       padding: 4rem 1.2rem calc(env(safe-area-inset-bottom, 0px) + 3rem);
       text-align: center;
@@ -207,57 +228,28 @@
       background: var(--bg);
     }
 
-    /* ============================================
-       DLA OSÓB Z WYŁĄCZONĄ ANIMACJĄ (reduce motion)
-       ============================================ */
+    footer p { margin: 0.5rem 0; }
+
+    /* ============ REDUCE MOTION ============ */
     @media (prefers-reduced-motion: reduce) {
-      .hero-content {
-        opacity: 1;
-        transition: none;
-      }
-
-      .reveal span {
-        opacity: 1;
-        transition: none;
-      }
-
-      .hint::after {
-        animation: none;
-      }
-
-      .stage {
-        height: auto;
-      }
-
-      .pin {
-        position: static;
-        height: auto;
-        padding: 4rem 1.2rem;
-      }
+      html { scroll-behavior: auto; }
+      .js .hero-content, .js .panel { opacity: 1; transform: none; transition: none; }
+      .reveal span { opacity: 1; transition: none; }
+      .hint::after { animation: none; }
+      .stage { height: auto; }
+      .pin { position: static; height: auto; padding: 4rem 1.2rem 2rem; }
     }
   </style>
-
-  <!-- ZMIANA: bez JavaScriptu pokaż zawartość od razu -->
-  <noscript>
-    <style>
-      .hero-content {
-        opacity: 1;
-      }
-    </style>
-  </noscript>
 </head>
 
 
 <body>
 
-  <!-- Tło: deszcz znaków rysowany w JavaScript -->
   <canvas id="rain" aria-hidden="true"></canvas>
-
-
 
   <main>
 
-    <!-- Ekran startowy -->
+    <!-- HERO -->
     <section class="hero">
       <div class="hero-content" id="heroContent">
         <h1>1000cv</h1>
@@ -267,196 +259,371 @@
       </div>
     </section>
 
-    <!-- Sekcja 1: tekst z data-text pojawia się literka po literce -->
-    <section class="stage" data-text="AH TEN ANDY">
+    <!-- SYGNAŁ -->
+    <section class="stage" data-text="SIGNAL RECEIVED">
       <div class="pin">
         <div>
-          <h2 class="reveal" aria-label="AH TEN ANDY"></h2>
-
-          <p class="caption">
-            We’ve received another signal from the Matrix.
-          </p>
+          <h2 class="reveal">SIGNAL RECEIVED</h2>
+          <p class="caption">The signal says the job market is broken. I didn’t come up with it. I’m testing it.</p>
         </div>
       </div>
     </section>
 
-    <!-- Sekcja 2: tekst plus miejsce na wykres -->
-    <section class="stage" data-text="TU BEDA RAPORCIKI">
+    <!-- THE TEST -->
+    <section class="panel" aria-labelledby="test-h">
+      <h2 id="test-h">The Test</h2>
+      <p class="lead">One claim. 1,027 applications. One logged outcome each.</p>
+      <p>
+        Between December 2025 and September 2026 I applied for 1,027 data roles. Every application was logged:
+        source, role, employer type, outcome and the furthest stage reached. Roles followed fixed filters
+        (remote work, no live-coding stage, a minimum hourly rate). This is one candidate’s structured sample,
+        not a picture of the whole market.
+      </p>
+      <p>
+        The log is closed. My last application was sent almost two months before this page went up, so every
+        status below is as of the day the file was closed.
+      </p>
+
+      <div class="legend">
+        <span><span class="tag">MEASURED</span>counted in the report</span>
+        <span><span class="tag observed">OBSERVED</span>my experience, not counted</span>
+        <span><span class="tag hypothesis">HYPOTHESIS</span>my interpretation, not verified</span>
+      </div>
+
+      <div class="kpis">
+        <div class="kpi"><b>1,027</b><span>applications sent</span></div>
+        <div class="kpi zero"><b>0</b><span>job offers</span></div>
+        <div class="kpi"><b>25.4%</b><span>received any reply</span></div>
+        <div class="kpi"><b>47</b><span>invitations (4.6% of applications)</span></div>
+        <div class="kpi"><b>26 / 47</b><span>ghosted after contact (55.3%)</span></div>
+      </div>
+    </section>
+
+    <!-- ROZDZIAŁ I -->
+    <section class="stage" data-text="I · THE OVERVIEW">
       <div class="pin">
         <div>
-          <h2 class="reveal" aria-label="CO POKAZUJĄ DANE"></h2>
-
-          <div class="slot" style="margin-top: 1.5rem;">
-            tu wykres lub screenshot
-          </div>
+          <h2 class="reveal">I · THE OVERVIEW</h2>
+          <p class="caption">Zero offers. Three in four applications never got an answer.</p>
         </div>
       </div>
+    </section>
+
+    <section class="panel" aria-label="The Overview">
+      <figure id="fig-overview">
+        <button class="zoom" type="button" aria-label="Enlarge the Overview report page">
+          <img src="img/overview.png" alt="Power BI report page Overview: applications per quarter, invitation rate per quarter and recruitment outcome per quarter" loading="lazy"
+               onerror="this.closest('figure').classList.add('missing')">
+        </button>
+        <div class="ph">Screenshot placeholder: add img/overview.png</div>
+        <figcaption>Volume, invitation rate and outcome of every application, by quarter.</figcaption>
+      </figure>
+
+      <ul>
+        <li><span class="tag">MEASURED</span>Silence is the most common outcome in every quarter: “no response” ranges from 67.1% to 78.2%.</li>
+        <li><span class="tag">MEASURED</span>Volume peaked in Q2 2026 (511 applications). The invitation rate peaked earlier, in Q1 (7.5%), and was 3.5% in Q2.</li>
+        <li><span class="tag">MEASURED</span>Q4 2025 covers December only, so its quarter is not comparable in size.</li>
+      </ul>
+      <p>The obvious suspect is the CV. Chapter IV looks at what the evidence says about that.</p>
+    </section>
+
+    <!-- ROZDZIAŁ II -->
+    <section class="stage" data-text="II · THE PROCESS">
+      <div class="pin">
+        <div>
+          <h2 class="reveal">II · THE PROCESS</h2>
+          <p class="caption">Where applications stop. And two different kinds of silence.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" aria-label="The Process">
+      <div class="two">
+        <div>
+          <b>NO RESPONSE</b>
+          <span class="num">766</span>
+          <p class="small">The application was never answered (74.6% of all applications).</p>
+        </div>
+        <div>
+          <b>GHOSTED</b>
+          <span class="num">26</span>
+          <p class="small">The employer made contact or invited me, then stayed silent for 21+ days.</p>
+        </div>
+      </div>
+      <p class="small">No response is never counted as ghosting. Different groups, different denominators.</p>
+
+      <figure id="fig-process">
+        <button class="zoom" type="button" aria-label="Enlarge the Process report page">
+          <img src="img/process.png" alt="Power BI report page Process: where applications ended, how responses were closed, invited cases and cases that reached Stage 2 and beyond" loading="lazy"
+               onerror="this.closest('figure').classList.add('missing')">
+        </button>
+        <div class="ph">Screenshot placeholder: add img/process.png</div>
+        <figcaption>Where applications ended, how replies were closed, and how invited cases ended.</figcaption>
+      </figure>
+
+      <ul>
+        <li><span class="tag">MEASURED</span>Of the 26 ghosted cases, 18 went silent after the invitation but before a first interview, and 8 after it. All 26 had an invitation.</li>
+        <li><span class="tag">MEASURED</span>Most replies were closures without an invitation. The largest groups: “another candidate selected” (165) and postings that had already expired (48).</li>
+        <li><span class="tag">MEASURED</span>Five cases reached Stage 2 or beyond: three rejections, one on hold, one withdrawn by me. The log records my own misses too.</li>
+      </ul>
+
+      <h3>Reading the funnel</h3>
+      <p>
+        <span class="tag">MEASURED</span>Stage 1 means a real recruitment interview: an HR call on camera, or a phone call of about
+        30 minutes. Quick phone calls, short screenings, emails and scheduling contacts do not count.
+      </p>
+      <p>
+        <span class="tag">MEASURED</span>Invitations and stages are two different counts. Invitations (47) are a flag in the log. The stage chart
+        counts applications by the furthest stage reached. One record reached Stage 1 without the invitation flag
+        and is currently on hold, so the stage view shows 19 cases at Stage 1 where the invitation view shows 18.
+        Both are left exactly as logged.
+      </p>
+      <p>
+        <span class="tag observed">OBSERVED</span>Not in the dataset: how the first interviews went. See Chapter IV.
+      </p>
+    </section>
+
+    <!-- ROZDZIAŁ III -->
+    <section class="stage" data-text="III · THE SEGMENTS">
+      <div class="pin">
+        <div>
+          <h2 class="reveal">III · THE SEGMENTS</h2>
+          <p class="caption">Does the silence depend on where, what or who?</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" aria-label="The Segments">
+      <figure id="fig-segments">
+        <button class="zoom" type="button" aria-label="Enlarge the Segments report page">
+          <img src="img/segments.png" alt="Power BI report page Segments: silence by job category, company type, website and position, with 95% confidence intervals" loading="lazy"
+               onerror="this.closest('figure').classList.add('missing')">
+        </button>
+        <div class="ph">Screenshot placeholder: add img/segments.png</div>
+        <figcaption>Silence by job category, employer type, website and position, with 95% confidence intervals.</figcaption>
+      </figure>
+
+      <ul>
+        <li><span class="tag">MEASURED</span>No-response rates stay in a narrow band: 73.1% to 77.8% across job categories, 73.5% to 75.1% across employer types.</li>
+        <li><span class="tag">MEASURED</span>Invitation rates differ (Data &amp; BI 5.4%, Data Engineering 4.0%, Business Analysis 2.8%), but the 95% confidence intervals overlap heavily.</li>
+        <li><span class="tag">MEASURED</span>Where counts stand out: 19 of the 26 ghosted cases came from LinkedIn. Agencies went silent in 13 of 17 invitations, direct employers in 13 of 30.</li>
+      </ul>
+      <p class="small">
+        Ghosting rates in these tables are shares of the 47 invitations, not of all 1,027 applications.
+        With counts this small, treat segment differences as leads, not conclusions.
+      </p>
+    </section>
+
+    <!-- ROZDZIAŁ IV -->
+    <section class="stage" data-text="IV · FIELD NOTES">
+      <div class="pin">
+        <div>
+          <h2 class="reveal">IV · FIELD NOTES</h2>
+          <p class="caption">What the report can’t score: the CV and the first call.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" aria-label="Field notes">
+      <h3>The CV</h3>
+      <p>
+        <span class="tag observed">OBSERVED</span>The report does not measure CV quality. What I have is what recruiters told me, and often they spoke
+        well of it. One recently said my experience was described clearly enough that he didn’t need to ask more
+        and could pass my profile on. He asked whether I wanted to add anything. I didn’t, and I was invited to
+        the second stage anyway.
+      </p>
+      <p>
+        That weakens the idea that the CV alone explains the missing offers. It does not prove the CV was never a
+        problem. These recruiters had already agreed to talk to me, so their view says little about the 766
+        applications that never got a reply, where I can’t tell whether anyone opened the CV.
+      </p>
+
+      <h3>The first call</h3>
+      <p>
+        <span class="tag observed">OBSERVED</span>Not counted, only noticed. Some first calls were open: the recruiter was interested in my experience,
+        asked how I was doing and explained the company and its culture. In my experience those mostly led to an
+        invitation to the next stage. Others were short, around 15 minutes at most: requirements checked, call
+        closed fast. I read those as lower interest in my candidacy.
+      </p>
+      <p>
+        <span class="tag hypothesis">HYPOTHESIS</span>The process may have been a formality, the role may have been earmarked for someone else, or the
+        company may not have had a pressing need to hire. Other readings are possible, such as a recruiter’s workload
+        or differences between agency and in-house calls. I can’t verify any of them.
+      </p>
+      <p class="small">The log has no field for call length or tone, so this can’t be tested against the report.</p>
+    </section>
+
+    <!-- JAK CZYTAĆ -->
+    <section class="panel" aria-labelledby="read-h">
+      <h2 id="read-h">How to read this</h2>
+      <p>
+        Two kinds of silence are counted separately. No response means the application never got a reply.
+        Ghosted means 21+ days of silence after the employer made contact or invited me, as of the day the
+        log was closed. Ghosting rates in the segment tables are shares of the 47 invitations.
+      </p>
+      <p>
+        <span class="tag">MEASURED</span>The data shows how far applications went, where processes stopped and how the silence splits.
+        The numbers are consistent with the signal. They do not explain it.
+      </p>
+      <p>What the data can’t show:</p>
+      <ul>
+        <li>whether the missing offers come from the state of the market, my profile or my role filters (remote, no live coding, minimum rate);</li>
+        <li>whether the 766 unanswered applications were read at all;</li>
+        <li>how long each step took, because time is logged per quarter only;</li>
+        <li>how this compares with the wider market: this is one candidate and no baseline.</li>
+      </ul>
+      <p class="small">With 47 invitations and 5 cases at Stage 2 or beyond, differences between segments are indicative only.</p>
+    </section>
+
+    <!-- WNIOSKI -->
+    <section class="panel" aria-labelledby="next-h">
+      <h2 id="next-h">What I see → what could be done</h2>
+      <p class="small">Proposals, not findings.</p>
+      <ul>
+        <li><span class="tag">MEASURED</span>18 of 26 silences came after contact but before a first interview. → One status message at that handoff would close the gap cheaply.</li>
+        <li><span class="tag">MEASURED</span>48 replies referred to postings that had already expired. → Expired postings could be marked or removed.</li>
+        <li><span class="tag observed">OBSERVED</span>First calls differ in depth and tone. → Log call length and format next time, so this can be tested instead of remembered.</li>
+        <li><span class="tag">MEASURED</span>Waiting times can’t be calculated. → Log a date at every stage, which makes a real process-mining timeline possible, and add other candidates’ data as a baseline.</li>
+      </ul>
     </section>
 
   </main>
 
-  <footer>koniec transmisji</footer>
+  <footer>
+    <p>end of transmission</p>
+    <!-- ZAMIEŃ href="#" NA PRAWDZIWY ADRES RAPORTU, gdy będzie gotowy -->
+    <p><a href="#" aria-disabled="true">Interactive report: link coming soon</a></p>
+    <p><a href="mailto:">Contact: add your email here</a></p>
+  </footer>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-label="Enlarged screenshot"><img alt=""></div>
 
 
   <script>
     (function () {
 
-      // Czy użytkownik wyłączył animacje w systemie?
       var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 
-      /* ============================================
-         ZMIANA: POKAZANIE EKRANU STARTOWEGO PO 2 SEKUNDACH
-         Najpierw widać tylko deszcz znaków.
-         Żeby zmienić opóźnienie, zmień liczbę 2000 (w milisekundach).
-         ============================================ */
-
+      /* ---------- HERO pojawia się po 2 sekundach ---------- */
       var HERO_DELAY = 2000;
-
       var heroContent = document.getElementById("heroContent");
 
       if (reduce) {
         heroContent.classList.add("show");
       } else {
-        setTimeout(function () {
-          heroContent.classList.add("show");
-        }, HERO_DELAY);
+        setTimeout(function () { heroContent.classList.add("show"); }, HERO_DELAY);
       }
 
 
-      /* ============================================
-         DESZCZ ZNAKÓW
-         ============================================ */
-
+      /* ---------- DESZCZ ZNAKÓW ---------- */
       var canvas = document.getElementById("rain");
       var ctx = canvas.getContext("2d");
-
-      // Znaki, które spadają
       var chars = "アイウエオカキクケコサシスセソタチツテトナニヌネノ0123456789".split("");
+      var size = 16, cols, drops, last = 0;
 
-      var size = 16;   // rozmiar znaku w px (większy = mniej kolumn = lżej dla telefonu)
-      var cols;        // liczba kolumn
-      var drops;       // pozycja spadającego znaku w każdej kolumnie
-      var last = 0;    // czas ostatniej klatki
-
-
-      // Dopasowanie płótna do okna
       function resize() {
         var dpr = Math.min(window.devicePixelRatio || 1, 2);
-
         canvas.width = innerWidth * dpr;
         canvas.height = innerHeight * dpr;
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-
         cols = Math.ceil(innerWidth / size);
-
-        drops = Array.from({ length: cols }, function () {
-          return Math.random() * -50;
-        });
-
+        drops = Array.from({ length: cols }, function () { return Math.random() * -50; });
         ctx.fillStyle = "#010a03";
         ctx.fillRect(0, 0, innerWidth, innerHeight);
       }
 
-
-      // Rysowanie jednej klatki
       function draw(t) {
-
-        // Rysuj co ok. 55 ms (nie na każdą klatkę przeglądarki)
         if (t - last > 55) {
           last = t;
-
-          // Półprzezroczyste tło zostawia "ogon" za znakami
           ctx.fillStyle = "rgba(1, 10, 3, 0.12)";
           ctx.fillRect(0, 0, innerWidth, innerHeight);
-
           ctx.font = size + "px monospace";
 
           for (var i = 0; i < cols; i++) {
             var y = drops[i] * size;
-
-            // Czasem jasny znak, zwykle zielony
             ctx.fillStyle = Math.random() > 0.96 ? "#d8ffe2" : "#00b82e";
-
-            var randomChar = chars[(Math.random() * chars.length) | 0];
-            ctx.fillText(randomChar, i * size, y);
-
-            // Po dojściu do dołu kolumna losowo zaczyna od góry
-            if (y > innerHeight && Math.random() > 0.975) {
-              drops[i] = 0;
-            }
-
+            ctx.fillText(chars[(Math.random() * chars.length) | 0], i * size, y);
+            if (y > innerHeight && Math.random() > 0.975) { drops[i] = 0; }
             drops[i]++;
           }
         }
-
         requestAnimationFrame(draw);
       }
-
 
       resize();
       addEventListener("resize", resize);
-
-      // Animuj tylko, jeśli użytkownik nie wyłączył ruchu
-      if (!reduce) {
-        requestAnimationFrame(draw);
-      }
+      if (!reduce) { requestAnimationFrame(draw); }
 
 
-      /* ============================================
-         TEKST ODSŁANIANY PRZY PRZEWIJANIU
-         ============================================ */
+      /* ---------- NAGŁÓWKI ODSŁANIANE LITERA PO LITERZE ---------- */
+      var stages = Array.prototype.map.call(document.querySelectorAll(".stage"), function (el) {
+        var heading = el.querySelector(".reveal");
+        var text = el.dataset.text;
 
-      // Dla każdej sekcji .stage: rozbij tekst z data-text na pojedyncze litery
-      var stages = Array.prototype.map.call(
-        document.querySelectorAll(".stage"),
-        function (el) {
-          var text = el.dataset.text;
-          var heading = el.querySelector(".reveal");
+        heading.setAttribute("aria-label", text);
+        heading.textContent = "";
 
-          var spans = text.split("").map(function (ch) {
-            var s = document.createElement("span");
+        var spans = text.split("").map(function (ch) {
+          var s = document.createElement("span");
+          s.setAttribute("aria-hidden", "true");
+          s.textContent = (ch === " ") ? "\u00a0" : ch;
+          heading.appendChild(s);
+          return s;
+        });
 
-            // Zwykła spacja zwinęłaby się, więc używamy twardej
-            s.textContent = (ch === " ") ? "\u00a0" : ch;
+        return { el: el, spans: spans };
+      });
 
-            heading.appendChild(s);
-            return s;
-          });
-
-          return { el: el, spans: spans };
-        }
-      );
-
-
-      // Przy każdym przewinięciu policz, ile liter pokazać
       function update() {
-        if (reduce) {
-          return;
-        }
-
+        if (reduce) { return; }
         var vh = innerHeight;
 
         stages.forEach(function (st) {
           var r = st.el.getBoundingClientRect();
-
-          // Postęp przewijania sekcji: od 0 (początek) do 1 (koniec)
           var p = Math.min(Math.max(-r.top / (r.height - vh), 0), 1);
-
-          // Ile liter ma być widocznych.
-          // Mnożnik 1.5 sprawia, że cały napis jest gotowy przed końcem sekcji.
           var n = Math.round(p * 1.5 * st.spans.length);
-
-          st.spans.forEach(function (s, i) {
-            s.classList.toggle("on", i < n);
-          });
+          st.spans.forEach(function (s, i) { s.classList.toggle("on", i < n); });
         });
       }
-
 
       addEventListener("scroll", update, { passive: true });
       addEventListener("resize", update);
       update();
+
+
+      /* ---------- PANELE WCHODZĄ PŁYNNIE PRZY PRZEWIJANIU ---------- */
+      var panels = document.querySelectorAll(".panel");
+
+      if (reduce || !("IntersectionObserver" in window)) {
+        panels.forEach(function (p) { p.classList.add("in"); });
+      } else {
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (e) {
+            if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+          });
+        }, { threshold: 0.08 });
+
+        panels.forEach(function (p) { io.observe(p); });
+      }
+
+
+      /* ---------- POWIĘKSZANIE SCREENSHOTÓW ---------- */
+      var lightbox = document.getElementById("lightbox");
+      var lightImg = lightbox.querySelector("img");
+
+      document.querySelectorAll(".zoom").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var img = btn.querySelector("img");
+          lightImg.src = img.src;
+          lightImg.alt = img.alt;
+          lightbox.classList.add("open");
+        });
+      });
+
+      function closeLightbox() { lightbox.classList.remove("open"); }
+      lightbox.addEventListener("click", closeLightbox);
+      addEventListener("keydown", function (e) { if (e.key === "Escape") { closeLightbox(); } });
 
     })();
   </script>

@@ -6,6 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>1000CV</title>
 
+  <!-- Podgląd linku (Messenger itp.) -->
   <meta name="description" content="Data Analyst • BI Developer • Data Engineer">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="1000cv.com">
@@ -56,9 +57,12 @@
       letter-spacing: 0.35em;
     }
 
+    /* ZMIANA: tekst zaczyna się niżej, pod napisem 1000CV.
+       Pierwsza wartość w clamp() to minimum, środkowa rośnie z wysokością ekranu
+       (16vh), trzecia to maksimum. Chcesz niżej? Zwiększ je, np. clamp(6rem, 20vh, 12rem). */
     .terminal {
       max-width: 38rem;
-      margin: 3rem 0 0 clamp(0rem, 6vw, 3rem);
+      margin: clamp(5rem, 16vh, 10rem) 0 0 clamp(0rem, 6vw, 3rem);
     }
 
     .status {
@@ -113,13 +117,18 @@
       animation: blink 1s steps(1) infinite;
     }
 
+    /* ZMIANA: kursor znika, gdy pojawia się przycisk (koniec przekazu) */
+    .cursor.done::after {
+      display: none;
+    }
+
     @keyframes blink {
       50% {
         opacity: 0;
       }
     }
 
-    /* ZMIANA: przycisk wyśrodkowany względem całego ekranu */
+    /* Przycisk wyśrodkowany względem całego ekranu */
     .action {
       margin: 2rem auto 0;
       text-align: center;
@@ -381,6 +390,8 @@
         stopDots();
         await sleep(BUTTON_DELAY);
 
+        // ZMIANA: koniec przekazu, kursor znika w momencie pojawienia się przycisku
+        cursor.classList.add("done");
         enter.classList.add("show");
         enter.scrollIntoView({ block: "nearest" });
       }
@@ -400,9 +411,8 @@
           });
         });
 
-        var last = paragraphs[paragraphs.length - 1];
-        last.chars[last.chars.length - 1].after(cursor);
-
+        // ZMIANA: bez animacji też chowamy kursor, bo przycisk jest od razu widoczny
+        cursor.classList.add("done");
         enter.classList.add("show");
       }
 

@@ -5,20 +5,19 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>1000cv | The Job Market Investigation</title>
-  
 
   <meta name="description" content="1000CV.com">
   <meta property="og:type" content="website">
-  <meta property="og:site_name" content="1000CV.com">
+  <meta property="og:site_name" content="1000cv.com">
   <meta property="og:title" content="THE JOB MARKET INVESTIGATION">
-  <meta property="og:description" content="Data Analyst • BI Developer • Data Engineer">
-  <meta property="og:url" content="https://1000cv.com/test/1">
+  <meta property="og:description" content="Data Analytics • Data Engineering">
+  <meta property="og:url" content="https://1000cv.com/">
   <meta property="og:image" content="https://1000cv.com/img/og-image.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="THE JOB MARKET INVESTIGATION">
-  <meta name="twitter:description" content="1000CV.com">
+  <meta name="twitter:description" content="Data Analytics • Data Engineering">
   <meta name="twitter:image" content="https://1000cv.com/img/og-image.png">
 
   <script>document.documentElement.classList.add("js");</script>
@@ -71,6 +70,18 @@
     /* NAGŁÓWKI ODSŁANIANE PRZY SCROLLU */
     .stage { height: 200vh; position: relative; }
     .pin { position: sticky; top: 0; height: 100vh; display: grid; place-items: center; padding: 1.2rem; }
+
+    /* NOWE: linia w stylu terminala nad nagłówkiem rozdziału, np. "> chapter II loaded_" */
+    .term {
+      margin: 0 0 1rem;
+      text-align: center;
+      color: var(--muted);
+      letter-spacing: 0.08em;
+      font-size: clamp(0.85rem, 2.4vw, 1rem);
+    }
+    .term::after { content: "_"; animation: blink 1s steps(1) infinite; }
+    .js .term { opacity: 0; transition: opacity 0.4s ease; }
+    .js .term.on { opacity: 1; }
 
     .reveal {
       margin: 0;
@@ -202,14 +213,75 @@
     }
     .lb-close:focus-visible { outline: 2px solid var(--green); outline-offset: 3px; }
 
-    footer { padding: 4rem 1.2rem calc(env(safe-area-inset-bottom, 0px) + 3rem); text-align: center; color: var(--muted); background: var(--bg); }
+    /* STOPKA (tu kończy się deszcz znaków, tło jest pełne) */
+    footer { padding: 5rem 1.2rem calc(env(safe-area-inset-bottom, 0px) + 3rem); text-align: center; color: var(--muted); background: var(--bg); }
     footer p { margin: 0.5rem 0; }
+
+    /* NOWE: MAKE YOUR CHOICE */
+    .choice { padding: 5rem 0 4rem; }
+    .choice h2 {
+      margin: 0 0 3rem;
+      font-size: clamp(1.8rem, 7vw, 4rem);
+      letter-spacing: 0.08em;
+      color: var(--green);
+      text-shadow: 0 0 16px rgba(0, 255, 65, 0.5);
+    }
+
+    .pills { display: flex; justify-content: center; flex-wrap: wrap; gap: 2.5rem 4rem; }
+
+    .pill-link {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1.4rem;
+      width: 15rem;
+      color: var(--ink);
+      text-decoration: none;
+    }
+    .pill-link:focus-visible { outline: 2px solid var(--green); outline-offset: 10px; }
+
+    .pill {
+      display: block;
+      width: 8.5rem;
+      height: 3.6rem;
+      border-radius: 999px;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .blue .pill {
+      transform: rotate(-8deg);
+      background: linear-gradient(180deg, #8cc4ff 0%, #2f80ff 45%, #0b3a8a 100%);
+      box-shadow: 0 0 18px rgba(47, 128, 255, 0.45), inset 0 3px 6px rgba(255, 255, 255, 0.35), inset 0 -6px 10px rgba(0, 0, 0, 0.35);
+    }
+
+    .red .pill {
+      transform: rotate(8deg);
+      background: linear-gradient(180deg, #ff9a9a 0%, #ff2a2a 45%, #7a0b0b 100%);
+      box-shadow: 0 0 18px rgba(255, 42, 42, 0.45), inset 0 3px 6px rgba(255, 255, 255, 0.35), inset 0 -6px 10px rgba(0, 0, 0, 0.35);
+    }
+
+    .pill-link:hover .pill, .pill-link:focus-visible .pill { transform: scale(1.1) rotate(0deg); }
+    .blue:hover .pill, .blue:focus-visible .pill { box-shadow: 0 0 34px rgba(47, 128, 255, 0.9), inset 0 3px 6px rgba(255, 255, 255, 0.4), inset 0 -6px 10px rgba(0, 0, 0, 0.35); }
+    .red:hover .pill, .red:focus-visible .pill { box-shadow: 0 0 34px rgba(255, 42, 42, 0.9), inset 0 3px 6px rgba(255, 255, 255, 0.4), inset 0 -6px 10px rgba(0, 0, 0, 0.35); }
+
+    /* napis pod pigułką: ukryty do najechania, miejsce zarezerwowane, więc nic się nie przesuwa */
+    .pill-label { min-height: 3.6rem; opacity: 0; transition: opacity 0.3s ease; font-size: 0.95rem; line-height: 1.5; }
+    .pill-label b { display: block; letter-spacing: 0.12em; }
+    .blue .pill-label b { color: #8cc4ff; }
+    .red .pill-label b { color: #ff8a8a; }
+    .pill-link:hover .pill-label, .pill-link:focus-visible .pill-label { opacity: 1; }
+
+    /* ekrany dotykowe nie mają najechania, więc napisy są widoczne od razu */
+    @media (hover: none) { .pill-label { opacity: 1; } }
 
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
       .js .hero-content, .js .panel { opacity: 1; transform: none; transition: none; }
+      .js .term { opacity: 1; transition: none; }
+      .term::after { animation: none; }
       .reveal span { opacity: 1; transition: none; }
       .hint::after { animation: none; }
+      .pill, .pill-label { transition: none; }
       .stage { height: auto; }
       .pin { position: static; height: auto; padding: 4rem 1.2rem 2rem; }
     }
@@ -228,7 +300,7 @@
       <div class="hero-content" id="heroContent">
         <h1>1000cv</h1>
         <p class="subtitle">THE JOB MARKET INVESTIGATION</p>
-        <p>Data Analyst • BI Developer • Data Engineer</p>
+        <p>Data Analytics • Data Engineering</p>
         <p class="hint">scroll to investigate</p>
       </div>
     </section>
@@ -237,6 +309,7 @@
     <section class="stage" data-text="SIGNAL RECEIVED">
       <div class="pin">
         <div>
+          <p class="term" aria-hidden="true">&gt; connection established</p>
           <h2 class="reveal">SIGNAL RECEIVED</h2>
           <p class="caption">Word from the Matrix: the job market is broken. I wanted to see what the numbers would say.</p>
         </div>
@@ -250,7 +323,7 @@
       <p>
         Between December 2025 and September 2026, I applied for 1,027 data jobs and logged each one:
         where I found it, the role, the type of employer, what happened and how far I got. I used the same
-        filters throughout: remote work, no live-coding stage and a minimum hourly rate. 
+        filters throughout: remote work, no live-coding stage and a minimum hourly rate.
 
         This is my job search, not a picture of the entire market.
       </p>
@@ -278,6 +351,7 @@
     <section class="stage" data-text="I · THE OVERVIEW">
       <div class="pin">
         <div>
+          <p class="term" aria-hidden="true">&gt; chapter I loaded</p>
           <h2 class="reveal">I · THE OVERVIEW</h2>
           <p class="caption">First, the scale of it. No offers. Three out of four applications got no reply.</p>
         </div>
@@ -306,6 +380,7 @@
     <section class="stage" data-text="II · THE PROCESS">
       <div class="pin">
         <div>
+          <p class="term" aria-hidden="true">&gt; chapter II loaded</p>
           <h2 class="reveal">II · THE PROCESS</h2>
           <p class="caption">Where applications stop, and why not all silence means the same thing.</p>
         </div>
@@ -325,7 +400,7 @@
           <p class="small">The recruiter made contact or invited me. Then nothing.</p>
         </div>
       </div>
-      <p class="small">One label, two meanings. As an outcome, “no response” means the application never got an answer (766). In the chart of how replies were closed, 
+      <p class="small">One label, two meanings. As an outcome, “no response” means the application never got an answer (766). In the chart of how replies were closed,
       “no response” marks the 26 ghosted cases: the employer made contact, then nobody closed the process. Same words, different groups.</p>
 
       <figure>
@@ -355,6 +430,7 @@
     <section class="stage" data-text="III · THE SEGMENTS">
       <div class="pin">
         <div>
+          <p class="term" aria-hidden="true">&gt; chapter III loaded</p>
           <h2 class="reveal">III · THE SEGMENTS</h2>
           <p class="caption">Does the silence depend on where I applied, what role I went for, or who was hiring?</p>
         </div>
@@ -373,7 +449,7 @@
 
       <ul>
         <li><span class="tag">MEASURED</span>The no-reply rates are very close: 73.1% to 77.8% across job categories, 73.5% to 75.1% across employer types.</li>
-        <li><span class="tag">MEASURED</span>Invitation rates vary more: 5.5% for Data & BI, 4.0% for Data Engineering, 2.8% for Business Analysis. But the confidence intervals overlap a lot, so the gaps aren’t conclusive.</li>
+        <li><span class="tag">MEASURED</span>Invitation rates vary more: 5.5% for Data &amp; BI, 4.0% for Data Engineering, 2.8% for Business Analysis. But the confidence intervals overlap a lot, so the gaps aren’t conclusive.</li>
         <li><span class="tag">MEASURED</span>LinkedIn accounted for 19 of the 26 ghosted cases. The ghosting rate was much higher for agencies (76.5% of invitations) than for direct employers (41.9%).</li>
       </ul>
       <p class="small">
@@ -386,6 +462,7 @@
     <section class="stage" data-text="IV · FIELD NOTES">
       <div class="pin">
         <div>
+          <p class="term" aria-hidden="true">&gt; chapter IV loaded</p>
           <h2 class="reveal">IV · FIELD NOTES</h2>
           <p class="caption">What the numbers can’t tell me: the CV and the first call.</p>
         </div>
@@ -428,8 +505,8 @@
       <p>
         Two kinds of silence, counted separately. No response, as an outcome, means I never heard back
         about the application. Ghosted means the employer got in touch or invited me to talk, then went
-        quiet for 21 days or more. In the chart of how replies were closed, ghosted cases appear under "no
-        response" because nobody closed them. In the segment tables, ghosting is calculated from the 48
+        quiet for 21 days or more. In the chart of how replies were closed, ghosted cases appear under “no
+        response” because nobody closed them. In the segment tables, ghosting is calculated from the 48
         invitations, not from all 1,027 applications.
       </p>
       <p>
@@ -454,7 +531,7 @@
         <li><span class="tag">MEASURED</span>In 18 of the 26 ghosted cases, the silence came after contact but before a first interview. → A short status message at that point would cost an employer almost nothing.</li>
         <li><span class="tag">MEASURED</span>48 replies were about postings that had already expired. → Those postings could be flagged or taken down.</li>
         <li><span class="tag observed">OBSERVED</span>First calls varied in length and tone. → This is a pattern I noticed, not one I can test with my data. It stays an observation.</li>
-        <li><span class="tag">MEASURED</span>Waiting times can’t be calculated. → Next time I'd log two dates per application: when I applied and when Stage 1 happened. That alone would give a real waiting time.</li>
+        <li><span class="tag">MEASURED</span>Waiting times can’t be calculated. → Next time I’d log two dates per application: when I applied and when Stage 1 happened. That alone would give a real waiting time.</li>
       </ul>
     </section>
 
@@ -462,8 +539,25 @@
 
   <footer>
     <p>end of transmission</p>
-    <!-- ZAMIEŃ href="#" NA PRAWDZIWY ADRES RAPORTU -->
-    <p><a href="#" aria-disabled="true">Interactive report: link coming soon</a></p>
+
+    <!-- MAKE YOUR CHOICE -->
+    <section class="choice" aria-labelledby="choice-h">
+      <h2 id="choice-h">MAKE YOUR CHOICE</h2>
+
+      <div class="pills">
+        <a class="pill-link blue" href="/test/test-DA1">
+          <span class="pill" aria-hidden="true"></span>
+          <span class="pill-label"><b>ABOUT ME</b>Data Analyst <br>BI Developer</span>
+        </a>
+
+        <a class="pill-link red" href="/test/test-DE1">
+          <span class="pill" aria-hidden="true"></span>
+          <span class="pill-label"><b>ABOUT ME</b>Data Engineer <br>Analytics Engineer</span>
+        </a>
+      </div>
+    </section>
+
+    <p><a href="/test/test-reports1">Get full reports here</a></p>
     <p><a href="mailto:">Contact: add your email here</a></p>
   </footer>
 
@@ -527,9 +621,10 @@
       addEventListener("resize", resize);
       if (!reduce) { requestAnimationFrame(draw); }
 
-      /* NAGŁÓWKI ODSŁANIANE LITERA PO LITERZE */
+      /* NAGŁÓWKI ODSŁANIANE LITERA PO LITERZE + linia terminala */
       var stages = Array.prototype.map.call(document.querySelectorAll(".stage"), function (el) {
         var heading = el.querySelector(".reveal");
+        var term = el.querySelector(".term");
         var text = el.dataset.text;
 
         heading.setAttribute("aria-label", text);
@@ -543,7 +638,7 @@
           return s;
         });
 
-        return { el: el, spans: spans };
+        return { el: el, spans: spans, term: term };
       });
 
       function update() {
@@ -554,7 +649,11 @@
           var r = st.el.getBoundingClientRect();
           var p = Math.min(Math.max(-r.top / (r.height - vh), 0), 1);
           var n = Math.round(p * 1.5 * st.spans.length);
+
           st.spans.forEach(function (s, i) { s.classList.toggle("on", i < n); });
+
+          // linia "> chapter ... loaded" pojawia się razem z początkiem przewijania sekcji
+          if (st.term) { st.term.classList.toggle("on", p > 0); }
         });
       }
 

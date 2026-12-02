@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>1000cv | The Job Market Investigation</title>
+  
+
+  <meta name="description" content="1000CV.com">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="1000cv.com">
+  <meta property="og:title" content="THE JOB MARKET INVESTIGATION">
+  <meta property="og:description" content="Data Analytics • Data Engineering">
+  <meta property="og:url" content="https://1000cv.com/">
+  <meta property="og:image" content="https://1000cv.com/img/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="THE JOB MARKET INVESTIGATION">
+  <meta name="twitter:description" content="Data Analytics • Data Engineering">
+  <meta name="twitter:image" content="https://1000cv.com/img/og-image.png">
+
+  <script>document.documentElement.classList.add("js");</script>
+
+  <style>
+    :root {
+      --bg: #010a03;
+      --green: #00ff41;
+      --dim: #0f6b27;
+      --muted: #5cc47b;
+      --ink: #c2ffd2;
+      --red: #ff4d4d;
+      color-scheme: dark;
+    }
+
+    * { box-sizing: border-box; }
+    html { background: var(--bg); scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      background: transparent;
+      color: var(--ink);
+      font-family: ui-monospace, "Cascadia Mono", "SF Mono", Menlo, Consolas, monospace;
+      line-height: 1.65;
+    }
+
+    a { color: var(--green); }
+
+    #rain { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; background: var(--bg); }
+
+    /* HERO */
+    .hero { min-height: 100vh; display: grid; place-items: center; text-align: center; padding: 6rem 1.2rem 3rem; }
+    .js .hero-content { opacity: 0; transition: opacity 1.4s ease; }
+    .js .hero-content.show { opacity: 1; }
+
+    .hero h1 {
+      margin: 0;
+      font-size: clamp(2.6rem, 11vw, 7rem);
+      letter-spacing: 0.04em;
+      color: var(--green);
+      text-shadow: 0 0 18px rgba(0, 255, 65, 0.55);
+    }
+
+    .hero .subtitle { font-size: clamp(1.1rem, 3vw, 2rem); font-weight: bold; letter-spacing: 0.12em; color: var(--green); }
+    .hero p { margin: 1rem 0 0; }
+    .hint { margin-top: 3rem; color: var(--muted); }
+    .hint::after { content: "_"; animation: blink 1s steps(1) infinite; }
+    @keyframes blink { 50% { opacity: 0; } }
+
+    /* NAGŁÓWKI ODSŁANIANE PRZY SCROLLU */
+    .stage { height: 200vh; position: relative; }
+    .pin { position: sticky; top: 0; height: 100vh; display: grid; place-items: center; padding: 1.2rem; }
+
+    .reveal {
+      margin: 0;
+      text-align: center;
+      font-weight: 700;
+      font-size: clamp(1.8rem, 7vw, 4.5rem);
+      letter-spacing: 0.06em;
+      color: var(--green);
+      text-shadow: 0 0 16px rgba(0, 255, 65, 0.5);
+      overflow-wrap: anywhere;
+    }
+
+    .reveal span { opacity: 0; transition: opacity 0.12s; }
+    .reveal span.on { opacity: 1; }
+    .caption { text-align: center; margin: 1.2rem auto 0; max-width: 46ch; min-height: 3.2em; }
+
+    /* PANELE */
+    .panel {
+      width: calc(100% - 1.5rem);
+      max-width: 52rem;
+      margin: 0 auto 6rem;
+      padding: clamp(1.2rem, 4vw, 2.5rem);
+      background: rgba(1, 10, 3, 0.94);
+      border: 1px solid var(--dim);
+    }
+
+    /* szerszy panel dla zrzutów raportu */
+    .panel.wide { max-width: 90rem; padding: clamp(0.8rem, 2vw, 1.6rem); }
+
+    .js .panel { opacity: 0; transform: translateY(24px); transition: opacity 0.9s ease, transform 0.9s ease; }
+    .js .panel.in { opacity: 1; transform: none; }
+
+    .panel h2, .panel h3 { color: var(--green); margin: 0 0 0.8rem; }
+    .panel h2 { font-size: clamp(1.3rem, 3.5vw, 2rem); }
+    .panel h3 { font-size: 1.1rem; margin-top: 1.8rem; }
+    .panel p { margin: 0 0 1rem; }
+    .panel ul { margin: 0 0 1rem; padding-left: 1.2rem; }
+
+    /* szerokie panele (zrzuty): tekst w wyśrodkowanej kolumnie */
+    .panel.wide > p,
+    .panel.wide > ul,
+    .panel.wide > h3,
+    .panel.wide > .two {
+      max-width: 72ch;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .panel li { margin-bottom: 0.6rem; }
+    .lead { font-size: 1.15rem; color: var(--green); }
+    .small { color: var(--muted); font-size: 0.9rem; }
+
+    /* ZNACZNIKI */
+    .tag {
+      display: inline-block;
+      padding: 0 0.45em;
+      margin-right: 0.4em;
+      font-size: 0.78rem;
+      letter-spacing: 0.06em;
+      border: 1px solid var(--green);
+      color: var(--green);
+      white-space: nowrap;
+    }
+    .tag.observed { border-style: dashed; color: var(--ink); border-color: var(--ink); }
+    .tag.hypothesis { border-style: dotted; color: var(--muted); border-color: var(--muted); }
+    .legend { display: flex; flex-wrap: wrap; gap: 0.6rem 1.4rem; margin: 1rem 0 1.5rem; font-size: 0.9rem; }
+
+    /* KPI */
+    .kpis { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0.8rem; margin-top: 1.5rem; }
+
+    /* tablet: 3 kafelki w pierwszym rzędzie, 2 szersze w drugim */
+    @media (max-width: 52rem) {
+      .kpis { grid-template-columns: repeat(6, 1fr); }
+      .kpi { grid-column: span 2; }
+      .kpi:nth-child(n+4) { grid-column: span 3; }
+    }
+
+    /* telefon: po dwa, ostatni na całą szerokość */
+    @media (max-width: 34rem) {
+      .kpis { grid-template-columns: repeat(2, 1fr); }
+      .kpi, .kpi:nth-child(n+4) { grid-column: auto; }
+      .kpi:last-child { grid-column: 1 / -1; }
+    }
+    .kpi { border: 1px solid var(--dim); padding: 0.8rem 0.9rem; }
+    .kpi b { display: block; font-size: clamp(1.4rem, 3.4vw, 2rem); color: var(--ink); line-height: 1.2; white-space: nowrap; }
+    .kpi.zero b { color: var(--red); }
+    .kpi span { font-size: 0.85rem; color: var(--muted); }
+
+    /* DWA RODZAJE CISZY */
+    .two { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 0.8rem; margin: 1rem 0 1.5rem; }
+    .two div { border: 1px solid var(--dim); padding: 1rem; }
+    .two b { display: block; color: var(--green); }
+    .two .num { font-size: 2rem; color: var(--ink); }
+
+    /* ZRZUTY */
+    figure { margin: 0 0 1.5rem; }
+    .zoom { display: block; width: 100%; padding: 0; background: none; border: 1px solid var(--dim); cursor: zoom-in; }
+    .zoom:focus-visible { outline: 2px solid var(--green); outline-offset: 3px; }
+    .zoom img { display: block; width: 100%; height: auto; }
+    figcaption { margin-top: 0.6rem; font-size: 0.9rem; color: var(--muted); }
+
+    .ph { display: none; aspect-ratio: 16 / 9; align-items: center; justify-content: center; text-align: center; padding: 1rem; color: var(--muted); border: 1px dashed var(--dim); }
+    .missing .zoom { display: none; }
+    .missing .ph { display: flex; }
+
+    /* LIGHTBOX: margin:auto na obrazie pozwala przewinąć też lewą część na telefonie */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 20;
+      display: none;
+      padding: 3.2rem 1rem 1rem;
+      background: rgba(0, 0, 0, 0.96);
+      overflow: auto;
+      cursor: zoom-out;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img { flex: none; width: max(96vw, 1000px); max-width: none; height: auto; margin: auto; }
+
+    .lb-close {
+      position: fixed;
+      top: calc(env(safe-area-inset-top, 0px) + 0.7rem);
+      right: 1rem;
+      padding: 0.4em 0.9em;
+      font: inherit;
+      color: var(--green);
+      background: #000;
+      border: 1px solid var(--green);
+      cursor: pointer;
+    }
+    .lb-close:focus-visible { outline: 2px solid var(--green); outline-offset: 3px; }
+
+    footer { padding: 4rem 1.2rem calc(env(safe-area-inset-bottom, 0px) + 3rem); text-align: center; color: var(--muted); background: var(--bg); }
+    footer p { margin: 0.5rem 0; }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .js .hero-content, .js .panel { opacity: 1; transform: none; transition: none; }
+      .reveal span { opacity: 1; transition: none; }
+      .hint::after { animation: none; }
+      .stage { height: auto; }
+      .pin { position: static; height: auto; padding: 4rem 1.2rem 2rem; }
+    }
+  </style>
+</head>
+
+
+<body>
+
+  <canvas id="rain" aria-hidden="true"></canvas>
+
+  <main>
+
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-content" id="heroContent">
+        <h1>1000cv</h1>
+        <p class="subtitle">THE JOB MARKET INVESTIGATION</p>
+        <p>Data Analytics • Data Engineering</p>
+        <p class="hint">scroll to investigate</p>
+      </div>
+    </section>
+
+    <!-- SIGNAL -->
+    <section class="stage" data-text="SIGNAL RECEIVED">
+      <div class="pin">
+        <div>
+          <h2 class="reveal">SIGNAL RECEIVED</h2>
+          <p class="caption">Word from the Matrix: the job market is broken. I wanted to see what the numbers would say.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- THE TEST -->
+    <section class="panel" aria-labelledby="test-h">
+      <h2 id="test-h">The Test</h2>
+      <p class="lead">One claim. 1,027 applications. I kept track of every one.</p>
+      <p>
+        Between December 2025 and September 2026, I applied for 1,027 data jobs and logged each one:
+        where I found it, the role, the type of employer, what happened and how far I got. I used the same
+        filters throughout: remote work, no live-coding stage and a minimum hourly rate. 
+
+        This is my job search, not a picture of the entire market.
+      </p>
+      <p>
+        The log is closed. My last application went out almost two months before I published this page.
+        Every status below is as of the day I closed it.
+      </p>
+
+      <div class="legend">
+        <span><span class="tag">MEASURED</span>in the data. counted.</span>
+        <span><span class="tag observed">OBSERVED</span>seen in the field. not counted.</span>
+        <span><span class="tag hypothesis">HYPOTHESIS</span>my theory. not verified.</span>
+      </div>
+
+      <div class="kpis">
+        <div class="kpi"><b>1,027</b><span>applications sent</span></div>
+        <div class="kpi zero"><b>0</b><span>job offers</span></div>
+        <div class="kpi"><b>25.4%</b><span>got any reply</span></div>
+        <div class="kpi"><b>48</b><span>invitations (4.7% of applications)</span></div>
+        <div class="kpi"><b>26/48</b><span>went silent after contact (54.2%)</span></div>
+      </div>
+    </section>
+
+    <!-- I · OVERVIEW -->
+    <section class="stage" data-text="I · THE OVERVIEW">
+      <div class="pin">
+        <div>
+          <h2 class="reveal">I · THE OVERVIEW</h2>
+          <p class="caption">First, the scale of it. No offers. Three out of four applications got no reply.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel wide" aria-label="The Overview">
+      <figure>
+        <button class="zoom" type="button" aria-label="Enlarge the Overview report page">
+          <img src="/img/overview.png" alt="Power BI report page Overview: applications per quarter, invitation rate per quarter and recruitment outcome per quarter" loading="lazy"
+               onerror="this.closest('figure').classList.add('missing')">
+        </button>
+        <div class="ph">Screenshot placeholder: add img/overview.png</div>
+        <figcaption>Applications, invitations and outcomes by quarter. Click to enlarge.</figcaption>
+      </figure>
+
+      <ul>
+        <li><span class="tag">MEASURED</span>Silence is the most common outcome in every quarter: “no response” ranges from 67.1% to 78.2%.</li>
+        <li><span class="tag">MEASURED</span>Volume peaked in Q2 2026 (511 applications). The highest invitation rate was in Q1 (7.5%). In Q2 it fell to 3.7%.</li>
+        <li><span class="tag">MEASURED</span>Q4 2025 only includes December, so it can’t be fairly compared with the full quarters.</li>
+      </ul>
+      <p>The first suspect is my CV. Chapter IV looks at what the evidence says.</p>
+    </section>
+
+    <!-- II · PROCESS -->
+    <section class="stage" data-text="II · THE PROCESS">
+      <div class="pin">
+        <div>
+          <h2 class="reveal">II · THE PROCESS</h2>
+          <p class="caption">Where applications stop, and why not all silence means the same thing.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel wide" aria-label="The Process">
+      <div class="two">
+        <div>
+          <b>NO RESPONSE</b>
+          <span class="num">766</span>
+          <p class="small">The application was never answered (74.6% of all applications).</p>
+        </div>
+        <div>
+          <b>GHOSTED</b>
+          <span class="num">26</span>
+          <p class="small">The recruiter made contact or invited me. Then nothing.</p>
+        </div>
+      </div>
+      <p class="small">One label, two meanings. As an outcome, “no response” means the application never got an answer (766). In the chart of how replies were closed, 
+      “no response” marks the 26 ghosted cases: the employer made contact, then nobody closed the process. Same words, different groups.</p>
+
+      <figure>
+        <button class="zoom" type="button" aria-label="Enlarge the Process report page">
+          <img src="/img/process.png" alt="Power BI report page Process: where applications ended, how responses were closed, invited cases and cases that reached Stage 2 and beyond" loading="lazy"
+               onerror="this.closest('figure').classList.add('missing')">
+        </button>
+        <div class="ph">Screenshot placeholder: add img/process.png</div>
+        <figcaption>Where each application ended, how employers closed their replies, and what happened to the invitations. Click to enlarge.</figcaption>
+      </figure>
+
+      <ul>
+        <li><span class="tag">MEASURED</span>18 of the 26 ghosted cases went quiet after the invitation but before a first interview. The other 8 went quiet after it. All 26 started with an invitation.</li>
+        <li><span class="tag">MEASURED</span>Most replies closed the process without an invitation. The biggest reasons: “another candidate selected” (165) and postings that had already expired (48).</li>
+        <li><span class="tag">MEASURED</span>Five cases reached Stage 2 or beyond: three rejections, one on hold, one I withdrew from. I logged my own decisions too.</li>
+      </ul>
+
+      <h3>Reading the funnel</h3>
+      <ul>
+        <li><span class="tag">MEASURED</span>Stage 1 means a real recruitment interview: a video call with HR, or a phone call of around 30 minutes. Short screening calls, emails and scheduling messages don’t count.</li>
+        <li><span class="tag">MEASURED</span>An invitation means an employer contacted me and asked for a conversation. Of the 48 invitations, 24 turned into a real interview and 24 didn’t. Yes, exactly 24 and 24. It’s a coincidence, not a duplicated row.</li>
+        <li><span class="tag observed">OBSERVED</span>Not in the dataset: how the first interviews went. See Chapter IV.</li>
+      </ul>
+    </section>
+
+    <!-- III · SEGMENTS -->
+    <section class="stage" data-text="III · THE SEGMENTS">
+      <div class="pin">
+        <div>
+          <h2 class="reveal">III · THE SEGMENTS</h2>
+          <p class="caption">Does the silence depend on where I applied, what role I went for, or who was hiring?</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel wide" aria-label="The Segments">
+      <figure>
+        <button class="zoom" type="button" aria-label="Enlarge the Segments report page">
+          <img src="/img/segments.png" alt="Power BI report page Segments: silence by job category, company type, website and position, with 95% confidence intervals" loading="lazy"
+               onerror="this.closest('figure').classList.add('missing')">
+        </button>
+        <div class="ph">Screenshot placeholder: add img/segments.png</div>
+        <figcaption>Results by job category, employer type, website and position, with 95% confidence intervals (they show how much room for error each rate has). Click to enlarge.</figcaption>
+      </figure>
+
+      <ul>
+        <li><span class="tag">MEASURED</span>The no-reply rates are very close: 73.1% to 77.8% across job categories, 73.5% to 75.1% across employer types.</li>
+        <li><span class="tag">MEASURED</span>Invitation rates vary more: 5.5% for Data & BI, 4.0% for Data Engineering, 2.8% for Business Analysis. But the confidence intervals overlap a lot, so the gaps aren’t conclusive.</li>
+        <li><span class="tag">MEASURED</span>LinkedIn accounted for 19 of the 26 ghosted cases. The ghosting rate was much higher for agencies (76.5% of invitations) than for direct employers (41.9%).</li>
+      </ul>
+      <p class="small">
+        Ghosting rates here are out of the 48 invitations, not all 1,027 applications. The numbers are small, so I
+        treat these differences as clues, not proof.
+      </p>
+    </section>
+
+    <!-- IV · FIELD NOTES -->
+    <section class="stage" data-text="IV · FIELD NOTES">
+      <div class="pin">
+        <div>
+          <h2 class="reveal">IV · FIELD NOTES</h2>
+          <p class="caption">What the numbers can’t tell me: the CV and the first call.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" aria-label="Field notes">
+      <h3>The CV</h3>
+      <p>
+        <span class="tag observed">OBSERVED</span>I didn’t measure the quality of my CV. All I have is what recruiters told me, and a lot of it was positive.
+        One recruiter recently said my experience was described clearly enough that he didn’t need to ask me
+        for more and could pass my profile on. He asked if I wanted to add anything. I didn’t, and I still got
+        invited to the second stage.
+      </p>
+      <p>
+        That makes it harder to blame the CV for everything. It doesn’t mean the CV was never a problem.
+        And there’s a catch: these recruiters had already agreed to talk to me. What they said tells me very
+        little about the 766 applications that got no reply. I can’t even tell whether anyone opened those CVs.
+      </p>
+
+      <h3>The first call</h3>
+      <p>
+        <span class="tag observed">OBSERVED</span>I didn’t track this, but I noticed a pattern. Some first calls felt like real conversations: the
+        recruiter asked about my experience, asked how I was doing and told me about the company and its
+        culture. In my experience, those calls usually led to the next stage. Other calls lasted 15 minutes or
+        less. A quick check of requirements, then goodbye. I came away thinking they weren’t very interested
+        in my application.
+      </p>
+      <p>
+        <span class="tag hypothesis">HYPOTHESIS</span>Maybe the call was just a formality. Maybe the company already had someone in mind.
+        Maybe nobody was in a hurry to fill the role. Or maybe it was the recruiter’s workload, or the
+        difference between agency and in-house recruiters. I don’t know which, and I can’t prove any of it.
+      </p>
+      <p class="small">The log has no field for call length or tone, so this can’t be tested against the report.</p>
+    </section>
+
+    <!-- HOW TO READ -->
+    <section class="panel" aria-labelledby="read-h">
+      <h2 id="read-h">How to read this</h2>
+      <p>
+        Two kinds of silence, counted separately. No response, as an outcome, means I never heard back
+        about the application. Ghosted means the employer got in touch or invited me to talk, then went
+        quiet for 21 days or more. In the chart of how replies were closed, ghosted cases appear under "no
+        response" because nobody closed them. In the segment tables, ghosting is calculated from the 48
+        invitations, not from all 1,027 applications.
+      </p>
+      <p>
+        <span class="tag">MEASURED</span>The data shows how far applications got, where they stopped and how often employers went silent.
+        The numbers are consistent with the signal. They do not explain it.
+      </p>
+      <p>What the data can’t show:</p>
+      <ul>
+        <li>whether the lack of offers comes down to the market, my profile or my filters (remote work, no live coding, minimum rate);</li>
+        <li>whether the 766 unanswered applications were read at all;</li>
+        <li>how long each step took, because time is logged per quarter only;</li>
+        <li>how my results compare with the wider market: it’s one person’s data, with no benchmark.</li>
+      </ul>
+      <p class="small">With 48 invitations and only 5 cases reaching Stage 2 or beyond, differences between segments are clues, not conclusions.</p>
+    </section>
+
+    <!-- WHAT NEXT -->
+    <section class="panel" aria-labelledby="next-h">
+      <h2 id="next-h">What I see → what could be done</h2>
+      <p class="small">Ideas, not findings.</p>
+      <ul>
+        <li><span class="tag">MEASURED</span>In 18 of the 26 ghosted cases, the silence came after contact but before a first interview. → A short status message at that point would cost an employer almost nothing.</li>
+        <li><span class="tag">MEASURED</span>48 replies were about postings that had already expired. → Those postings could be flagged or taken down.</li>
+        <li><span class="tag observed">OBSERVED</span>First calls varied in length and tone. → This is a pattern I noticed, not one I can test with my data. It stays an observation.</li>
+        <li><span class="tag">MEASURED</span>Waiting times can’t be calculated. → Next time I'd log two dates per application: when I applied and when Stage 1 happened. That alone would give a real waiting time.</li>
+      </ul>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>end of transmission</p>
+    <!-- ZAMIEŃ href="#" NA PRAWDZIWY ADRES RAPORTU -->
+    <p><a href="#" aria-disabled="true">Interactive report: link coming soon</a></p>
+    <p><a href="mailto:">Contact: add your email here</a></p>
+  </footer>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Enlarged screenshot">
+    <button class="lb-close" type="button" id="lbClose">[ close ]</button>
+    <img alt="">
+  </div>
+
+
+  <script>
+    (function () {
+
+      var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      /* HERO po 2 sekundach */
+      var HERO_DELAY = 2000;
+      var heroContent = document.getElementById("heroContent");
+
+      if (reduce) {
+        heroContent.classList.add("show");
+      } else {
+        setTimeout(function () { heroContent.classList.add("show"); }, HERO_DELAY);
+      }
+
+      /* DESZCZ ZNAKÓW */
+      var canvas = document.getElementById("rain");
+      var ctx = canvas.getContext("2d");
+      var chars = "アイウエオカキクケコサシスセソタチツテトナニヌネノ0123456789".split("");
+      var size = 16, cols, drops, last = 0;
+
+      function resize() {
+        var dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = innerWidth * dpr;
+        canvas.height = innerHeight * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        cols = Math.ceil(innerWidth / size);
+        drops = Array.from({ length: cols }, function () { return Math.random() * -50; });
+        ctx.fillStyle = "#010a03";
+        ctx.fillRect(0, 0, innerWidth, innerHeight);
+      }
+
+      function draw(t) {
+        if (t - last > 55) {
+          last = t;
+          ctx.fillStyle = "rgba(1, 10, 3, 0.12)";
+          ctx.fillRect(0, 0, innerWidth, innerHeight);
+          ctx.font = size + "px monospace";
+
+          for (var i = 0; i < cols; i++) {
+            var y = drops[i] * size;
+            ctx.fillStyle = Math.random() > 0.96 ? "#d8ffe2" : "#00b82e";
+            ctx.fillText(chars[(Math.random() * chars.length) | 0], i * size, y);
+            if (y > innerHeight && Math.random() > 0.975) { drops[i] = 0; }
+            drops[i]++;
+          }
+        }
+        requestAnimationFrame(draw);
+      }
+
+      resize();
+      addEventListener("resize", resize);
+      if (!reduce) { requestAnimationFrame(draw); }
+
+      /* NAGŁÓWKI ODSŁANIANE LITERA PO LITERZE */
+      var stages = Array.prototype.map.call(document.querySelectorAll(".stage"), function (el) {
+        var heading = el.querySelector(".reveal");
+        var text = el.dataset.text;
+
+        heading.setAttribute("aria-label", text);
+        heading.textContent = "";
+
+        var spans = text.split("").map(function (ch) {
+          var s = document.createElement("span");
+          s.setAttribute("aria-hidden", "true");
+          s.textContent = (ch === " ") ? "\u00a0" : ch;
+          heading.appendChild(s);
+          return s;
+        });
+
+        return { el: el, spans: spans };
+      });
+
+      function update() {
+        if (reduce) { return; }
+        var vh = innerHeight;
+
+        stages.forEach(function (st) {
+          var r = st.el.getBoundingClientRect();
+          var p = Math.min(Math.max(-r.top / (r.height - vh), 0), 1);
+          var n = Math.round(p * 1.5 * st.spans.length);
+          st.spans.forEach(function (s, i) { s.classList.toggle("on", i < n); });
+        });
+      }
+
+      addEventListener("scroll", update, { passive: true });
+      addEventListener("resize", update);
+      update();
+
+      /* PANELE WCHODZĄ PŁYNNIE */
+      var panels = document.querySelectorAll(".panel");
+
+      if (reduce || !("IntersectionObserver" in window)) {
+        panels.forEach(function (p) { p.classList.add("in"); });
+      } else {
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (e) {
+            if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+          });
+        }, { threshold: 0.05 });
+
+        panels.forEach(function (p) { io.observe(p); });
+      }
+
+      /* POWIĘKSZANIE ZRZUTÓW */
+      var lightbox = document.getElementById("lightbox");
+      var lightImg = lightbox.querySelector("img");
+      var closeBtn = document.getElementById("lbClose");
+      var lastFocus = null;
+
+      document.querySelectorAll(".zoom").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var img = btn.querySelector("img");
+          lastFocus = btn;
+          lightImg.src = img.src;
+          lightImg.alt = img.alt;
+          lightbox.classList.add("open");
+          lightbox.scrollTop = 0;
+          lightbox.scrollLeft = 0;
+          closeBtn.focus();
+        });
+      });
+
+      function closeLightbox() {
+        lightbox.classList.remove("open");
+        if (lastFocus) { lastFocus.focus(); }
+      }
+
+      lightbox.addEventListener("click", closeLightbox);
+      addEventListener("keydown", function (e) {
+        if (e.key === "Escape" && lightbox.classList.contains("open")) { closeLightbox(); }
+      });
+
+    })();
+  </script>
+
+</body>
+</html>

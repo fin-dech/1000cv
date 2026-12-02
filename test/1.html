@@ -7,19 +7,19 @@
   <title>1000cv | The Job Market Investigation</title>
   
 
-  <meta name="description" content="Data & Business Analyst • BI Developer • Data Engineer">
+  <meta name="description" content="1000CV.com">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="1000cv.com">
   <meta property="og:title" content="THE JOB MARKET INVESTIGATION">
-  <meta property="og:description" content="Data Analyst • BI Developer • Data Engineer">
+  <meta property="og:description" content="Data & Business Analyst • BI Developer • Data Engineer">
   <meta property="og:url" content="https://1000cv.com/">
-  <meta property="og:image" content="https://1000cv.com/test/og-image.png">
+  <meta property="og:image" content="https://1000cv.com/img/og-image.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="THE JOB MARKET INVESTIGATION">
-  <meta name="twitter:description" content="Data Analyst • BI Developer • Data Engineer">
-  <meta name="twitter:image" content="https://1000cv.com/test/og-image.png">
+  <meta name="twitter:description" content="Data & Business Analyst • BI Developer • Data Engineer">
+  <meta name="twitter:image" content="https://1000cv.com/img/og-image.png">
 
   <script>document.documentElement.classList.add("js");</script>
 
@@ -138,7 +138,21 @@
     .legend { display: flex; flex-wrap: wrap; gap: 0.6rem 1.4rem; margin: 1rem 0 1.5rem; font-size: 0.9rem; }
 
     /* KPI */
-    .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(10.5rem, 1fr)); gap: 0.8rem; margin-top: 1.5rem; }
+    .kpis { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0.8rem; margin-top: 1.5rem; }
+
+    /* tablet: 3 kafelki w pierwszym rzędzie, 2 szersze w drugim */
+    @media (max-width: 52rem) {
+      .kpis { grid-template-columns: repeat(6, 1fr); }
+      .kpi { grid-column: span 2; }
+      .kpi:nth-child(n+4) { grid-column: span 3; }
+    }
+
+    /* telefon: po dwa, ostatni na całą szerokość */
+    @media (max-width: 34rem) {
+      .kpis { grid-template-columns: repeat(2, 1fr); }
+      .kpi, .kpi:nth-child(n+4) { grid-column: auto; }
+      .kpi:last-child { grid-column: 1 / -1; }
+    }
     .kpi { border: 1px solid var(--dim); padding: 0.8rem 0.9rem; }
     .kpi b { display: block; font-size: clamp(1.4rem, 3.4vw, 2rem); color: var(--ink); line-height: 1.2; white-space: nowrap; }
     .kpi.zero b { color: var(--red); }
@@ -214,7 +228,7 @@
       <div class="hero-content" id="heroContent">
         <h1>1000cv</h1>
         <p class="subtitle">THE JOB MARKET INVESTIGATION</p>
-        <p>Data Analyst • BI Developer • Data Engineer</p>
+        <p>Data & Business Analyst • BI Developer • Data Engineer</p>
         <p class="hint">scroll to investigate</p>
       </div>
     </section>
@@ -330,17 +344,11 @@
       </ul>
 
       <h3>Reading the funnel</h3>
-      <p>
-        <span class="tag">MEASURED</span>Stage 1 means a real recruitment interview: a video call with HR, or a phone call of
-        around 30 minutes. Short screening calls, emails and scheduling messages don’t count.
-      </p>
-      <p>
-        <span class="tag">MEASURED</span>An invitation means an employer contacted me and asked for a conversation. Of the 48
-        invitations, 24 turned into a real interview and 24 didn’t. Yes, exactly 24 and 24. It’s a coincidence, not a duplicated row.
-      </p>
-      <p>
-        <span class="tag observed">OBSERVED</span>Not in the dataset: how the first interviews went. See Chapter IV.
-      </p>
+      <ul>
+        <li><span class="tag">MEASURED</span>Stage 1 means a real recruitment interview: a video call with HR, or a phone call of around 30 minutes. Short screening calls, emails and scheduling messages don’t count.</li>
+        <li><span class="tag">MEASURED</span>An invitation means an employer contacted me and asked for a conversation. Of the 48 invitations, 24 turned into a real interview and 24 didn’t. Yes, exactly 24 and 24. It’s a coincidence, not a duplicated row.</li>
+        <li><span class="tag observed">OBSERVED</span>Not in the dataset: how the first interviews went. See Chapter IV.</li>
+      </ul>
     </section>
 
     <!-- III · SEGMENTS -->

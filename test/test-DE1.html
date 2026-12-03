@@ -43,17 +43,6 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--amber);outline-offs
 #cables .hull{fill:#12161b;stroke:#2a3038;stroke-width:2}
 #cables .lamp{animation:flick 8s linear infinite}
 
-/* Operator monitor banks: red data feeds, no green code */
-.bank{position:fixed;top:64px;bottom:34px;width:clamp(56px,8vw,130px);z-index:-1;display:flex;flex-direction:column;gap:14px;pointer-events:none;opacity:.4}
-.bank.l{left:clamp(4px,1.2vw,20px)}
-.bank.r{right:clamp(4px,1.2vw,20px)}
-.mon{flex:1;position:relative;overflow:hidden;background:#07090b;border:4px solid #1c2128;border-radius:10px;box-shadow:0 0 0 1px #2a3038,inset 0 0 20px rgba(255,106,85,.3),0 0 26px rgba(255,77,58,.14)}
-.mon::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(0,0,0,.35) 0 1px,transparent 1px 3px),radial-gradient(ellipse at center,transparent 50%,rgba(0,0,0,.65) 100%)}
-.mon .scroll{position:absolute;left:4px;right:4px;top:0;font-size:10px;line-height:12px;color:var(--red2);opacity:.75;word-break:break-all;white-space:pre-wrap;animation:scr 40s linear infinite}
-.mon:nth-child(3n) .scroll{color:var(--amber);opacity:.55}
-@keyframes scr{to{transform:translateY(-50%)}}
-@media (min-width:86rem){.bank{opacity:1}}
-@media (max-width:40rem){.bank{display:none}}
 @keyframes flick{0%,100%{opacity:1}47%{opacity:.9}50%{opacity:.55}53%{opacity:.95}}
 
 /* NAV: ship console */
@@ -62,17 +51,8 @@ nav .home{font-weight:700;text-decoration:none;color:var(--ink);margin-right:aut
 nav .home:hover{color:var(--red2)}
 nav a:not(.home):not(.route){color:var(--muted);text-decoration:none;font-size:.9rem}
 nav a:not(.home):not(.route):hover{color:var(--ink)}
-.route{
-  font-size:.82rem;
-  text-decoration:none;
-  color:#00ff41;
-  border:1px solid #00ff41;
-  padding:0 .7em
-}
-.route:hover{
-  background:rgba(0,255,65,.10);
-  box-shadow:0 0 12px rgba(0,255,65,.2);
-}
+.route{font-size:.82rem;text-decoration:none;color:#00ff41;border:1px solid #00ff41;padding:0 .7em}
+.route:hover{background:#00ff41;color:#0b0d10}
 
 main{padding-bottom:2rem}
 section{max-width:68rem;margin:0 auto;padding:4.5rem clamp(1rem,4vw,2.5rem) 1rem}
@@ -167,8 +147,6 @@ footer{padding:2rem 1.2rem calc(env(safe-area-inset-bottom,0px) + 2.5rem);text-a
 <body>
 
 <div id="ship" aria-hidden="true"></div>
-<div class="bank l" aria-hidden="true"></div>
-<div class="bank r" aria-hidden="true"></div>
 <svg id="cables" aria-hidden="true" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice">
   <defs>
     <radialGradient id="glow"><stop offset="0" stop-color="#ff6a55" stop-opacity=".34"/><stop offset="1" stop-color="#ff6a55" stop-opacity="0"/></radialGradient>
@@ -403,19 +381,6 @@ footer{padding:2rem 1.2rem calc(env(safe-area-inset-bottom,0px) + 2.5rem);text-a
 
 <script>
 (function(){
-  /* Monitor feeds: hex and symbols, scrolled by CSS only */
-  var cs = "0123456789ABCDEF<>/|[]{}=#", still = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  document.querySelectorAll(".bank").forEach(function(bank){
-    for (var m = 0; m < 5; m++) {
-      var t = "";
-      for (var i = 0; i < 700; i++) t += cs.charAt(Math.random() * cs.length | 0) + (i % 4 === 3 ? " " : "");
-      var mon = document.createElement("div"), sc = document.createElement("div");
-      mon.className = "mon"; sc.className = "scroll"; sc.textContent = t + t;
-      if (still) sc.style.animation = "none"; else sc.style.animationDuration = (34 + Math.random() * 30) + "s";
-      mon.appendChild(sc); bank.appendChild(mon);
-    }
-  });
-
   var items = document.querySelectorAll(".rv");
   var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   if (reduce || !("IntersectionObserver" in window)) {

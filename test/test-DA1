@@ -1,1 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Alexandre Dehina | Data Analyst / BI Developer | 1000CV</title>
+<meta name="description" content="Alexandre Dehina: Data Analyst and BI Developer. SQL, Power BI, process mining and KPI development.">
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="1000CV.com">
+<meta property="og:title" content="Alexandre Dehina | Data Analyst / BI Developer">
+<meta property="og:description" content="Inside the Matrix: SQL, Power BI, process mining and KPIs.">
+<meta property="og:image" content="https://1000CV.com/img/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<script>document.documentElement.classList.add("js");</script>
+<style>
+:root{--bg:#000;--green:#00ff41;--dim:#0f6b27;--muted:#8fb89c;--ink:#f2f2f2;color-scheme:dark}
+*{box-sizing:border-box}
+html{background:var(--bg);scroll-behavior:smooth;scroll-padding-top:4.2rem}
+body{margin:0;background:transparent;color:var(--ink);font-family:ui-monospace,"Cascadia Mono","SF Mono",Menlo,Consolas,monospace;line-height:1.7}
+a{color:var(--green)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--green);outline-offset:3px}
+#rain{position:fixed;inset:0;width:100%;height:100%;z-index:-1;background:var(--bg);opacity:.4}
 
+/* NAV */
+nav{position:sticky;top:0;z-index:10;display:flex;flex-wrap:wrap;align-items:center;gap:.4rem 1.4rem;padding:.8rem clamp(1rem,4vw,2.5rem);padding-top:calc(env(safe-area-inset-top,0px) + .8rem);background:rgba(0,0,0,.88);border-bottom:1px solid var(--dim);backdrop-filter:blur(4px)}
+nav .home{font-weight:700;letter-spacing:.06em;text-decoration:none;margin-right:auto}
+nav a:not(.home){color:var(--ink);text-decoration:none;font-size:.9rem}
+nav a:not(.home):hover{color:var(--green)}
+
+main{padding-bottom:2rem}
+section{max-width:68rem;margin:0 auto;padding:4.5rem clamp(1rem,4vw,2.5rem) 1rem}
+h2{margin:0 0 1.6rem;font-size:clamp(1.5rem,4vw,2.2rem);letter-spacing:.05em;color:var(--ink)}
+h2::before{content:"> ";color:var(--green)}
+h3{margin:0 0 .4rem;color:var(--green);font-size:1rem}
+p{margin:0 0 1rem}
+.small{color:var(--muted);font-size:.9rem}
+.box{background:rgba(0,0,0,.82);border:1px solid var(--dim);padding:clamp(1rem,3vw,1.6rem)}
+
+/* HERO */
+.hero{min-height:calc(100vh - 3.5rem);display:grid;grid-template-columns:1.2fr 1fr;gap:clamp(1.5rem,5vw,4rem);align-items:center;padding-top:3rem}
+.term{color:var(--green);margin:0 0 1rem;font-size:.95rem}
+.term::after{content:"_";animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.hero h1{margin:0;font-size:clamp(2.2rem,7vw,4.4rem);line-height:1.05;letter-spacing:.03em}
+.role{margin:.8rem 0 1.4rem;font-size:clamp(1.05rem,2.6vw,1.5rem);color:var(--green);text-shadow:0 0 14px rgba(0,255,65,.45)}
+.lead{max-width:52ch;font-size:1.05rem}
+.cta{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.6rem}
+.btn{display:inline-block;padding:.6rem 1.2rem;border:1px solid var(--green);color:var(--green);text-decoration:none}
+.btn.solid{background:var(--green);color:#000;font-weight:700}
+.btn:hover{box-shadow:0 0 18px rgba(0,255,65,.5)}
+.portrait{margin:0;position:relative;aspect-ratio:4/5;border:1px solid var(--dim);background:#050805;box-shadow:0 0 40px rgba(0,255,65,.12)}
+.portrait img{display:block;width:100%;height:100%;object-fit:cover}
+.portrait .ph{display:none;position:absolute;inset:0;place-items:center;text-align:center;padding:1rem;color:var(--muted);font-size:.9rem}
+.portrait.missing img{display:none}
+.portrait.missing .ph{display:grid}
+
+/* ABOUT */
+.story{max-width:68ch}
+.story p{font-size:1.02rem}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(10.5rem,1fr));gap:.8rem;margin-top:1.6rem}
+.facts div{border:1px solid var(--dim);padding:.8rem 1rem;background:rgba(0,0,0,.82)}
+.facts b{display:block;font-size:1.5rem;color:var(--green);line-height:1.3}
+.facts span{font-size:.85rem;color:var(--muted)}
+
+/* SKILLS */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));gap:1rem}
+.chips{display:flex;flex-wrap:wrap;gap:.4rem;margin:0;padding:0;list-style:none}
+.chips li{padding:0 .6em;border:1px solid var(--dim);font-size:.85rem}
+.skill p{font-size:.9rem;color:var(--muted);margin:.6rem 0 0}
+
+/* EXPERIENCE */
+.timeline{position:relative;margin:0;padding:0 0 0 1.6rem;list-style:none;border-left:1px solid var(--dim)}
+.job{position:relative;margin-bottom:1.4rem}
+.job::before{content:"";position:absolute;left:calc(-1.6rem - 5px);top:1.5rem;width:9px;height:9px;background:var(--green);box-shadow:0 0 10px var(--green)}
+.job h3{font-size:1.1rem;color:var(--ink)}
+.meta{color:var(--green);font-size:.88rem;margin:0 0 .8rem}
+.job ul{margin:0;padding-left:1.1rem}
+.job li{margin-bottom:.45rem;font-size:.95rem}
+.edu{display:grid;grid-template-columns:repeat(auto-fit,minmax(18rem,1fr));gap:1rem;margin-top:1.4rem}
+
+/* CONTACT */
+.contact{text-align:center;padding-bottom:3rem}
+.contact p{max-width:46ch;margin-left:auto;margin-right:auto}
+.contact .cta{justify-content:center}
+footer{padding:2rem 1.2rem calc(env(safe-area-inset-bottom,0px) + 2.5rem);text-align:center;color:var(--muted);font-size:.9rem;background:var(--bg)}
+
+/* REVEAL (one calm entrance per block) */
+.js .rv{opacity:0;transition:opacity .8s ease}
+.js .rv.in{opacity:1}
+
+@media (max-width:48rem){
+  .hero{grid-template-columns:1fr;padding-top:2rem}
+  .portrait{max-width:20rem;order:-1}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .term::after{animation:none}
+  .js .rv{opacity:1;transition:none}
+  #rain{display:none}
+}
+</style>
+</head>
+<body>
+<canvas id="rain" aria-hidden="true"></canvas>
+
+<nav aria-label="Main">
+  <a class="home" href="/">1000CV</a>
+  <a href="#about">About</a>
+  <a href="#skills">Skills</a>
+  <a href="#experience">Experience</a>
+  <a href="#contact">Contact</a>
+</nav>
+
+<main>
+<!-- HERO -->
+<section class="hero" aria-label="Introduction">
+  <div>
+    <p class="term">&gt; session: jacked_in</p>
+    <h1>Alexandre Dehina</h1>
+    <p class="role">Data Analyst / BI Developer</p>
+    <p class="lead">I turn complex datasets into reports people can act on. SQL-based analysis, BI reporting, process mining and KPI development, from the data warehouse to the dashboard. Based in Wrocław, Poland.</p>
+    <div class="cta">
+      <a class="btn solid" href="#experience">See my experience</a>
+      <a class="btn" href="#contact">Get in touch</a>
+    </div>
+  </div>
+  <figure class="portrait">
+    <img src="/img/da-matrix.jpg" width="800" height="1000" alt="Alexandre Dehina in a black suit and sunglasses, Matrix style" onerror="this.parentNode.classList.add('missing')">
+    <figcaption class="ph">Photo placeholder:<br>add img/da-matrix.jpg</figcaption>
+  </figure>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <h2>About me</h2>
+  <div class="story rv">
+    <p>I started with numbers around products and prices. In 2020 I analysed sales data for more than 500 products across Amazon, eBay and Allegro, looking for trends and for the places where a price could be sharper. Excel, Power Query, VBA and SQL were my first real tools, and I haven’t stopped using them.</p>
+    <p>At Kronospan I moved closer to the business. I combined SAP SD data with SQL queries so sales monitoring could be trusted, helped with budgeting through variance analysis, and presented findings to management. At Haddad Brands I learned how much a good semantic model matters: I built Power BI models and published 20+ dashboards so stakeholders could answer their own questions. I also automated recurring Excel reports with VBA and cut manual work by 30%.</p>
+    <p>Today I work in Business Intelligence at Infor. I connect the data warehouse to semantic models and dashboards in Birst, define KPIs with stakeholders, and run process mining analyses: find the business problem, get the data, define events and attributes, build the report and present recommendations. Along the way I added formal training: a Data Analysis course at Cenit College in Ireland.</p>
+    <p>I care about numbers people can trust, so I keep data quality in view. This site is an example. I logged 1,027 job applications, built the report in Power BI and wrote down what the data can and can’t say.</p>
+  </div>
+  <div class="facts rv">
+    <div><b>20+</b><span>Power BI dashboards published</span></div>
+    <div><b>30%</b><span>less manual reporting work (VBA)</span></div>
+    <div><b>500+</b><span>products analysed in e-commerce</span></div>
+    <div><b>4</b><span>analyst roles since 2020</span></div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <h2>Skills</h2>
+  <div class="grid">
+    <div class="box skill rv">
+      <h3>Data analysis &amp; BI</h3>
+      <ul class="chips"><li>Power BI</li><li>DAX</li><li>Row-Level Security</li><li>Incremental Refresh</li><li>Birst</li><li>MS Excel</li><li>Pivot tables</li><li>Power Query</li><li>VBA</li></ul>
+      <p>Semantic models, dashboards and automated reporting for self-service analytics.</p>
+    </div>
+    <div class="box skill rv">
+      <h3>Programming &amp; ETL</h3>
+      <ul class="chips"><li>SQL</li><li>CTE</li><li>Query optimization</li><li>Data warehouse</li><li>ETL</li><li>Python</li><li>Pandas</li><li>NumPy</li><li>API</li><li>Automation</li></ul>
+      <p>Python and SQL for analysis, data preparation and automation.</p>
+    </div>
+    <div class="box skill rv">
+      <h3>Process intelligence</h3>
+      <ul class="chips"><li>Process analysis</li><li>Process mining</li><li>Data interpretation</li><li>KPI development</li><li>BPMN</li><li>UML</li></ul>
+      <p>From business issue to events, attributes, report and recommendation.</p>
+    </div>
+    <div class="box skill rv">
+      <h3>Tools &amp; platforms</h3>
+      <ul class="chips"><li>Jira</li><li>Confluence</li><li>MS Fabric</li><li>MS Access</li><li>Git</li><li>GitLab</li><li>SAP</li><li>Snowflake</li><li>Google Cloud Platform</li><li>BigQuery</li><li>AWS</li><li>Salesforce</li><li>ServiceNow</li><li>Google Analytics 4</li><li>Powershell</li><li>LucidChart</li></ul>
+    </div>
+    <div class="box skill rv">
+      <h3>Working knowledge</h3>
+      <ul class="chips"><li>Tableau</li><li>Looker</li><li>Qlik</li><li>dbt</li><li>Apache Airflow</li><li>Azure</li><li>Databricks</li></ul>
+    </div>
+    <div class="box skill rv">
+      <h3>Languages</h3>
+      <ul class="chips"><li>Polish: native</li><li>English: C1</li><li>French: B1</li><li>Japanese: A2</li></ul>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <h2>Experience</h2>
+  <ol class="timeline">
+    <li class="job box rv">
+      <h3>Data Engineer (Business Intelligence), Infor Sp. z o.o.</h3>
+      <p class="meta">09/2024 – present | Wrocław, Poland</p>
+      <ul>
+        <li>Built end-to-end reporting solutions, integrating data warehouse flows with BI semantic models and dashboards in Birst.</li>
+        <li>Defined KPIs and reporting requirements with stakeholders, aligning analytics with business needs.</li>
+        <li>Ran process mining analyses: gathered business issues, sourced data from cloud systems, defined events and attributes, built reports and presented recommendations.</li>
+        <li>Automated reporting (alerts, scheduled distribution), enabling self-service analytics for business users.</li>
+        <li>Monitored data quality, performed root cause analysis and implemented fixes to maintain trusted reporting.</li>
+        <li>Designed and maintained data flows to Snowflake and Infor Cloud; built and optimized ETL/ELT pipelines based on Data Vault and Business Vault modeling.</li>
+        <li>Managed deployments across DEV/UAT/PROD and prepared technical and business documentation.</li>
+      </ul>
+    </li>
+    <li class="job box rv">
+      <h3>Business Data Analyst, Haddad Brands</h3>
+      <p class="meta">06/2022 – 09/2024 | New York, USA</p>
+      <ul>
+        <li>Developed and optimized SQL queries to streamline reporting pipelines and improve data accuracy.</li>
+        <li>Designed KPIs with business, PM and Sales teams to improve visibility into performance.</li>
+        <li>Designed semantic models in Power BI and published 20+ dashboards for self-service analytics.</li>
+        <li>Automated recurring Excel reports with VBA and macros, reducing manual workload by 30%.</li>
+        <li>Kept documentation in Confluence and managed tasks in Jira.</li>
+        <li>Presented results to management and trained business stakeholders in Excel.</li>
+      </ul>
+    </li>
+    <li class="job box rv">
+      <h3>Sales Analyst, Kronospan KO Sp. z o.o.</h3>
+      <p class="meta">03/2021 – 06/2022 | Strzelce Opolskie, Poland</p>
+      <ul>
+        <li>Analysed sales data for hundreds of products in Excel and Google Sheets to identify key revenue drivers.</li>
+        <li>Combined SAP SD data with SQL queries to improve the accuracy of sales monitoring.</li>
+        <li>Supported budgeting and financial planning through variance analysis, extrapolations and reserve calculations.</li>
+        <li>Presented to management, supporting pricing and strategic decisions; acted as deputy shift manager when needed.</li>
+      </ul>
+    </li>
+    <li class="job box rv">
+      <h3>E-commerce Data Analyst, Inntrade S.C.</h3>
+      <p class="meta">01/2020 – 12/2020 | Wrocław, Poland</p>
+      <ul>
+        <li>Analysed sales data for 500+ products across Amazon, eBay and Allegro to find trends and growth opportunities.</li>
+        <li>Ran competitive price analysis with advanced Excel (Power Query, VBA) and SQL.</li>
+        <li>Prepared business reports and presentations for partners.</li>
+      </ul>
+    </li>
+  </ol>
+
+  <div class="edu">
+    <div class="box rv">
+      <h3>Education</h3>
+      <p class="small"><b>Management and Production Engineering</b>, University of Economics, Wrocław<br>09/2015 – 03/2019<br><b>Data Analysis</b>, Cenit College, Naas, Ireland<br>10/2022 – 03/2024: Microsoft Excel Expert, Oracle Certified Associate Database SQL, IT Specialist Python</p>
+    </div>
+    <div class="box rv">
+      <h3>Certificates</h3>
+      <p class="small">Microsoft Office Specialist Excel 2019 Expert<br>Google Analytics for Beginners<br>IT Specialist Python</p>
+      <h3>Outside work</h3>
+      <p class="small">Piano, foreign languages, surfing, Shaolin Kung Fu.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="contact">
+  <h2>Contact</h2>
+  <p class="rv">If you have data that needs a report people will actually use, write to me.</p>
+  <div class="cta rv">
+    <a class="btn solid" href="mailto:alexandre.dehina@yahoo.com">alexandre.dehina@yahoo.com</a>
+    <a class="btn" href="https://www.linkedin.com/in/alexandre-dehina-646116183" target="_blank" rel="noopener">LinkedIn</a>
+  </div>
+</section>
+</main>
+
+<footer>
+  <p><a href="/">Back to 1000CV</a></p>
+</footer>
+
+<script>
+(function(){
+  var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* Reveal blocks once */
+  var items = document.querySelectorAll(".rv");
+  if (reduce || !("IntersectionObserver" in window)) {
+    items.forEach(function(e){ e.classList.add("in"); });
+  } else {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.08 });
+    items.forEach(function(e){ io.observe(e); });
+  }
+
+  /* Subtle Matrix rain: slower and sparser than the home page */
+  if (reduce) return;
+  var canvas = document.getElementById("rain");
+  var ctx = canvas.getContext("2d");
+  var chars = "0123456789<>/{}[]=+*#%$&@".split("");
+  var size = 18, cols, drops, last = 0, running = true;
+
+  function resize(){
+    var dpr = Math.min(devicePixelRatio || 1, 2);
+    canvas.width = innerWidth * dpr;
+    canvas.height = innerHeight * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    cols = Math.ceil(innerWidth / size);
+    drops = Array.from({ length: cols }, function(){ return Math.random() * -80; });
+    ctx.fillStyle = "#000";
+    ctx.fillRect(0, 0, innerWidth, innerHeight);
+  }
+
+  function draw(t){
+    if (!running) return;
+    if (t - last > 110) {
+      last = t;
+      ctx.fillStyle = "rgba(0,0,0,0.09)";
+      ctx.fillRect(0, 0, innerWidth, innerHeight);
+      ctx.font = size + "px monospace";
+      for (var i = 0; i < cols; i++) {
+        if (i % 3 !== 0) continue; /* every third column only */
+        var y = drops[i] * size;
+        ctx.fillStyle = Math.random() > 0.97 ? "#bfffd0" : "#00a82b";
+        ctx.fillText(chars[(Math.random() * chars.length) | 0], i * size, y);
+        if (y > innerHeight && Math.random() > 0.98) drops[i] = 0;
+        drops[i]++;
+      }
+    }
+    requestAnimationFrame(draw);
+  }
+
+  resize();
+  addEventListener("resize", resize);
+  document.addEventListener("visibilitychange", function(){
+    running = !document.hidden;
+    if (running) requestAnimationFrame(draw);
+  });
+  requestAnimationFrame(draw);
+})();
+</script>
+</body>
+</html>

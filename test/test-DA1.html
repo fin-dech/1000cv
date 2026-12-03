@@ -26,6 +26,10 @@ nav{position:sticky;top:0;z-index:10;display:flex;flex-wrap:wrap;align-items:cen
 nav .home{font-weight:700;letter-spacing:.06em;text-decoration:none;margin-right:auto}
 nav a:not(.home){color:var(--ink);text-decoration:none;font-size:.9rem}
 nav a:not(.home):hover{color:var(--green)}
+nav a.route{font-size:.82rem;color:#ff6a55;border:1px solid #ff4d3a;padding:0 .7em}
+nav a.route:hover{color:#000;background:#ff6a55}
+.btn.red{border-color:#ff4d3a;color:#ff6a55}
+.btn.red:hover{box-shadow:0 0 18px rgba(255,77,58,.5)}
 
 main{padding-bottom:2rem}
 section{max-width:68rem;margin:0 auto;padding:4.5rem clamp(1rem,4vw,2.5rem) 1rem}
@@ -104,11 +108,12 @@ footer{padding:2rem 1.2rem calc(env(safe-area-inset-bottom,0px) + 2.5rem);text-a
 <canvas id="rain" aria-hidden="true"></canvas>
 
 <nav aria-label="Main">
-  <a class="home" href="https://1000cv.com/test/1.html">← 1000CV</a>
+  <a class="home" href="/">← 1000CV</a>
   <a href="#about">About</a>
   <a href="#skills">Skills</a>
   <a href="#experience">Experience</a>
   <a href="#contact">Contact</a>
+  <a class="route" href="/test/test-DE1">Switch to Data Engineer</a>
 </nav>
 
 <main>

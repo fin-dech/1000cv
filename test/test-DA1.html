@@ -353,6 +353,8 @@ footer a{margin:0 .8rem;white-space:nowrap}
       ctx.fillRect(0, 0, W, H);
       ctx.font = size + "px monospace";
       for (var i = 0; i < cols; i++) {
+        if (i % 3 !== 0) continue; // rysuj tylko co trzecią kolumnę
+
         var y = drops[i] * size;
         var e = Math.abs((i * size + size / 2) / W - 0.5) * 2;   /* 0 = środek, 1 = brzeg */
         var a = (0.1 + 0.8 * e * e) * (0.3 + 0.7 * k);           /* mocniej przy brzegach i w hero */

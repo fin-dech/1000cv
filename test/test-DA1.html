@@ -9,111 +9,143 @@
 <meta property="og:site_name" content="1000CV.com">
 <meta property="og:title" content="Alexandre Dehina | Data Analyst / BI Developer">
 <meta property="og:description" content="Inside the Matrix: SQL, Power BI, process mining and KPIs.">
-<meta property="og:image" content="https://1000CV.com/img/og-image.png">
+<meta property="og:image" content="https://1000cv.com/img/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
 <script>document.documentElement.classList.add("js");</script>
+
 <style>
-:root{--bg:#000;--green:#00ff41;--dim:#0f6b27;--muted:#8fb89c;--ink:#f2f2f2;color-scheme:dark}
+/* 1000CV | wspólna baza stylów dla podstron "O mnie" (test-DA1, test-DE1)
+   Kolory i efekty ustawia każda podstrona w swoim <style>.
+   Zmienne: --bg --panel --panel-soft --nav-bg --line --muted --ink
+            --accent --accent-text --glow --route --route-text */
+
 *{box-sizing:border-box}
 html{background:var(--bg);scroll-behavior:smooth;scroll-padding-top:4.2rem}
-body{margin:0;background:transparent;color:var(--ink);font-family:ui-monospace,"Cascadia Mono","SF Mono",Menlo,Consolas,monospace;line-height:1.7}
-a{color:var(--green)}
-a:focus-visible,button:focus-visible{outline:2px solid var(--green);outline-offset:3px}
-#rain{position:fixed;inset:0;width:100%;height:100%;z-index:-1;background:var(--bg);opacity:.4}
+body{margin:0;background:transparent;color:var(--ink);
+  font-family:ui-monospace,"Cascadia Mono","SF Mono",Menlo,Consolas,monospace;line-height:1.7}
+a{color:var(--accent-text)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 
-/* NAV */
-nav{position:sticky;top:0;z-index:10;display:flex;flex-wrap:wrap;align-items:center;gap:.4rem 1.4rem;padding:.8rem clamp(1rem,4vw,2.5rem);padding-top:calc(env(safe-area-inset-top,0px) + .8rem);background:rgba(0,0,0,.88);border-bottom:1px solid var(--dim);backdrop-filter:blur(4px)}
-nav .home{font-weight:700;letter-spacing:.06em;text-decoration:none;margin-right:auto}
-nav a:not(.home){color:var(--ink);text-decoration:none;font-size:.9rem}
-nav a:not(.home):hover{color:var(--green)}
-nav a.route{font-size:.82rem;color:#ff6a55;border:1px solid #ff4d3a;padding:0 .7em}
-nav a.route:hover{color:#000;background:#ff6a55}
-.btn.red{border-color:#ff4d3a;color:#ff6a55}
-.btn.red:hover{box-shadow:0 0 18px rgba(255,77,58,.5)}
+/* NAWIGACJA */
+nav{position:sticky;top:0;z-index:10;display:flex;align-items:center;gap:.4rem 1.4rem;
+  padding:.8rem clamp(1rem,4vw,2.5rem);padding-top:calc(env(safe-area-inset-top,0px) + .8rem);
+  background:var(--nav-bg);border-bottom:1px solid var(--line);backdrop-filter:blur(4px)}
+nav .home{margin-right:auto;font-weight:700;letter-spacing:.06em;text-decoration:none;white-space:nowrap}
+nav a:not(.home){color:var(--ink);text-decoration:none;font-size:.9rem;white-space:nowrap}
+nav a:not(.home):hover{color:var(--accent)}
+nav a.route{font-size:.82rem;color:var(--route-text);border:1px solid var(--route);padding:0 .7em}
+nav a.route:hover{color:var(--bg);background:var(--route-text)}
 
+/* UKŁAD */
 main{padding-bottom:2rem}
 section{max-width:68rem;margin:0 auto;padding:4.5rem clamp(1rem,4vw,2.5rem) 1rem}
 h2{margin:0 0 1.6rem;font-size:clamp(1.5rem,4vw,2.2rem);letter-spacing:.05em;color:var(--ink)}
-h2::before{content:"> ";color:var(--green)}
-h3{margin:0 0 .4rem;color:var(--green);font-size:1rem}
+h2::before{content:"> ";color:var(--accent)}
+h3{margin:0 0 .4rem;color:var(--accent-text);font-size:1rem}
 p{margin:0 0 1rem}
 .small{color:var(--muted);font-size:.9rem}
-.box{background:rgba(0,0,0,.82);border:1px solid var(--dim);padding:clamp(1rem,3vw,1.6rem)}
+.box{background:var(--panel);border:1px solid var(--line);padding:clamp(1rem,3vw,1.6rem)}
 
 /* HERO */
-.hero{min-height:calc(100vh - 3.5rem);display:grid;grid-template-columns:1.2fr 1fr;gap:clamp(1.5rem,5vw,4rem);align-items:center;padding-top:3rem}
-.term{color:var(--green);margin:0 0 1rem;font-size:.95rem}
-.term::after{content:"_";animation:blink 1s steps(1) infinite}
-@keyframes blink{50%{opacity:0}}
+.hero{min-height:calc(100vh - 3.5rem);display:grid;grid-template-columns:1.2fr 1fr;
+  gap:clamp(1.5rem,5vw,4rem);align-items:center;padding-top:3rem}
+.hero>div:first-child{background:var(--panel-soft);padding:clamp(1rem,3vw,1.6rem)}
 .hero h1{margin:0;font-size:clamp(2.2rem,7vw,4.4rem);line-height:1.05;letter-spacing:.03em}
-.role{margin:.8rem 0 1.4rem;font-size:clamp(1.05rem,2.6vw,1.5rem);color:var(--green);text-shadow:0 0 14px rgba(0,255,65,.45)}
+.role{margin:.8rem 0 1.4rem;font-size:clamp(1.05rem,2.6vw,1.5rem);color:var(--accent)}
 .lead{max-width:52ch;font-size:1.05rem}
 .cta{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.6rem}
-.btn{display:inline-block;padding:.6rem 1.2rem;border:1px solid var(--green);color:var(--green);text-decoration:none}
-.btn.solid{background:var(--green);color:#000;font-weight:700}
-.btn:hover{box-shadow:0 0 18px rgba(0,255,65,.5)}
-.portrait{margin:0;position:relative;aspect-ratio:4/5;border:1px solid var(--dim);background:#050805;box-shadow:0 0 40px rgba(0,255,65,.12)}
+.btn{display:inline-block;padding:.6rem 1.2rem;border:1px solid var(--accent);color:var(--accent);text-decoration:none}
+.btn.solid{background:var(--accent);color:var(--bg);font-weight:700}
+.btn:hover{box-shadow:0 0 18px var(--glow)}
+.portrait{margin:0;position:relative;aspect-ratio:4/5;border:1px solid var(--line);background:var(--panel)}
 .portrait img{display:block;width:100%;height:100%;object-fit:cover}
-.portrait .ph{display:none;position:absolute;inset:0;place-items:center;text-align:center;padding:1rem;color:var(--muted);font-size:.9rem}
+.portrait .ph{display:none;position:absolute;inset:0;place-items:center;text-align:center;
+  padding:1rem;color:var(--muted);font-size:.9rem}
 .portrait.missing img{display:none}
 .portrait.missing .ph{display:grid}
 
 /* ABOUT */
 .story{max-width:68ch}
 .story p{font-size:1.02rem}
+.story p:last-child{margin-bottom:0}
 .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(10.5rem,1fr));gap:.8rem;margin-top:1.6rem}
-.facts div{border:1px solid var(--dim);padding:.8rem 1rem;background:rgba(0,0,0,.82)}
-.facts b{display:block;font-size:1.5rem;color:var(--green);line-height:1.3}
+.facts div{border:1px solid var(--line);padding:.8rem 1rem;background:var(--panel)}
+.facts b{display:block;font-size:1.5rem;color:var(--accent);line-height:1.3}
 .facts span{font-size:.85rem;color:var(--muted)}
 
 /* SKILLS */
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));gap:1rem}
 .chips{display:flex;flex-wrap:wrap;gap:.4rem;margin:0;padding:0;list-style:none}
-.chips li{padding:0 .6em;border:1px solid var(--dim);font-size:.85rem}
+.chips li{padding:0 .6em;border:1px solid var(--line);font-size:.85rem}
 .skill p{font-size:.9rem;color:var(--muted);margin:.6rem 0 0}
 
 /* EXPERIENCE */
-.timeline{position:relative;margin:0;padding:0 0 0 1.6rem;list-style:none;border-left:1px solid var(--dim)}
+.timeline{margin:0;padding:0 0 0 1.6rem;list-style:none;border-left:1px solid var(--line)}
 .job{position:relative;margin-bottom:1.4rem}
-.job::before{content:"";position:absolute;left:calc(-1.6rem - 5px);top:1.5rem;width:9px;height:9px;background:var(--green);box-shadow:0 0 10px var(--green)}
+.job::before{content:"";position:absolute;left:calc(-1.6rem - 5px);top:1.5rem;width:9px;height:9px;
+  background:var(--accent);box-shadow:0 0 10px var(--glow)}
 .job h3{font-size:1.1rem;color:var(--ink)}
-.meta{color:var(--green);font-size:.88rem;margin:0 0 .8rem}
+.meta{color:var(--accent-text);font-size:.88rem;margin:0 0 .8rem}
 .job ul{margin:0;padding-left:1.1rem}
 .job li{margin-bottom:.45rem;font-size:.95rem}
 .edu{display:grid;grid-template-columns:repeat(auto-fit,minmax(18rem,1fr));gap:1rem;margin-top:1.4rem}
 
-/* CONTACT */
+/* KONTAKT I STOPKA */
 .contact{text-align:center;padding-bottom:3rem}
 .contact p{max-width:46ch;margin-left:auto;margin-right:auto}
 .contact .cta{justify-content:center}
-footer{padding:2rem 1.2rem calc(env(safe-area-inset-bottom,0px) + 2.5rem);text-align:center;color:var(--muted);font-size:.9rem;background:var(--bg)}
+footer{padding:2rem 1.2rem calc(env(safe-area-inset-bottom,0px) + 2.5rem);text-align:center;
+  color:var(--muted);font-size:.9rem;background:var(--bg)}
+footer a{margin:0 .8rem;white-space:nowrap}
 
-/* REVEAL (one calm entrance per block) */
+/* POJAWIANIE SIĘ BLOKÓW */
 .js .rv{opacity:0;transition:opacity .8s ease}
 .js .rv.in{opacity:1}
 
+/* TELEFON: menu w jednym wierszu, bez kotwic */
 @media (max-width:48rem){
+  nav .anchor{display:none}
+  nav .long{display:none}
   .hero{grid-template-columns:1fr;padding-top:2rem}
   .portrait{max-width:20rem;order:-1}
 }
+
+/* OGRANICZONY RUCH */
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
-  .term::after{animation:none}
-  .js .rv{opacity:1;transition:none}
-  #rain{display:none}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .js .rv{opacity:1}
 }
+
+</style>
+
+<!-- Tylko to, co jest specyficzne dla ścieżki Data Analyst: kolory, deszcz, terminal -->
+<style>
+:root{
+  --bg:#000;--panel:rgba(0,0,0,.9);--panel-soft:rgba(0,0,0,.62);--nav-bg:rgba(0,0,0,.88);
+  --line:#0f6b27;--muted:#8fb89c;--ink:#f2f2f2;
+  --accent:#00ff41;--accent-text:#00ff41;--glow:rgba(0,255,65,.5);
+  --route:#ff4d3a;--route-text:#ff6a55;
+  color-scheme:dark}
+#rain{position:fixed;inset:0;width:100%;height:100%;z-index:-1;background:var(--bg)}
+.role{text-shadow:0 0 14px rgba(0,255,65,.45)}
+.portrait{box-shadow:0 0 40px rgba(0,255,65,.12)}
+.term{color:var(--accent);margin:0 0 1rem;font-size:.95rem}
+.term::after{content:"_";animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
 </style>
 </head>
 <body>
 <canvas id="rain" aria-hidden="true"></canvas>
 
 <nav aria-label="Main">
-  <a class="home" href="/">← 1000CV</a>
-  <a href="#about">About</a>
-  <a href="#skills">Skills</a>
-  <a href="#experience">Experience</a>
-  <a href="#contact">Contact</a>
-  <a class="route" href="/test/test-DE1">Switch to Data Engineer</a>
+  <a class="home" href="/test/1.html">← 1000CV</a>
+  <a class="anchor" href="#about">About</a>
+  <a class="anchor" href="#skills">Skills</a>
+  <a class="anchor" href="#experience">Experience</a>
+  <a class="anchor" href="#contact">Contact</a>
+  <a class="anchor" href="/test/test-reports1">Reports</a>
+  <a class="route" href="/test/test-DE1"><span class="long">Switch to </span>Data Engineer</a>
 </nav>
 
 <main>
@@ -138,7 +170,7 @@ footer{padding:2rem 1.2rem calc(env(safe-area-inset-bottom,0px) + 2.5rem);text-a
 <!-- ABOUT -->
 <section id="about">
   <h2>About me</h2>
-  <div class="story rv">
+  <div class="story box rv">
     <p>I started with numbers around products and prices. In 2020 I analysed sales data for more than 500 products across Amazon, eBay and Allegro, looking for trends and for the places where a price could be sharper. Excel, Power Query, VBA and SQL were my first real tools, and I haven’t stopped using them.</p>
     <p>At Kronospan I moved closer to the business. I combined SAP SD data with SQL queries so sales monitoring could be trusted, helped with budgeting through variance analysis, and presented findings to management. At Haddad Brands I learned how much a good semantic model matters: I built Power BI models and published 20+ dashboards so stakeholders could answer their own questions. I also automated recurring Excel reports with VBA and cut manual work by 30%.</p>
     <p>Today I work in Business Intelligence at Infor. I connect the data warehouse to semantic models and dashboards in Birst, define KPIs with stakeholders, and run process mining analyses: find the business problem, get the data, define events and attributes, build the report and present recommendations. Along the way I added formal training: a Data Analysis course at Cenit College in Ireland.</p>
@@ -164,7 +196,7 @@ footer{padding:2rem 1.2rem calc(env(safe-area-inset-bottom,0px) + 2.5rem);text-a
     <div class="box skill rv">
       <h3>Programming &amp; ETL</h3>
       <ul class="chips"><li>SQL</li><li>CTE</li><li>Query optimization</li><li>Data warehouse</li><li>ETL</li><li>Python</li><li>Pandas</li><li>NumPy</li><li>API</li><li>Automation</li></ul>
-      <p>Python and SQL for analysis, data preparation and automation.</p>
+      <p>SQL for data warehouse and ETL work. Python for Pandas, NumPy, APIs and automation.</p>
     </div>
     <div class="box skill rv">
       <h3>Process intelligence</h3>
@@ -255,21 +287,29 @@ footer{padding:2rem 1.2rem calc(env(safe-area-inset-bottom,0px) + 2.5rem);text-a
   <h2>Contact</h2>
   <p class="rv">If you have data that needs a report people will actually use, write to me.</p>
   <div class="cta rv">
-    <a class="btn solid" href="mailto:alexandre.dehina@yahoo.com">alexandre.dehina@yahoo.com</a>
+    <!-- Adres składany w JavaScript (mniej spamu). Bez JS zostaje zapis tekstowy i LinkedIn. -->
+    <a class="btn solid" id="mail" href="#contact">alexandre.dehina [at] yahoo.com</a>
     <a class="btn" href="https://www.linkedin.com/in/alexandre-dehina-646116183" target="_blank" rel="noopener">LinkedIn</a>
   </div>
 </section>
 </main>
 
 <footer>
-  <p><a href="/">Back to 1000CV</a></p>
+  <a href="/test/1.html">Back to the investigation</a>
+  <a href="/test/test-reports1">Get full reports here</a>
 </footer>
 
 <script>
 (function(){
   var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  /* Reveal blocks once */
+  /* E-mail składany dopiero w przeglądarce */
+  var mail = document.getElementById("mail");
+  var addr = ["alexandre.dehina", "yahoo.com"].join("@");
+  mail.href = "mailto:" + addr;
+  mail.textContent = addr;
+
+  /* Bloki pojawiają się raz, spokojnie */
   var items = document.querySelectorAll(".rv");
   if (reduce || !("IntersectionObserver" in window)) {
     items.forEach(function(e){ e.classList.add("in"); });
@@ -282,37 +322,45 @@ footer{padding:2rem 1.2rem calc(env(safe-area-inset-bottom,0px) + 2.5rem);text-a
     items.forEach(function(e){ io.observe(e); });
   }
 
-  /* Subtle Matrix rain: slower and sparser than the home page */
+  /* Deszcz: ograniczony ruch = brak animacji */
   if (reduce) return;
+
   var canvas = document.getElementById("rain");
   var ctx = canvas.getContext("2d");
-  var chars = "0123456789<>/{}[]=+*#%$&@".split("");
-  var size = 18, cols, drops, last = 0, running = true;
+  var chars = "0123456789%Σ".split("");   /* cyfry i wybrane symbole, bez katakany */
+  var size, cols, drops, W, H, last = 0, running = true, k = 1;
 
   function resize(){
     var dpr = Math.min(devicePixelRatio || 1, 2);
-    canvas.width = innerWidth * dpr;
-    canvas.height = innerHeight * dpr;
+    W = innerWidth; H = innerHeight;
+    canvas.width = W * dpr; canvas.height = H * dpr;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    cols = Math.ceil(innerWidth / size);
-    drops = Array.from({ length: cols }, function(){ return Math.random() * -80; });
-    ctx.fillStyle = "#000";
-    ctx.fillRect(0, 0, innerWidth, innerHeight);
+    size = W < 600 ? 28 : 22;               /* większy znak = mniej kolumn (strona główna: 16) */
+    cols = Math.ceil(W / size);
+    drops = Array.from({ length: cols }, function(){ return Math.random() * -60; });
+    ctx.fillStyle = "#000"; ctx.fillRect(0, 0, W, H);
+    onScroll();
   }
+
+  /* k: 1 w sekcji hero, spada do 0 niżej (efekt najsilniejszy na górze) */
+  function onScroll(){ k = Math.max(0, 1 - scrollY / (H * 0.9)); }
 
   function draw(t){
     if (!running) return;
-    if (t - last > 110) {
+    if (t - last > 95) {                    /* wolniej niż strona główna (55 ms) */
       last = t;
-      ctx.fillStyle = "rgba(0,0,0,0.09)";
-      ctx.fillRect(0, 0, innerWidth, innerHeight);
+      ctx.fillStyle = "rgba(0,0,0,0.1)";
+      ctx.fillRect(0, 0, W, H);
       ctx.font = size + "px monospace";
       for (var i = 0; i < cols; i++) {
-        if (i % 3 !== 0) continue; /* every third column only */
         var y = drops[i] * size;
-        ctx.fillStyle = Math.random() > 0.97 ? "#bfffd0" : "#00a82b";
+        var e = Math.abs((i * size + size / 2) / W - 0.5) * 2;   /* 0 = środek, 1 = brzeg */
+        var a = (0.1 + 0.8 * e * e) * (0.3 + 0.7 * k);           /* mocniej przy brzegach i w hero */
+        ctx.fillStyle = Math.random() > 0.97
+          ? "rgba(191,255,208," + Math.min(1, a + 0.2) + ")"
+          : "rgba(0,255,65," + a + ")";
         ctx.fillText(chars[(Math.random() * chars.length) | 0], i * size, y);
-        if (y > innerHeight && Math.random() > 0.98) drops[i] = 0;
+        if (y > H && Math.random() > 0.98) drops[i] = 0;
         drops[i]++;
       }
     }
@@ -321,6 +369,7 @@ footer{padding:2rem 1.2rem calc(env(safe-area-inset-bottom,0px) + 2.5rem);text-a
 
   resize();
   addEventListener("resize", resize);
+  addEventListener("scroll", onScroll, { passive: true });
   document.addEventListener("visibilitychange", function(){
     running = !document.hidden;
     if (running) requestAnimationFrame(draw);

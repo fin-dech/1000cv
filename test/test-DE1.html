@@ -9,7 +9,7 @@
 <meta property="og:site_name" content="1000CV.com">
 <meta property="og:title" content="Alexandre Dehina | Data Engineer / Analytics Engineer">
 <meta property="og:description" content="Outside the Matrix: pipelines, data warehouse design and analytics-ready data.">
-<meta property="og:image" content="https://1000CV.com/img/og-image.png">
+<meta property="og:image" content="https://1000cv.com/img/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
 <script>document.documentElement.classList.add("js");</script>
 <style>
@@ -20,8 +20,8 @@ body{margin:0;background:transparent;color:var(--ink);font-family:ui-monospace,"
 a{color:var(--red2)}
 a:focus-visible,button:focus-visible{outline:2px solid var(--amber);outline-offset:3px}
 
-/* Pipeline schematic on the ship's wall */
-#schema{position:fixed;inset:0;width:100%;height:100%;z-index:-1;opacity:.8;pointer-events:none}
+/* Pipeline schematic on the ship's wall (quieter than before: opacity .5) */
+#schema{position:fixed;inset:0;width:100%;height:100%;z-index:-1;opacity:.5;pointer-events:none}
 #schema .wire{fill:none;stroke:#2a3038;stroke-width:2}
 #schema .flow{fill:none;stroke:var(--red);stroke-width:2;stroke-dasharray:6 22;opacity:.45;animation:flow 9s linear infinite}
 #schema rect,#schema circle{fill:#0e1115;stroke:#2a3038;stroke-width:2}
@@ -46,12 +46,12 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--amber);outline-offs
 @keyframes flick{0%,100%{opacity:1}47%{opacity:.9}50%{opacity:.55}53%{opacity:.95}}
 
 /* NAV: ship console */
-nav{position:sticky;top:0;z-index:10;display:flex;flex-wrap:wrap;align-items:center;gap:.4rem 1.3rem;padding:.7rem clamp(1rem,4vw,2.5rem);padding-top:calc(env(safe-area-inset-top,0px) + .7rem);background:rgba(11,13,16,.93);border-bottom:3px solid var(--line);box-shadow:0 1px 0 #000}
-nav .home{font-weight:700;text-decoration:none;color:var(--ink);margin-right:auto}
+nav{position:sticky;top:0;z-index:10;display:flex;align-items:center;gap:.4rem 1.3rem;padding:.7rem clamp(1rem,4vw,2.5rem);padding-top:calc(env(safe-area-inset-top,0px) + .7rem);background:rgba(11,13,16,.93);border-bottom:3px solid var(--line);box-shadow:0 1px 0 #000}
+nav .home{font-weight:700;text-decoration:none;color:var(--ink);margin-right:auto;white-space:nowrap}
 nav .home:hover{color:var(--red2)}
-nav a:not(.home):not(.route){color:var(--muted);text-decoration:none;font-size:.9rem}
+nav a:not(.home):not(.route){color:var(--muted);text-decoration:none;font-size:.9rem;white-space:nowrap}
 nav a:not(.home):not(.route):hover{color:var(--ink)}
-.route{font-size:.82rem;text-decoration:none;color:#00ff41;border:1px solid #00ff41;padding:0 .7em}
+.route{font-size:.82rem;text-decoration:none;color:#00ff41;border:1px solid #00ff41;padding:0 .7em;white-space:nowrap}
 .route:hover{background:#00ff41;color:#0b0d10}
 
 main{padding-bottom:2rem}
@@ -71,6 +71,7 @@ p{margin:0 0 1rem}
 
 /* HERO: photo left, text right */
 .hero{min-height:calc(100vh - 3.5rem);display:grid;grid-template-columns:1fr 1.25fr;gap:clamp(1.5rem,5vw,4rem);align-items:center;padding-top:3rem}
+.hero>div{background:rgba(11,13,16,.74);padding:clamp(1rem,3vw,1.6rem)}
 .cam{margin:0;position:relative}
 .frame{position:relative;aspect-ratio:4/5;background:#0e1115;border:1px solid var(--line);overflow:hidden}
 .frame img{display:block;width:100%;height:100%;object-fit:cover;filter:saturate(.85) contrast(1.05)}
@@ -93,6 +94,8 @@ p{margin:0 0 1rem}
 .btn{display:inline-block;padding:.6rem 1.2rem;border:1px solid var(--red);color:var(--red2);text-decoration:none;clip-path:polygon(0 0,calc(100% - 10px) 0,100% 10px,100% 100%,10px 100%,0 calc(100% - 10px))}
 .btn.solid{background:var(--red);color:#0b0d10;font-weight:700}
 .btn:hover{background:var(--red2);color:#0b0d10}
+/* clip-path cuts the outline off, so focus is shown with a colour change instead */
+.btn:focus-visible{outline:none;background:var(--amber);color:#0b0d10;border-color:var(--amber)}
 
 /* ABOUT */
 .story{max-width:68ch}
@@ -111,12 +114,11 @@ p{margin:0 0 1rem}
 .spec small{color:var(--muted);font-size:.8rem}
 .skill>p{font-size:.88rem;color:var(--muted);margin:.8rem 0 0}
 
-/* EXPERIENCE: data flow */
+/* EXPERIENCE: data flow. The node sits on the <li>, outside the clipped box, so it stays visible */
 .flowline{margin:0;padding:0 0 0 2rem;list-style:none;position:relative}
 .flowline::before{content:"";position:absolute;left:.55rem;top:0;bottom:0;width:4px;background:repeating-linear-gradient(180deg,var(--red) 0 10px,var(--line) 10px 22px);opacity:.7;animation:pipe 4s linear infinite}
 @keyframes pipe{to{background-position:0 22px}}
 .job{position:relative;margin-bottom:1.4rem}
-.job::marker{content:""}
 .job>.node{position:absolute;left:-1.85rem;top:1.3rem;z-index:2;width:.9rem;height:.9rem;background:var(--bg);border:3px solid var(--amber)}
 .job h3{font-size:1.1rem;color:var(--ink)}
 .meta{color:var(--amber);font-size:.86rem;margin:0 0 .8rem}
@@ -124,18 +126,24 @@ p{margin:0 0 1rem}
 .job ul.d li{margin-bottom:.45rem;font-size:.94rem}
 .edu{display:grid;grid-template-columns:repeat(auto-fit,minmax(18rem,1fr));gap:1.1rem;margin-top:1.6rem}
 
-/* CONTACT + ROUTE SWITCH */
+/* CONTACT */
 .contact{text-align:center;padding-bottom:2rem}
 .contact p{max-width:46ch;margin-left:auto;margin-right:auto}
 .contact .cta{justify-content:center}
 footer{padding:2rem 1.2rem calc(env(safe-area-inset-bottom,0px) + 2.5rem);text-align:center;color:var(--muted);font-size:.9rem}
+footer a{margin:0 .8rem;white-space:nowrap}
 
 .js .rv{opacity:0;transition:opacity .8s ease}
 .js .rv.in{opacity:1}
 
+/* Phone: one-row menu, quieter background */
 @media (max-width:48rem){
+  nav .anchor,nav .long{display:none}
   .hero{grid-template-columns:1fr;padding-top:2rem}
   .cam{max-width:20rem}
+}
+@media (max-width:37.5rem){
+  #schema .flow,#cables .lamp,.flowline::before{animation:none}
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
@@ -191,12 +199,13 @@ footer{padding:2rem 1.2rem calc(env(safe-area-inset-bottom,0px) + 2.5rem);text-a
 </svg>
 
 <nav aria-label="Main">
-  <a class="home" href="https://1000cv.com/test/1.html">← 1000CV</a>
-  <a href="#about">About</a>
-  <a href="#skills">Skills</a>
-  <a href="#experience">Experience</a>
-  <a href="#contact">Contact</a>
-  <a class="route" href="/test/test-DA1">Switch to Data Analyst</a>
+  <a class="home" href="/test/1.html">← 1000CV</a>
+  <a class="anchor" href="#about">About</a>
+  <a class="anchor" href="#skills">Skills</a>
+  <a class="anchor" href="#experience">Experience</a>
+  <a class="anchor" href="#contact">Contact</a>
+  <a class="anchor" href="/test/test-reports1">Reports</a>
+  <a class="route" href="/test/test-DA1"><span class="long">Switch to </span>Data Analyst</a>
 </nav>
 
 <main>
@@ -302,51 +311,59 @@ footer{padding:2rem 1.2rem calc(env(safe-area-inset-bottom,0px) + 2.5rem);text-a
 <section id="experience">
   <h2>Experience</h2>
   <ol class="flowline">
-    <li class="job box rv">
+    <li class="job rv">
       <span class="node"></span>
-      <h3>Data Engineer (Business Intelligence), Infor Sp. z o.o.</h3>
-      <p class="meta">09/2024 – present | Wrocław, Poland</p>
-      <ul class="d">
-        <li>Built and optimized ETL/ELT pipelines based on Data Vault and Business Vault modeling, ensuring reliable data flows and resolving production issues.</li>
-        <li>Designed and maintained data flows to Snowflake and Infor Cloud, ensuring reliable delivery of analytics-ready datasets.</li>
-        <li>Managed deployments across DEV/UAT/PROD environments and prepared technical and business documentation to support BI governance.</li>
-        <li>Monitored data quality, performed root cause analysis and implemented fixes to maintain trusted reporting.</li>
-        <li>Built end-to-end reporting solutions, integrating data warehouse flows with BI semantic models and dashboards in Birst.</li>
-        <li>Defined KPIs and reporting requirements with stakeholders, aligning analytics with business needs.</li>
-        <li>Ran process mining analyses: gathered business issues, sourced data from cloud systems, defined events and attributes, built reports and presented recommendations.</li>
-        <li>Automated reporting (alerts, scheduled distribution), enabling self-service analytics for business users.</li>
-      </ul>
+      <div class="box">
+        <h3>Data Engineer (Business Intelligence), Infor Sp. z o.o.</h3>
+        <p class="meta">09/2024 – present | Wrocław, Poland</p>
+        <ul class="d">
+          <li>Built and optimized ETL/ELT pipelines based on Data Vault and Business Vault modeling, ensuring reliable data flows and resolving production issues.</li>
+          <li>Designed and maintained data flows to Snowflake and Infor Cloud, ensuring reliable delivery of analytics-ready datasets.</li>
+          <li>Managed deployments across DEV/UAT/PROD environments and prepared technical and business documentation to support BI governance.</li>
+          <li>Monitored data quality, performed root cause analysis and implemented fixes to maintain trusted reporting.</li>
+          <li>Built end-to-end reporting solutions, integrating data warehouse flows with BI semantic models and dashboards in Birst.</li>
+          <li>Defined KPIs and reporting requirements with stakeholders, aligning analytics with business needs.</li>
+          <li>Ran process mining analyses: gathered business issues, sourced data from cloud systems, defined events and attributes, built reports and presented recommendations.</li>
+          <li>Automated reporting (alerts, scheduled distribution), enabling self-service analytics for business users.</li>
+        </ul>
+      </div>
     </li>
-    <li class="job box rv">
+    <li class="job rv">
       <span class="node"></span>
-      <h3>Business Data Analyst, Haddad Brands</h3>
-      <p class="meta">06/2022 – 09/2024 | New York, USA</p>
-      <ul class="d">
-        <li>Developed and optimized SQL queries to streamline reporting pipelines and improve data accuracy.</li>
-        <li>Designed and implemented semantic models in Power BI and published 20+ dashboards for self-service analytics.</li>
-        <li>Automated recurring Excel reports with VBA and macros, reducing manual workload by 30%.</li>
-        <li>Designed KPIs with business, PM and Sales teams; kept documentation in Confluence and tracked tasks in Jira.</li>
-        <li>Presented results to management and trained business stakeholders in Excel.</li>
-      </ul>
+      <div class="box">
+        <h3>Business Data Analyst, Haddad Brands</h3>
+        <p class="meta">06/2022 – 09/2024 | New York, USA</p>
+        <ul class="d">
+          <li>Developed and optimized SQL queries to streamline reporting pipelines and improve data accuracy.</li>
+          <li>Designed and implemented semantic models in Power BI and published 20+ dashboards for self-service analytics.</li>
+          <li>Automated recurring Excel reports with VBA and macros, reducing manual workload by 30%.</li>
+          <li>Designed KPIs with business, PM and Sales teams; kept documentation in Confluence and tracked tasks in Jira.</li>
+          <li>Presented results to management and trained business stakeholders in Excel.</li>
+        </ul>
+      </div>
     </li>
-    <li class="job box rv">
+    <li class="job rv">
       <span class="node"></span>
-      <h3>Sales Analyst, Kronospan KO Sp. z o.o.</h3>
-      <p class="meta">03/2021 – 06/2022 | Strzelce Opolskie, Poland</p>
-      <ul class="d">
-        <li>Integrated SAP SD data with SQL queries to generate accurate reports and improve the reliability of sales monitoring.</li>
-        <li>Analysed sales data for hundreds of products in Excel and Google Sheets; supported budgeting through variance analysis and extrapolations.</li>
-        <li>Presented to management and acted as deputy shift manager when needed.</li>
-      </ul>
+      <div class="box">
+        <h3>Sales Analyst, Kronospan KO Sp. z o.o.</h3>
+        <p class="meta">03/2021 – 06/2022 | Strzelce Opolskie, Poland</p>
+        <ul class="d">
+          <li>Integrated SAP SD data with SQL queries to generate accurate reports and improve the reliability of sales monitoring.</li>
+          <li>Analysed sales data for hundreds of products in Excel and Google Sheets; supported budgeting through variance analysis and extrapolations.</li>
+          <li>Presented to management and acted as deputy shift manager when needed.</li>
+        </ul>
+      </div>
     </li>
-    <li class="job box rv">
+    <li class="job rv">
       <span class="node"></span>
-      <h3>E-commerce Data Analyst, Inntrade S.C.</h3>
-      <p class="meta">01/2020 – 12/2020 | Wrocław, Poland</p>
-      <ul class="d">
-        <li>Analysed large e-commerce datasets (Amazon, eBay, Allegro) to identify sales trends and growth opportunities.</li>
-        <li>Ran competitive price analysis with advanced Excel (Power Query, VBA) and SQL; prepared business reports and presentations.</li>
-      </ul>
+      <div class="box">
+        <h3>E-commerce Data Analyst, Inntrade S.C.</h3>
+        <p class="meta">01/2020 – 12/2020 | Wrocław, Poland</p>
+        <ul class="d">
+          <li>Analysed large e-commerce datasets (Amazon, eBay, Allegro) to identify sales trends and growth opportunities.</li>
+          <li>Ran competitive price analysis with advanced Excel (Power Query, VBA) and SQL; prepared business reports and presentations.</li>
+        </ul>
+      </div>
     </li>
   </ol>
 
@@ -369,18 +386,26 @@ footer{padding:2rem 1.2rem calc(env(safe-area-inset-bottom,0px) + 2.5rem);text-a
   <h2>Contact</h2>
   <p class="rv">If your data needs a pipeline people can rely on, write to me.</p>
   <div class="cta rv">
-    <a class="btn solid" href="mailto:alexandre.dehina@yahoo.com">alexandre.dehina@yahoo.com</a>
+    <!-- Adres składany w JavaScript (mniej spamu). Bez JS zostaje zapis tekstowy i LinkedIn. -->
+    <a class="btn solid" id="mail" href="#contact">alexandre.dehina [at] yahoo.com</a>
     <a class="btn" href="https://www.linkedin.com/in/alexandre-dehina-646116183" target="_blank" rel="noopener">LinkedIn</a>
   </div>
 </section>
 </main>
 
 <footer>
-  <p><a href="https://1000cv.com/test/1.html">Back to 1000CV</a></p>
+  <a href="/test/1.html">Back to 1000CV</a>
+  <a href="/test/test-reports1">Get full reports here</a>
 </footer>
 
 <script>
 (function(){
+  /* E-mail składany dopiero w przeglądarce */
+  var mail = document.getElementById("mail");
+  var addr = ["alexandre.dehina", "yahoo.com"].join("@");
+  mail.href = "mailto:" + addr;
+  mail.textContent = addr;
+
   var items = document.querySelectorAll(".rv");
   var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   if (reduce || !("IntersectionObserver" in window)) {

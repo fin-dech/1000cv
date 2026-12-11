@@ -13,117 +13,133 @@
 <meta name="twitter:card" content="summary_large_image">
 <script>document.documentElement.classList.add("js");</script>
 <style>
-:root{--bg:#0b0d10;--panel:#14181d;--line:#2a3038;--red:#ff4d3a;--red2:#ff6a55;--amber:#ffb347;--ink:#e8e6e1;--muted:#9aa3ad;color-scheme:dark}
+:root{--bg:#0a0e14;--panel:#121923;--line:#26323f;--blue:#008CFF;--blue2:#4CC9FF;--amber:#ffb347;--ink:#e8e6e1;--muted:#9aa3ad;color-scheme:dark}
 *{box-sizing:border-box}
 html{background:var(--bg);scroll-behavior:smooth;scroll-padding-top:4.2rem}
 body{margin:0;background:transparent;color:var(--ink);font-family:ui-monospace,"Cascadia Mono","SF Mono",Menlo,Consolas,monospace;line-height:1.7}
-a{color:var(--red2)}
+a{color:var(--blue2)}
 a:focus-visible,button:focus-visible{outline:2px solid var(--amber);outline-offset:3px}
 
 /* TŁO: kadłub statku. Tylko CSS: gradienty, cienie i pseudo-elementy. Bez obrazów i SVG. */
-html{background:#0b0d10}
+html{background:#0a0e14}
 
-/* Warstwa 1: konstrukcja (płyty, szczeliny, żebra, nity, zużycie). Pierwsza na liście = na wierzchu. */
-body::before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;transform:translateZ(0);background:
+/* Warstwa 1: konstrukcja (płyty, szczeliny, żebra, nity, zużycie). Niebieskawe krawędzie szwów jak przewody pod napięciem. */
+body::before{content:"";position:fixed;inset:0;z-index:-3;pointer-events:none;transform:translateZ(0);background:
   /* szczotkowany, zużyty metal */
-  repeating-linear-gradient(92deg,rgba(255,255,255,.014) 0 1px,transparent 1px 6px),
+  repeating-linear-gradient(92deg,rgba(120,190,255,.016) 0 1px,transparent 1px 6px),
   repeating-linear-gradient(0deg,rgba(0,0,0,.07) 0 1px,transparent 1px 5px),
-  /* zacieki, brud i lekka rdza */
+  /* zacieki, brud i niebieskie przebarwienia */
   radial-gradient(ellipse 34vw 16vh at 28vw 70vh,rgba(0,0,0,.40),transparent 70%),
   radial-gradient(ellipse 22vw 30vh at 88vw 55vh,rgba(0,0,0,.35),transparent 70%),
-  radial-gradient(ellipse 30vw 10vh at 78vw 100%,rgba(120,44,24,.16),transparent 70%),
-  radial-gradient(ellipse 14vw 7vh at 16vw 76vh,rgba(120,44,24,.12),transparent 70%),
+  radial-gradient(ellipse 30vw 10vh at 78vw 100%,rgba(0,90,170,.18),transparent 70%),
+  radial-gradient(ellipse 14vw 7vh at 16vw 76vh,rgba(0,110,200,.14),transparent 70%),
   /* nity: rząd przy szwie pionowym i rząd na dolnej belce */
-  radial-gradient(circle,#434b56 0 1.4px,#06080a 2.2px,transparent 3px) calc(19vw + 10px) 12px/8px 96px repeat-y,
-  radial-gradient(circle,#434b56 0 1.4px,#06080a 2.2px,transparent 3px) 24px calc(76vh + 7px)/120px 8px repeat-x,
+  radial-gradient(circle,#4a6078 0 1.4px,#05080c 2.2px,transparent 3px) calc(19vw + 10px) 12px/8px 96px repeat-y,
+  radial-gradient(circle,#4a6078 0 1.4px,#05080c 2.2px,transparent 3px) 24px calc(76vh + 7px)/120px 8px repeat-x,
   /* żebra konstrukcyjne (różnej długości) */
-  linear-gradient(90deg,#05070a,#1c222a 38%,#0f1318 62%,#05070a) 7vw 0/28px 100% no-repeat,
-  linear-gradient(90deg,#05070a,#1c222a 38%,#0f1318 62%,#05070a) 64vw 0/22px 76vh no-repeat,
-  linear-gradient(180deg,#05070a,#202730 40%,#0d1115 68%,#04060a) 0 76vh/100% 22px no-repeat,
-  linear-gradient(180deg,#05070a,#1c222a 45%,#0c1014 70%,#05070a) 41vw 27vh/59vw 16px no-repeat,
-  /* szczeliny między płytami: ciemny rowek i jasna krawędź */
-  linear-gradient(#04060a,#04060a) 19vw 0/4px 100% no-repeat,
-  linear-gradient(#262d36,#262d36) calc(19vw + 4px) 0/1px 100% no-repeat,
-  linear-gradient(#04060a,#04060a) 41vw 0/4px 27vh no-repeat,
-  linear-gradient(#262d36,#262d36) calc(41vw + 4px) 0/1px 27vh no-repeat,
-  linear-gradient(#04060a,#04060a) 78vw 43vh/4px 33vh no-repeat,
-  linear-gradient(#262d36,#262d36) calc(78vw + 4px) 43vh/1px 33vh no-repeat,
+  linear-gradient(90deg,#04070b,#1a2534 38%,#0d141c 62%,#04070b) 7vw 0/28px 100% no-repeat,
+  linear-gradient(90deg,#04070b,#1a2534 38%,#0d141c 62%,#04070b) 64vw 0/22px 76vh no-repeat,
+  linear-gradient(180deg,#04070b,#1e2b3a 40%,#0b1118 68%,#03060a) 0 76vh/100% 22px no-repeat,
+  linear-gradient(180deg,#04070b,#1a2534 45%,#0a1017 70%,#04070b) 41vw 27vh/59vw 16px no-repeat,
+  /* szczeliny między płytami: ciemny rowek i podświetlona krawędź */
+  linear-gradient(#03060a,#03060a) 19vw 0/4px 100% no-repeat,
+  linear-gradient(#1c5a96,#1c5a96) calc(19vw + 4px) 0/1px 100% no-repeat,
+  linear-gradient(#03060a,#03060a) 41vw 0/4px 27vh no-repeat,
+  linear-gradient(#1c5a96,#1c5a96) calc(41vw + 4px) 0/1px 27vh no-repeat,
+  linear-gradient(#03060a,#03060a) 78vw 43vh/4px 33vh no-repeat,
+  linear-gradient(#1c5a96,#1c5a96) calc(78vw + 4px) 43vh/1px 33vh no-repeat,
   /* duże, asymetryczne segmenty kadłuba */
-  linear-gradient(170deg,#161b21,#0f1318) 0 0/19vw 76vh no-repeat,
-  linear-gradient(200deg,#13171c,#0e1115) 23vw 0/18vw 76vh no-repeat,
-  linear-gradient(120deg,#171c22,#0d1014) 45vw 0/55vw 27vh no-repeat,
-  linear-gradient(160deg,#11151a,#0c0f13) 45vw 43vh/33vw 33vh no-repeat,
-  linear-gradient(#0e1115,#090b0e)}
+  linear-gradient(170deg,#141d29,#0d141c) 0 0/19vw 76vh no-repeat,
+  linear-gradient(200deg,#111a25,#0c1219) 23vw 0/18vw 76vh no-repeat,
+  linear-gradient(120deg,#152030,#0b1118) 45vw 0/55vw 27vh no-repeat,
+  linear-gradient(160deg,#0f1822,#0a1017) 45vw 43vh/33vw 33vh no-repeat,
+  linear-gradient(#0c1118,#070a0e)}
 
-/* Warstwa 2: światło (lampy, refleksy, winieta). Środek ekranu zostaje ciemny i spokojny. */
+/* Warstwa 2: przepływ energii. Krótkie impulsy biegną wzdłuż szwów i belek. */
+html::before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;transform:translateZ(0);
+  background-repeat:no-repeat;
+  background-image:
+    linear-gradient(180deg,transparent,#008CFF 65%,#4CC9FF),
+    linear-gradient(90deg,transparent,#008CFF 65%,#4CC9FF),
+    linear-gradient(180deg,transparent,#008CFF 65%,#4CC9FF),
+    linear-gradient(90deg,transparent,#008CFF 65%,#4CC9FF);
+  background-size:2px 22vh,26vw 2px,2px 14vh,16vw 2px;
+  background-position:calc(19vw + 1px) -22vh,-26vw calc(76vh + 10px),calc(78vw + 1px) 43vh,41vw calc(27vh + 7px);
+  opacity:.9;animation:flow 8s linear infinite}
+@keyframes flow{to{background-position:calc(19vw + 1px) 100vh,100vw calc(76vh + 10px),calc(78vw + 1px) calc(76vh - 14vh),100vw calc(27vh + 7px)}}
+
+/* Warstwa 3: światło (lampy, poświaty, winieta). Środek ekranu zostaje ciemny i spokojny. */
 body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;transform:translateZ(0);
   animation:breathe 12s ease-in-out infinite;background:
   radial-gradient(circle,#ffb347 0 2px,rgba(255,179,71,.25) 3px,transparent 7px) calc(7vw + 7px) 18vh/14px 14px no-repeat,
-  radial-gradient(circle,#ff6a55 0 2px,rgba(255,77,58,.25) 3px,transparent 7px) calc(64vw + 4px) 31vh/14px 14px no-repeat,
-  radial-gradient(ellipse 26vw 20vh at 12vw -3vh,rgba(255,106,85,.17),transparent 72%),
+  radial-gradient(circle,#4CC9FF 0 2px,rgba(0,140,255,.3) 3px,transparent 7px) calc(64vw + 4px) 31vh/14px 14px no-repeat,
+  radial-gradient(ellipse 26vw 20vh at 12vw -3vh,rgba(76,201,255,.18),transparent 72%),
   radial-gradient(ellipse 16vw 12vh at 88vw -2vh,rgba(255,179,71,.10),transparent 72%),
-  radial-gradient(circle 7vw at 93vw 86vh,rgba(255,77,58,.11),transparent 70%),
-  radial-gradient(ellipse 58vw 92vh at 50% 48%,rgba(9,11,14,.55),transparent 78%),
-  radial-gradient(ellipse 120% 100% at 50% 40%,transparent 45%,rgba(0,0,0,.72) 100%)}
+  radial-gradient(circle 8vw at 93vw 86vh,rgba(0,140,255,.14),transparent 70%),
+  radial-gradient(ellipse 70vw 7vh at 50vw 76vh,rgba(0,140,255,.10),transparent 75%),
+  radial-gradient(ellipse 3vw 60vh at 19vw 35vh,rgba(0,140,255,.10),transparent 75%),
+  radial-gradient(ellipse 58vw 92vh at 50% 48%,rgba(8,11,16,.55),transparent 78%),
+  radial-gradient(ellipse 120% 100% at 50% 40%,transparent 45%,rgba(0,3,9,.72) 100%)}
 @keyframes breathe{50%{opacity:.86}}
 
 /* NAV: ship console */
-nav{position:sticky;top:0;z-index:10;display:flex;align-items:center;gap:.4rem 1.3rem;padding:.7rem clamp(1rem,4vw,2.5rem);padding-top:calc(env(safe-area-inset-top,0px) + .7rem);background:rgba(11,13,16,.93);border-bottom:3px solid var(--line);box-shadow:0 1px 0 #000}
+nav{position:sticky;top:0;z-index:10;display:flex;align-items:center;gap:.4rem 1.3rem;padding:.7rem clamp(1rem,4vw,2.5rem);padding-top:calc(env(safe-area-inset-top,0px) + .7rem);background:rgba(10,14,20,.93);border-bottom:3px solid var(--line);box-shadow:0 1px 0 #000,0 3px 16px rgba(0,140,255,.12)}
 nav .home{font-weight:700;text-decoration:none;color:var(--ink);margin-right:auto;white-space:nowrap}
-nav .home:hover{color:var(--red2)}
+nav .home:hover{color:var(--blue2)}
 nav a:not(.home):not(.route){color:var(--muted);text-decoration:none;font-size:.9rem;white-space:nowrap}
 nav a:not(.home):not(.route):hover{color:var(--ink)}
 .route{font-size:.82rem;text-decoration:none;color:#00ff41;border:1px solid #00ff41;padding:0 .7em;white-space:nowrap}
-.route:hover{background:#00ff41;color:#0b0d10}
+.route:hover{background:#00ff41;color:#0a0e14}
 
 main{padding-bottom:2rem}
 section{max-width:68rem;margin:0 auto;padding:4.5rem clamp(1rem,4vw,2.5rem) 1rem}
 h2{margin:0 0 1.6rem;font-size:clamp(1.5rem,4vw,2.2rem);letter-spacing:.04em;display:flex;align-items:center;gap:.8rem}
-h2::before{content:"";width:.9rem;height:.9rem;background:var(--red);box-shadow:0 0 12px rgba(255,77,58,.55);flex:none}
+h2::before{content:"";width:.9rem;height:.9rem;background:var(--blue);box-shadow:0 0 12px rgba(0,140,255,.6);flex:none}
 h2::after{content:"";height:3px;flex:1;background:repeating-linear-gradient(90deg,var(--line) 0 10px,transparent 10px 16px)}
-h3{margin:0 0 .5rem;color:var(--red2);font-size:1rem}
+h3{margin:0 0 .5rem;color:var(--blue2);font-size:1rem}
 p{margin:0 0 1rem}
-.small{color:var(--muted);font-size:.9rem}
 
 /* Hull plate: chamfered metal panel with rivets */
 .box{position:relative;padding:clamp(1.1rem,3vw,1.7rem);background:var(--line);clip-path:polygon(0 0,calc(100% - 16px) 0,100% 16px,100% 100%,16px 100%,0 calc(100% - 16px))}
-.box::before{content:"";position:absolute;inset:1px;background:repeating-linear-gradient(0deg,rgba(255,255,255,.014) 0 1px,transparent 1px 3px),var(--panel);clip-path:polygon(0 0,calc(100% - 15.5px) 0,100% 15.5px,100% 100%,15.5px 100%,0 calc(100% - 15.5px))}
-.box::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle,#3b434d 45%,transparent 50%) 22px 8px/7px 7px no-repeat,radial-gradient(circle,#3b434d 45%,transparent 50%) calc(100% - 30px) calc(100% - 15px)/7px 7px no-repeat}
+.box::before{content:"";position:absolute;inset:1px;background:repeating-linear-gradient(0deg,rgba(120,190,255,.016) 0 1px,transparent 1px 3px),var(--panel);clip-path:polygon(0 0,calc(100% - 15.5px) 0,100% 15.5px,100% 100%,15.5px 100%,0 calc(100% - 15.5px))}
+.box::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle,#3f5266 45%,transparent 50%) 22px 8px/7px 7px no-repeat,radial-gradient(circle,#3f5266 45%,transparent 50%) calc(100% - 30px) calc(100% - 15px)/7px 7px no-repeat}
 .box>*{position:relative;z-index:1}
 
-/* HERO: photo left, text right */
-.hero{min-height:calc(100vh - 3.5rem);display:grid;grid-template-columns:1fr 1.25fr;gap:clamp(1.5rem,5vw,4rem);align-items:center;padding-top:3rem}
-.hero>div{background:rgba(11,13,16,.74);padding:clamp(1rem,3vw,1.6rem)}
+/* HERO: photo left, wider text panel right */
+.hero{max-width:76rem;min-height:calc(100vh - 3.5rem);display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.5fr);gap:clamp(1.5rem,4vw,3rem);align-items:center;padding-top:3rem}
+.hero>div{background:rgba(10,14,20,.78);padding:clamp(1rem,3vw,1.6rem)}
 .cam{margin:0;position:relative}
-.frame{position:relative;aspect-ratio:4/5;background:#0e1115;border:1px solid var(--line);overflow:hidden}
+.frame{position:relative;aspect-ratio:4/5;background:#0c1118;border:1px solid var(--line);overflow:hidden}
 .frame img{display:block;width:100%;height:100%;object-fit:cover;filter:saturate(.85) contrast(1.05)}
-.frame::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 35%,rgba(255,106,85,.13) 50%,transparent 65%) -150% 0/250% 100%;animation:sweep 9s ease-in-out infinite}
+.frame::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 35%,rgba(76,201,255,.14) 50%,transparent 65%) -150% 0/250% 100%;animation:sweep 9s ease-in-out infinite}
 @keyframes sweep{to{background-position:150% 0}}
 .frame .ph{display:none;position:absolute;inset:0;place-items:center;text-align:center;padding:1rem;color:var(--muted);font-size:.9rem}
 .frame.missing img{display:none}
 .frame.missing .ph{display:grid}
-.cam i{position:absolute;width:22px;height:22px;border:3px solid var(--red);opacity:.8}
+.cam i{position:absolute;width:22px;height:22px;border:3px solid var(--blue);opacity:.85}
 .cam i:nth-of-type(1){top:-6px;left:-6px;border-right:0;border-bottom:0}
 .cam i:nth-of-type(2){bottom:-6px;right:-6px;border-left:0;border-top:0}
 .cam figcaption{margin-top:.8rem;font-size:.82rem;color:var(--muted)}
-.led{display:inline-block;width:.6rem;height:.6rem;margin-right:.5rem;border-radius:50%;background:var(--red);box-shadow:0 0 8px rgba(255,77,58,.6);animation:pulse 4s ease-in-out infinite}
+.led{display:inline-block;width:.6rem;height:.6rem;margin-right:.5rem;border-radius:50%;background:var(--blue2);box-shadow:0 0 8px rgba(0,140,255,.8);animation:pulse 4s ease-in-out infinite}
 @keyframes pulse{50%{opacity:.45}}
-.log{color:var(--muted);margin:0 0 1rem;font-size:.9rem}
+.log{color:var(--muted);margin:0 0 .6rem;font-size:.9rem}
+.status{margin:0 0 .15rem;font-size:.95rem;font-weight:700;letter-spacing:.06em;color:var(--blue2);text-shadow:0 0 10px rgba(0,140,255,.5)}
+.current{margin:0 0 1rem;font-size:.8rem;color:var(--muted)}
 .hero h1{margin:0;font-size:clamp(2.2rem,6.5vw,4.2rem);line-height:1.05}
-.role{margin:.8rem 0 1.4rem;font-size:clamp(1.05rem,2.6vw,1.5rem);color:var(--red2)}
+.role{margin:.8rem 0 1.4rem;font-size:clamp(1.05rem,2.6vw,1.5rem);color:var(--blue2)}
 .lead{max-width:52ch;font-size:1.05rem}
 .cta{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.6rem}
-.btn{display:inline-block;padding:.6rem 1.2rem;border:1px solid var(--red);color:var(--red2);text-decoration:none;clip-path:polygon(0 0,calc(100% - 10px) 0,100% 10px,100% 100%,10px 100%,0 calc(100% - 10px))}
-.btn.solid{background:var(--red);color:#0b0d10;font-weight:700}
-.btn:hover{background:var(--red2);color:#0b0d10}
+.btn{display:inline-block;padding:.6rem 1.2rem;border:1px solid var(--blue);color:var(--blue2);text-decoration:none;clip-path:polygon(0 0,calc(100% - 10px) 0,100% 10px,100% 100%,10px 100%,0 calc(100% - 10px))}
+.btn.solid{background:var(--blue);color:#04080d;font-weight:700}
+.btn:hover{background:var(--blue2);color:#04080d}
 /* clip-path cuts the outline off, so focus is shown with a colour change instead */
-.btn:focus-visible{outline:none;background:var(--amber);color:#0b0d10;border-color:var(--amber)}
+.btn:focus-visible{outline:none;background:var(--amber);color:#04080d;border-color:var(--amber)}
 
 /* ABOUT */
 .story{max-width:68ch}
 .story p{font-size:1.02rem}
 .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(11rem,1fr));gap:.8rem;margin-top:1.6rem}
-.facts div{background:var(--panel);border-left:3px solid var(--red);padding:.7rem 1rem}
+.facts div{background:var(--panel);border-left:3px solid var(--blue);padding:.7rem 1rem}
 .facts b{display:block;font-size:1.05rem;color:var(--ink);line-height:1.4}
 .facts span{font-size:.85rem;color:var(--muted)}
 
@@ -131,22 +147,10 @@ p{margin:0 0 1rem}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(17rem,1fr));gap:1.1rem}
 .spec{list-style:none;margin:0;padding:0}
 .spec li{display:flex;gap:.7rem;align-items:baseline;padding:.35rem 0;border-top:1px dashed var(--line);font-size:.9rem}
-.spec li::before{content:"";flex:none;width:.5rem;height:.5rem;background:var(--red);box-shadow:0 0 6px rgba(255,77,58,.5)}
+.spec li::before{content:"";flex:none;width:.5rem;height:.5rem;background:var(--blue);box-shadow:0 0 6px rgba(0,140,255,.6)}
 .spec.dim li::before{background:var(--amber);box-shadow:none;opacity:.8}
 .spec small{color:var(--muted);font-size:.8rem}
 .skill>p{font-size:.88rem;color:var(--muted);margin:.8rem 0 0}
-
-/* EXPERIENCE: data flow. The node sits on the <li>, outside the clipped box, so it stays visible */
-.flowline{margin:0;padding:0 0 0 2rem;list-style:none;position:relative}
-.flowline::before{content:"";position:absolute;left:.55rem;top:0;bottom:0;width:4px;background:repeating-linear-gradient(180deg,var(--red) 0 10px,var(--line) 10px 22px);opacity:.7;animation:pipe 4s linear infinite}
-@keyframes pipe{to{background-position:0 22px}}
-.job{position:relative;margin-bottom:1.4rem}
-.job>.node{position:absolute;left:-1.85rem;top:1.3rem;z-index:2;width:.9rem;height:.9rem;background:var(--bg);border:3px solid var(--amber)}
-.job h3{font-size:1.1rem;color:var(--ink)}
-.meta{color:var(--amber);font-size:.86rem;margin:0 0 .8rem}
-.job ul.d{margin:0;padding-left:1.1rem}
-.job ul.d li{margin-bottom:.45rem;font-size:.94rem}
-.edu{display:grid;grid-template-columns:repeat(auto-fit,minmax(18rem,1fr));gap:1.1rem;margin-top:1.6rem}
 
 /* CONTACT */
 .contact{text-align:center;padding-bottom:2rem}
@@ -158,6 +162,10 @@ footer a{margin:0 .8rem;white-space:nowrap}
 .js .rv{opacity:0;transition:opacity .8s ease}
 .js .rv.in{opacity:1}
 
+/* Desktop: the full title stays on one line */
+@media (min-width:64rem){
+  .role{white-space:nowrap}
+}
 /* Phone: one-row menu, quieter background */
 @media (max-width:48rem){
   nav .anchor,nav .long{display:none}
@@ -165,11 +173,13 @@ footer a{margin:0 .8rem;white-space:nowrap}
   .cam{max-width:20rem}
 }
 @media (max-width:37.5rem){
-  .flowline::before,body::after{animation:none}
+  body::after{animation:none}
+  html::before{display:none}
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
-  .led,.frame::after,.flowline::before,body::after{animation:none}
+  .led,.frame::after,body::after{animation:none}
+  html::before{display:none}
   .js .rv{opacity:1;transition:none}
 }
 </style>
@@ -180,7 +190,6 @@ footer a{margin:0 .8rem;white-space:nowrap}
   <a class="home" href="/test/1.html">← 1000CV</a>
   <a class="anchor" href="#about">About</a>
   <a class="anchor" href="#skills">Skills</a>
-  <a class="anchor" href="#experience">Experience</a>
   <a class="anchor" href="#contact">Contact</a>
   <a class="anchor" href="/test/test-reports1">Reports</a>
   <a class="route" href="/test/test-DA1"><span class="long">Switch to </span>Data Analyst</a>
@@ -199,12 +208,13 @@ footer a{margin:0 .8rem;white-space:nowrap}
   </figure>
   <div>
     <p class="log">&gt; neb.sys: operator aboard, unplugged</p>
+    <p class="status">SYSTEM ONLINE // DATA STREAM ACTIVE</p>
+    <p class="current">Electric current flowing through the Nebuchadnezzar.</p>
     <h1>Alexandre Dehina</h1>
     <p class="role">Data Engineer / Analytics Engineer</p>
     <p class="lead">I build and maintain the data flows behind the reports: ETL/ELT pipelines, data warehouse design and analytics-ready datasets. I work with SQL, Snowflake and BI semantic models, and I care about data quality and automation. Based in Wrocław, Poland.</p>
     <div class="cta">
-      <a class="btn solid" href="#experience">See my experience</a>
-      <a class="btn" href="#contact">Get in touch</a>
+      <a class="btn solid" href="#skills">See my skills</a>
     </div>
   </div>
 </section>
@@ -213,14 +223,14 @@ footer a{margin:0 .8rem;white-space:nowrap}
 <section id="about">
   <h2>About me</h2>
   <div class="story rv">
-    <p>I came to data engineering through the reports. At Inntrade and Kronospan I was the person pulling sales data together with Excel, Power Query, SAP SD data and SQL, and I kept noticing the same thing: the analysis was only as good as the data feeding it. At Haddad Brands I started working closer to the source. I optimized SQL queries behind reporting pipelines and designed semantic models in Power BI, so stakeholders got numbers they could use without asking me first.</p>
-    <p>At Infor I moved to the other side of the dashboard. I build and optimize ETL/ELT pipelines based on Data Vault and Business Vault modeling, maintain data flows to Snowflake and Infor Cloud, and deliver analytics-ready datasets. I manage deployments across DEV, UAT and PROD, and write the technical and business documentation that goes with them.</p>
+    <p>I came to data engineering through the reports. Early in my career I was the person pulling sales and e-commerce data together with Excel, Power Query, SAP SD data and SQL, and I kept noticing the same thing: the analysis was only as good as the data feeding it. Later I started working closer to the source. I optimized SQL queries behind reporting pipelines and designed semantic models in Power BI, so stakeholders got numbers they could use without asking me first.</p>
+    <p>Today I work on the other side of the dashboard. I build and optimize ETL/ELT pipelines based on Data Vault and Business Vault modeling, maintain data flows to Snowflake and cloud platforms, and deliver analytics-ready datasets. I manage deployments across DEV, UAT and PROD, and write the technical and business documentation that goes with them.</p>
     <p>Much of the job is keeping things running: monitoring data quality, tracing a problem to its root cause and fixing it so reporting stays trusted. I automate what can be automated, from alerts to scheduled distribution, and I still build the last mile myself, connecting warehouse flows to semantic models and dashboards in Birst.</p>
     <p>My analyst background is the reason I think about who will use the data at the end of the pipeline. That is the same person you will find on my Data Analyst page.</p>
   </div>
   <div class="facts rv">
     <div><b>Data Vault + Business Vault</b><span>modeling behind my pipelines</span></div>
-    <div><b>Snowflake, Infor Cloud</b><span>where the data flows</span></div>
+    <div><b>Snowflake, cloud platforms</b><span>where the data flows</span></div>
     <div><b>DEV · UAT · PROD</b><span>deployments I manage</span></div>
     <div><b>20+ dashboards</b><span>on semantic models I designed</span></div>
   </div>
@@ -285,84 +295,10 @@ footer a{margin:0 .8rem;white-space:nowrap}
   </div>
 </section>
 
-<!-- EXPERIENCE -->
-<section id="experience">
-  <h2>Experience</h2>
-  <ol class="flowline">
-    <li class="job rv">
-      <span class="node"></span>
-      <div class="box">
-        <h3>Data Engineer (Business Intelligence), Infor Sp. z o.o.</h3>
-        <p class="meta">09/2024 – present | Wrocław, Poland</p>
-        <ul class="d">
-          <li>Built and optimized ETL/ELT pipelines based on Data Vault and Business Vault modeling, ensuring reliable data flows and resolving production issues.</li>
-          <li>Designed and maintained data flows to Snowflake and Infor Cloud, ensuring reliable delivery of analytics-ready datasets.</li>
-          <li>Managed deployments across DEV/UAT/PROD environments and prepared technical and business documentation to support BI governance.</li>
-          <li>Monitored data quality, performed root cause analysis and implemented fixes to maintain trusted reporting.</li>
-          <li>Built end-to-end reporting solutions, integrating data warehouse flows with BI semantic models and dashboards in Birst.</li>
-          <li>Defined KPIs and reporting requirements with stakeholders, aligning analytics with business needs.</li>
-          <li>Ran process mining analyses: gathered business issues, sourced data from cloud systems, defined events and attributes, built reports and presented recommendations.</li>
-          <li>Automated reporting (alerts, scheduled distribution), enabling self-service analytics for business users.</li>
-        </ul>
-      </div>
-    </li>
-    <li class="job rv">
-      <span class="node"></span>
-      <div class="box">
-        <h3>Business Data Analyst, Haddad Brands</h3>
-        <p class="meta">06/2022 – 09/2024 | New York, USA</p>
-        <ul class="d">
-          <li>Developed and optimized SQL queries to streamline reporting pipelines and improve data accuracy.</li>
-          <li>Designed and implemented semantic models in Power BI and published 20+ dashboards for self-service analytics.</li>
-          <li>Automated recurring Excel reports with VBA and macros, reducing manual workload by 30%.</li>
-          <li>Designed KPIs with business, PM and Sales teams; kept documentation in Confluence and tracked tasks in Jira.</li>
-          <li>Presented results to management and trained business stakeholders in Excel.</li>
-        </ul>
-      </div>
-    </li>
-    <li class="job rv">
-      <span class="node"></span>
-      <div class="box">
-        <h3>Sales Analyst, Kronospan KO Sp. z o.o.</h3>
-        <p class="meta">03/2021 – 06/2022 | Strzelce Opolskie, Poland</p>
-        <ul class="d">
-          <li>Integrated SAP SD data with SQL queries to generate accurate reports and improve the reliability of sales monitoring.</li>
-          <li>Analysed sales data for hundreds of products in Excel and Google Sheets; supported budgeting through variance analysis and extrapolations.</li>
-          <li>Presented to management and acted as deputy shift manager when needed.</li>
-        </ul>
-      </div>
-    </li>
-    <li class="job rv">
-      <span class="node"></span>
-      <div class="box">
-        <h3>E-commerce Data Analyst, Inntrade S.C.</h3>
-        <p class="meta">01/2020 – 12/2020 | Wrocław, Poland</p>
-        <ul class="d">
-          <li>Analysed large e-commerce datasets (Amazon, eBay, Allegro) to identify sales trends and growth opportunities.</li>
-          <li>Ran competitive price analysis with advanced Excel (Power Query, VBA) and SQL; prepared business reports and presentations.</li>
-        </ul>
-      </div>
-    </li>
-  </ol>
-
-  <div class="edu">
-    <div class="box rv">
-      <h3>Education</h3>
-      <p class="small"><b>Management and Production Engineering</b>, University of Economics, Wrocław<br>09/2015 – 03/2019<br><b>Data Analysis</b>, Cenit College, Naas, Ireland<br>10/2022 – 03/2024: Microsoft Excel Expert, Oracle Certified Associate Database SQL, IT Specialist Python</p>
-    </div>
-    <div class="box rv">
-      <h3>Certificates</h3>
-      <p class="small">Microsoft Office Specialist Excel 2019 Expert<br>Google Analytics for Beginners<br>IT Specialist Python</p>
-      <h3>Off duty</h3>
-      <p class="small">Piano, books, foreign languages, surfing.</p>
-    </div>
-  </div>
-</section>
-
 <!-- CONTACT -->
 <section id="contact" class="contact">
   <h2>Contact</h2>
-  <p class="rv">If your data needs a pipeline people can rely on, write to me.</p>
+  <p class="rv">If your data needs a pipeline people can rely on, write to me and ask for my CV.</p>
   <div class="cta rv">
     <!-- Adres składany w JavaScript (mniej spamu). Bez JS zostaje zapis tekstowy i LinkedIn. -->
     <a class="btn solid" id="mail" href="#contact">alexandre.dehina [at] yahoo.com</a>

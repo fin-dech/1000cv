@@ -201,19 +201,29 @@
     }
     .shots .cap { margin: 0; text-align: center; font-size: clamp(0.7rem, 2.4vw, 0.9rem); color: var(--muted); }
 
-    /* LIGHTBOX: margin:auto na obrazie pozwala przewinąć też lewą część na telefonie */
+    /* LIGHTBOX: obraz zawsze mieści się w ekranie, z zachowaniem proporcji */
     .lightbox {
       position: fixed;
       inset: 0;
       z-index: 20;
       display: none;
+      align-items: center;
+      justify-content: center;
       padding: 3.2rem 1rem 1rem;
       background: rgba(0, 0, 0, 0.96);
-      overflow: auto;
+      overflow: hidden;
       cursor: zoom-out;
     }
     .lightbox.open { display: flex; }
-    .lightbox img { flex: none; width: max(96vw, 1000px); max-width: none; height: auto; margin: auto; }
+    .lightbox img {
+      display: block;
+      width: auto;
+      height: auto;
+      max-width: calc(100vw - 2rem);
+      max-height: calc(100vh - 4.2rem);
+      max-height: calc(100dvh - 4.2rem);
+      object-fit: contain;
+    }
 
     .lb-close {
       position: fixed;
@@ -514,6 +524,43 @@
       <p class="small">The log has no field for call length or tone, so this can’t be tested against the report.</p>
     </section>
 
+    <!-- HOW TO READ -->
+    <section class="panel" aria-labelledby="read-h">
+      <h2 id="read-h">How to read this</h2>
+      <p>
+        Two kinds of silence, counted separately. No response, as an outcome, means I never heard back
+        about the application. Ghosted means the employer got in touch or invited me to talk, then went
+        quiet for 21 days or more. In the chart of how replies were closed, ghosted cases appear under “no
+        response” because nobody closed them. In the segment tables, ghosting is calculated from the 48
+        invitations, not from all 1,027 applications.
+      </p>
+      <p>
+        <span class="tag">MEASURED</span>The data shows how far applications got, where they stopped and how often employers went silent.
+        The numbers are consistent with the signal. They do not explain it.
+      </p>
+      <p>What the data can’t show:</p>
+      <ul>
+        <li>whether the lack of offers comes down to the market, my profile or my filters (remote work, no live coding, minimum rate);</li>
+        <li>whether the 766 unanswered applications were read at all;</li>
+        <li>how long each step took, because time is logged per quarter only;</li>
+        <li>how my results compare with the wider market: it’s one person’s data, with no benchmark.</li>
+      </ul>
+      <p class="small">With 48 invitations and only 5 cases reaching Stage 2 or beyond, differences between segments are clues, not conclusions.</p>
+    </section>
+
+    <!-- WHAT NEXT -->
+    <section class="panel" aria-labelledby="next-h">
+      <h2 id="next-h">What I see → what could be done</h2>
+      <p class="small">Ideas, not findings.</p>
+      <ul>
+        <li><span class="tag">MEASURED</span>In 18 of the 26 ghosted cases, the silence came after contact but before a first interview. → A short status message at that point would cost an employer almost nothing.</li>
+        <li><span class="tag">MEASURED</span>48 replies were about postings that had already expired. → Those postings could be flagged or taken down.</li>
+        <li><span class="tag observed">OBSERVED</span>First calls varied in length and tone. → This is a pattern I noticed, not one I can test with my data. It stays an observation.</li>
+        <li><span class="tag">MEASURED</span>Waiting times can’t be calculated. → Next time I’d log two dates per application: when I applied and when Stage 1 happened. That alone would give a real waiting time.</li>
+      </ul>
+    </section>
+
+
     <!-- V · SAME REPORT, THREE BI TOOLS -->
     <section class="stage" data-text="V · SAME REPORT, THREE BI TOOLS">
       <div class="pin">
@@ -581,42 +628,6 @@
         </div>
       </div>
 
-    </section>
-
-    <!-- HOW TO READ -->
-    <section class="panel" aria-labelledby="read-h">
-      <h2 id="read-h">How to read this</h2>
-      <p>
-        Two kinds of silence, counted separately. No response, as an outcome, means I never heard back
-        about the application. Ghosted means the employer got in touch or invited me to talk, then went
-        quiet for 21 days or more. In the chart of how replies were closed, ghosted cases appear under “no
-        response” because nobody closed them. In the segment tables, ghosting is calculated from the 48
-        invitations, not from all 1,027 applications.
-      </p>
-      <p>
-        <span class="tag">MEASURED</span>The data shows how far applications got, where they stopped and how often employers went silent.
-        The numbers are consistent with the signal. They do not explain it.
-      </p>
-      <p>What the data can’t show:</p>
-      <ul>
-        <li>whether the lack of offers comes down to the market, my profile or my filters (remote work, no live coding, minimum rate);</li>
-        <li>whether the 766 unanswered applications were read at all;</li>
-        <li>how long each step took, because time is logged per quarter only;</li>
-        <li>how my results compare with the wider market: it’s one person’s data, with no benchmark.</li>
-      </ul>
-      <p class="small">With 48 invitations and only 5 cases reaching Stage 2 or beyond, differences between segments are clues, not conclusions.</p>
-    </section>
-
-    <!-- WHAT NEXT -->
-    <section class="panel" aria-labelledby="next-h">
-      <h2 id="next-h">What I see → what could be done</h2>
-      <p class="small">Ideas, not findings.</p>
-      <ul>
-        <li><span class="tag">MEASURED</span>In 18 of the 26 ghosted cases, the silence came after contact but before a first interview. → A short status message at that point would cost an employer almost nothing.</li>
-        <li><span class="tag">MEASURED</span>48 replies were about postings that had already expired. → Those postings could be flagged or taken down.</li>
-        <li><span class="tag observed">OBSERVED</span>First calls varied in length and tone. → This is a pattern I noticed, not one I can test with my data. It stays an observation.</li>
-        <li><span class="tag">MEASURED</span>Waiting times can’t be calculated. → Next time I’d log two dates per application: when I applied and when Stage 1 happened. That alone would give a real waiting time.</li>
-      </ul>
     </section>
 
   </main>

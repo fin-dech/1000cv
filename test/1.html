@@ -310,6 +310,12 @@
       .stage { height: auto; }
       .pin { position: static; height: auto; padding: 4rem 1.2rem 2rem; }
     }
+
+    #mail,
+    #mail-address {
+      color: #00ff41;
+      text-decoration: none;
+    }
   </style>
 </head>
 
@@ -655,7 +661,7 @@
     <p><a href="/test/test-reports">Get full reports here</a></p>
     <p>
       <a id="mail" href="#contact">Contact:</a>
-      <span id="mail-address">alexandre.dehina [at] yahoo.com</span>
+      <a id="mail-address" href="#contact">alexandre.dehina [at] yahoo.com</a>
     </p>
   </footer>
 
@@ -674,7 +680,9 @@
       var addr = ["alexandre.dehina", "yahoo.com"].join("@");
       
       mail.href = "mailto:" + addr;
+      mailAddress.href = "mailto:" + addr;
       mailAddress.textContent = addr;
+      
 
       var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 

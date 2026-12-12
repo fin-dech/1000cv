@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>1000CV | The Job Market Investigation</title>
+  
+
+  <meta name="description" content="1000CV.com">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="1000CV.com">
+  <meta property="og:title" content="THE JOB MARKET INVESTIGATION">
+  <meta property="og:description" content="Data Analyst • BI Developer • Data Engineer">
+  <meta property="og:url" content="https://1000CV.com/test/0">
+  <meta property="og:image" content="https://1000CV.com/img/og-image-final.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="THE JOB MARKET INVESTIGATION">
+  <meta name="twitter:description" content="1000CV.com">
+  <meta name="twitter:image" content="https://1000CV.com/img/og-image.png">
+  <style>
+    :root {
+      --green: #00ff41;
+      color-scheme: dark;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      margin: 0;
+      background: #000000;
+      color: var(--green);
+    }
+
+    body {
+      min-height: 100vh;
+      min-height: 100svh;
+      padding:
+        calc(env(safe-area-inset-top, 0px) + 2.5rem)
+        1.25rem
+        calc(env(safe-area-inset-bottom, 0px) + 3rem);
+      font-family: ui-monospace, "Cascadia Mono", "SF Mono", Menlo, Consolas, monospace;
+      font-size: clamp(15px, 3.9vw, 20px);
+      line-height: 1.7;
+    }
+
+    h1 {
+      margin: 0;
+      padding-left: 0.35em; 
+      position: absolute;
+      top: calc(env(safe-area-inset-top, 0px) + 2.5rem);
+      right: 1.25rem;
+      text-align: right;
+      font-size: clamp(1.6rem, 6vw, 2.4rem);
+      font-weight: 400;
+      letter-spacing: 0.35em;
+    }
+
+    /* ZMIANA: tekst zaczyna się niżej, pod napisem .
+       Pierwsza wartość w clamp() to minimum, środkowa rośnie z wysokością ekranu
+       (16vh), trzecia to maksimum. Chcesz niżej? Zwiększ je, np. clamp(6rem, 20vh, 12rem). */
+    .terminal {
+      max-width: 38rem;
+      margin: clamp(5rem, 16vh, 10rem) 0 0 clamp(0rem, 6vw, 3rem);
+    }
+
+    .status {
+      margin: 0 0 1.5rem;
+      letter-spacing: 0.06em;
+    }
+
+    .para {
+      margin: 0 0 1.1rem;
+    }
+
+    .ch {
+      visibility: hidden;
+    }
+
+    .ch.on {
+      visibility: visible;
+    }
+
+    .cursor {
+      position: relative;
+      display: inline-block;
+      width: 0;
+      height: 1em;
+      vertical-align: text-bottom;
+    }
+
+    .cursor::after {
+      content: "";
+      position: absolute;
+      left: 2px;
+      top: -0.1em;
+      width: 0.7em;
+      height: 1.1em;
+      background: var(--green);
+      box-shadow: 0 0 8px rgba(0, 255, 65, 0.65);
+      animation: blink 1s steps(1) infinite;
+    }
+
+    /* ZMIANA: kursor znika, gdy pojawia się przycisk (koniec przekazu) */
+    .cursor.done::after {
+      display: none;
+    }
+
+    @keyframes blink {
+      50% {
+        opacity: 0;
+      }
+    }
+
+    /* Przycisk wyśrodkowany względem całego ekranu */
+    .action {
+      margin: 2rem auto 0;
+      text-align: center;
+    }
+
+    .enter {
+      display: inline-block;
+      padding: 0.9em 1.6em;
+      font: inherit;
+      letter-spacing: 0.08em;
+      text-decoration: none;
+      color: var(--green);
+      background: #000000;
+      border: 1px solid var(--green);
+      box-shadow: 0 0 8px rgba(0, 255, 65, 0.35);
+
+      opacity: 0;
+      visibility: hidden;
+      transition:
+        opacity 1.4s ease,
+        visibility 0s linear 1.4s,
+        background 0.25s ease,
+        box-shadow 0.25s ease;
+    }
+
+    .enter.show {
+      opacity: 1;
+      visibility: visible;
+      transition:
+        opacity 1.4s ease,
+        visibility 0s linear 0s,
+        background 0.25s ease,
+        box-shadow 0.25s ease;
+    }
+
+    .enter:hover,
+    .enter:focus-visible {
+      background: #04210b;
+      box-shadow: 0 0 18px rgba(0, 255, 65, 0.8);
+      outline: none;
+    }
+
+    .enter:focus-visible {
+      outline: 2px solid var(--green);
+      outline-offset: 4px;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      margin: -1px;
+      padding: 0;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .cursor::after {
+        animation: none;
+      }
+
+      .enter,
+      .enter.show {
+        transition: none;
+      }
+    }
+  </style>
+
+  <noscript>
+    <style>
+      .ch,
+      .status-text,
+      .dots span {
+        visibility: visible;
+      }
+
+      .enter {
+        opacity: 1;
+        visibility: visible;
+      }
+    </style>
+  </noscript>
+</head>
+
+
+<body>
+
+  <h1>1000CV</h1>
+
+  <main class="terminal">
+
+    <!-- Wersja dla czytników ekranu -->
+    <p class="sr-only">
+      Wake up, operator. This is Zion.
+      We've detected unusual instability within the Matrix.
+      I was chosen to investigate.
+      Something is wrong with the global job market.
+      1000+ applications later, I have some answers.
+      Are you ready to see what I found?
+    </p>
+
+    <!-- Wersja animowana -->
+    <div aria-hidden="true">
+
+      <p class="status">
+        <span id="cursor" class="cursor"></span>
+      </p>
+
+      <div id="message"></div>
+
+    </div>
+
+  </main>
+
+
+  <div class="action">
+    <a class="enter" id="enter" href="https://1000CV.com/test/1">[ ENTER THE MATRIX ]</a>
+  </div>
+
+
+  <script>
+    (function () {
+
+      // Czy użytkownik wyłączył animacje w systemie?
+      var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+
+      var MESSAGE = [
+        ["Wake up, operator."],
+        ["This is Zion."],
+        ["We've detected unusual instability within the Matrix."],
+        ["I was chosen to investigate."],
+        ["Something is wrong with the global job market."],
+        ["1000+ applications later, I have some answers."],
+        ["Are you ready to see what I found?"]
+      ];
+
+
+      var WAIT_BEFORE_START = 3000;  
+      var PARAGRAPH_PAUSE = 900;     
+      var BUTTON_DELAY = 700;        
+
+
+      // Elementy strony
+      var message = document.getElementById("message");
+      var cursor = document.getElementById("cursor");
+      var enter = document.getElementById("enter");
+
+
+      function sleep(ms) {
+        return new Promise(function (resolve) {
+          setTimeout(resolve, ms);
+        });
+      }
+
+
+
+      var paragraphs = MESSAGE.map(function (lines) {
+        var p = document.createElement("p");
+        p.className = "para";
+
+        var chars = [];
+
+        lines.forEach(function (line, index) {
+          if (index > 0) {
+            p.appendChild(document.createElement("br"));
+          }
+
+          line.split("").forEach(function (ch) {
+            var span = document.createElement("span");
+            span.className = "ch";
+            span.textContent = ch;
+            p.appendChild(span);
+            chars.push(span);
+          });
+        });
+
+        message.appendChild(p);
+        return { el: p, chars: chars };
+      });
+
+
+
+      function delayFor(ch) {
+        if (ch === "." || ch === "?" || ch === "!") {
+          return 380;
+        }
+
+        if (ch === ",") {
+          return 240;
+        }
+
+        return 45 + Math.random() * 45;
+      }
+
+
+
+      async function run() {
+      
+        // Najpierw przez 3 sekundy mruga sam prostokąt
+        await sleep(WAIT_BEFORE_START);
+      
+        // Następnie rozpoczyna się pisanie tekstu
+        for (var i = 0; i < paragraphs.length; i++) {
+          var para = paragraphs[i];
+      
+          para.el.prepend(cursor);
+          cursor.scrollIntoView({ block: "nearest" });
+      
+          for (var j = 0; j < para.chars.length; j++) {
+            var c = para.chars[j];
+      
+            c.classList.add("on");
+            c.after(cursor);
+      
+            await sleep(delayFor(c.textContent));
+          }
+      
+          await sleep(PARAGRAPH_PAUSE);
+        }
+      
+        // Koniec transmisji i pojawienie się przycisku
+        await sleep(BUTTON_DELAY);
+      
+        cursor.classList.add("done");
+        enter.classList.add("show");
+        enter.scrollIntoView({ block: "nearest" });
+      }
+      
+      
+      function showEverything() {
+      
+        paragraphs.forEach(function (para) {
+          para.chars.forEach(function (c) {
+            c.classList.add("on");
+          });
+        });
+      
+        cursor.classList.add("done");
+        enter.classList.add("show");
+      }
+
+
+      if (reduce) {
+        showEverything();
+      } else {
+        run();
+      }
+
+    })();
+  </script>
+
+</body>
+</html>

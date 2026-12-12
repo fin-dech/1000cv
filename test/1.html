@@ -653,7 +653,10 @@
     </section>
 
     <p><a href="/test/test-reports">Get full reports here</a></p>
-    <p><a href="mailto:">Contact: add your email here</a></p>
+    <p>
+      <a id="mail" href="#contact">Contact:</a>
+      <span id="mail-address">alexandre.dehina [at] yahoo.com</span>
+    </p>
   </footer>
 
   <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Enlarged screenshot">
@@ -664,6 +667,14 @@
 
   <script>
     (function () {
+
+      /* MAIL */
+      var mail = document.getElementById("mail");
+      var mailAddress = document.getElementById("mail-address");
+      var addr = ["alexandre.dehina", "yahoo.com"].join("@");
+      
+      mail.href = "mailto:" + addr;
+      mailAddress.textContent = addr;
 
       var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 

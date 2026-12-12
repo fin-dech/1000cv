@@ -43,7 +43,6 @@ h2{margin:0 0 1.6rem;font-size:clamp(1.5rem,4vw,2.2rem);letter-spacing:.05em;col
 h2::before{content:"> ";color:var(--accent)}
 h3{margin:0 0 .4rem;color:var(--accent-text);font-size:1rem}
 p{margin:0 0 1rem}
-.small{color:var(--muted);font-size:.9rem}
 .box{background:var(--panel);border:1px solid var(--line);padding:clamp(1rem,3vw,1.6rem)}
 
 /* HERO */
@@ -79,24 +78,13 @@ p{margin:0 0 1rem}
 .chips li{padding:0 .6em;border:1px solid var(--line);font-size:.85rem}
 .skill p{font-size:.9rem;color:var(--muted);margin:.6rem 0 0}
 
-/* EXPERIENCE */
-.timeline{margin:0;padding:0 0 0 1.6rem;list-style:none;border-left:1px solid var(--line)}
-.job{position:relative;margin-bottom:1.4rem}
-.job::before{content:"";position:absolute;left:calc(-1.6rem - 5px);top:1.5rem;width:9px;height:9px;
-  background:var(--accent);box-shadow:0 0 10px var(--glow)}
-.job h3{font-size:1.1rem;color:var(--ink)}
-.meta{color:var(--accent-text);font-size:.88rem;margin:0 0 .8rem}
-.job ul{margin:0;padding-left:1.1rem}
-.job li{margin-bottom:.45rem;font-size:.95rem}
-.edu{display:grid;grid-template-columns:repeat(auto-fit,minmax(18rem,1fr));gap:1rem;margin-top:1.4rem}
-
 /* KONTAKT I STOPKA */
 .contact{text-align:center;padding-bottom:3rem}
 .contact p{max-width:46ch;margin-left:auto;margin-right:auto}
 .contact .cta{justify-content:center}
 footer{padding:2rem 1.2rem calc(env(safe-area-inset-bottom,0px) + 2.5rem);text-align:center;
   color:var(--muted);font-size:.9rem;background:var(--bg)}
-footer a{margin:0 .8rem;white-space:nowrap}
+footer a{margin:0 .8rem;white-space:nowrap;text-decoration:none}
 
 /* POJAWIANIE SIĘ BLOKÓW */
 .js .rv{opacity:0;transition:opacity .8s ease}
@@ -125,7 +113,7 @@ footer a{margin:0 .8rem;white-space:nowrap}
   --bg:#000;--panel:rgba(0,0,0,.9);--panel-soft:rgba(0,0,0,.62);--nav-bg:rgba(0,0,0,.88);
   --line:#0f6b27;--muted:#8fb89c;--ink:#f2f2f2;
   --accent:#00ff41;--accent-text:#00ff41;--glow:rgba(0,255,65,.5);
-  --route:#ff4d3a;--route-text:#ff6a55;
+  --route:#008CFF;--route-text:#4CC9FF;
   color-scheme:dark}
 #rain{position:fixed;inset:0;width:100%;height:100%;z-index:-1;background:var(--bg)}
 .role{text-shadow:0 0 14px rgba(0,255,65,.45)}
@@ -142,7 +130,6 @@ footer a{margin:0 .8rem;white-space:nowrap}
   <a class="home" href="/test/1.html">← 1000CV</a>
   <a class="anchor" href="#about">About</a>
   <a class="anchor" href="#skills">Skills</a>
-  <a class="anchor" href="#experience">Experience</a>
   <a class="anchor" href="#contact">Contact</a>
   <a class="route" href="/test/test-DE2"><span class="long">Switch to </span>Data Engineer</a>
 </nav>
@@ -155,10 +142,6 @@ footer a{margin:0 .8rem;white-space:nowrap}
     <h1>Alexandre Dehina</h1>
     <p class="role">Data Analyst / BI Developer</p>
     <p class="lead">I turn complex datasets into reports people can act on. SQL-based analysis, BI reporting, process mining and KPI development, from the data warehouse to the dashboard. Based in Wrocław, Poland.</p>
-    <div class="cta">
-      <a class="btn solid" href="#experience">See my experience</a>
-      <a class="btn" href="#contact">Get in touch</a>
-    </div>
   </div>
   <figure class="portrait">
     <img src="/img/da-matrix.jpg" width="800" height="1000" alt="Alexandre Dehina in a black suit and sunglasses, Matrix style" onerror="this.parentNode.classList.add('missing')">
@@ -217,70 +200,6 @@ footer a{margin:0 .8rem;white-space:nowrap}
   </div>
 </section>
 
-<!-- EXPERIENCE -->
-<section id="experience">
-  <h2>Experience</h2>
-  <ol class="timeline">
-    <li class="job box rv">
-      <h3>Data Engineer (Business Intelligence), Infor Sp. z o.o.</h3>
-      <p class="meta">09/2024 – present | Wrocław, Poland</p>
-      <ul>
-        <li>Built end-to-end reporting solutions, integrating data warehouse flows with BI semantic models and dashboards in Birst.</li>
-        <li>Defined KPIs and reporting requirements with stakeholders, aligning analytics with business needs.</li>
-        <li>Ran process mining analyses: gathered business issues, sourced data from cloud systems, defined events and attributes, built reports and presented recommendations.</li>
-        <li>Automated reporting (alerts, scheduled distribution), enabling self-service analytics for business users.</li>
-        <li>Monitored data quality, performed root cause analysis and implemented fixes to maintain trusted reporting.</li>
-        <li>Designed and maintained data flows to Snowflake and Infor Cloud; built and optimized ETL/ELT pipelines based on Data Vault and Business Vault modeling.</li>
-        <li>Managed deployments across DEV/UAT/PROD and prepared technical and business documentation.</li>
-      </ul>
-    </li>
-    <li class="job box rv">
-      <h3>Business Data Analyst, Haddad Brands</h3>
-      <p class="meta">06/2022 – 09/2024 | New York, USA</p>
-      <ul>
-        <li>Developed and optimized SQL queries to streamline reporting pipelines and improve data accuracy.</li>
-        <li>Designed KPIs with business, PM and Sales teams to improve visibility into performance.</li>
-        <li>Designed semantic models in Power BI and published 20+ dashboards for self-service analytics.</li>
-        <li>Automated recurring Excel reports with VBA and macros, reducing manual workload by 30%.</li>
-        <li>Kept documentation in Confluence and managed tasks in Jira.</li>
-        <li>Presented results to management and trained business stakeholders in Excel.</li>
-      </ul>
-    </li>
-    <li class="job box rv">
-      <h3>Sales Analyst, Kronospan KO Sp. z o.o.</h3>
-      <p class="meta">03/2021 – 06/2022 | Strzelce Opolskie, Poland</p>
-      <ul>
-        <li>Analysed sales data for hundreds of products in Excel and Google Sheets to identify key revenue drivers.</li>
-        <li>Combined SAP SD data with SQL queries to improve the accuracy of sales monitoring.</li>
-        <li>Supported budgeting and financial planning through variance analysis, extrapolations and reserve calculations.</li>
-        <li>Presented to management, supporting pricing and strategic decisions; acted as deputy shift manager when needed.</li>
-      </ul>
-    </li>
-    <li class="job box rv">
-      <h3>E-commerce Data Analyst, Inntrade S.C.</h3>
-      <p class="meta">01/2020 – 12/2020 | Wrocław, Poland</p>
-      <ul>
-        <li>Analysed sales data for 500+ products across Amazon, eBay and Allegro to find trends and growth opportunities.</li>
-        <li>Ran competitive price analysis with advanced Excel (Power Query, VBA) and SQL.</li>
-        <li>Prepared business reports and presentations for partners.</li>
-      </ul>
-    </li>
-  </ol>
-
-  <div class="edu">
-    <div class="box rv">
-      <h3>Education</h3>
-      <p class="small"><b>Management and Production Engineering</b>, University of Economics, Wrocław<br>09/2015 – 03/2019<br><b>Data Analysis</b>, Cenit College, Naas, Ireland<br>10/2022 – 03/2024: Microsoft Excel Expert, Oracle Certified Associate Database SQL, IT Specialist Python</p>
-    </div>
-    <div class="box rv">
-      <h3>Certificates</h3>
-      <p class="small">Microsoft Office Specialist Excel 2019 Expert<br>Google Analytics for Beginners<br>IT Specialist Python</p>
-      <h3>Outside work</h3>
-      <p class="small">Piano, books, foreign languages, surfing.</p>
-    </div>
-  </div>
-</section>
-
 <!-- CONTACT -->
 <section id="contact" class="contact">
   <h2>Contact</h2>
@@ -295,7 +214,6 @@ footer a{margin:0 .8rem;white-space:nowrap}
 
 <footer>
   <a href="/test/1.html">Back to the investigation</a>
-  <a href="/test/test-reports1">Get full reports here</a>
 </footer>
 
 <script>

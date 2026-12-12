@@ -65,29 +65,13 @@
        Pierwsza wartość w clamp() to minimum, środkowa rośnie z wysokością ekranu
        (16vh), trzecia to maksimum. Chcesz niżej? Zwiększ je, np. clamp(6rem, 20vh, 12rem). */
     .terminal {
-      max-width: 38rem;
+      max-width: 46rem;
       margin: clamp(5rem, 16vh, 10rem) 0 0 clamp(0rem, 6vw, 3rem);
     }
 
     .status {
       margin: 0 0 1.5rem;
       letter-spacing: 0.06em;
-    }
-
-    .status-text {
-      visibility: hidden;
-    }
-
-    .status-text.on {
-      visibility: visible;
-    }
-
-    .dots span {
-      visibility: hidden;
-    }
-
-    .dots span.on {
-      visibility: visible;
     }
 
     .para {
@@ -114,7 +98,7 @@
       content: "";
       position: absolute;
       left: 2px;
-      top: -0.1em;
+      top: -0.3em;
       width: 0.7em;
       height: 1.1em;
       background: var(--green);
@@ -135,7 +119,7 @@
 
     /* Przycisk wyśrodkowany względem całego ekranu */
     .action {
-      margin: 2rem auto 0;
+      margin: 6rem auto 0;
       text-align: center;
     }
 
@@ -230,11 +214,11 @@
 
     <!-- Wersja dla czytników ekranu -->
     <p class="sr-only">
-      Incoming transmission. Wake up, operator. This is Zion.
+      Wake up, operator. This is Zion.
       We've detected unusual instability within the Matrix.
       I was chosen to investigate.
       Something is wrong with the global job market.
-      + applications later, I have some answers.
+      1000+ applications later, I have some answers.
       Are you ready to see what I found?
     </p>
 
@@ -242,7 +226,7 @@
     <div aria-hidden="true">
 
       <p class="status">
-        <span id="cursor" class="cursor"></span><span class="status-text" id="statusText">INCOMING TRANSMISSION<span class="dots" id="dots"><span>.</span><span>.</span><span>.</span></span></span>
+        <span id="cursor" class="cursor"></span>
       </p>
 
       <div id="message"></div>
@@ -267,7 +251,7 @@
       var MESSAGE = [
         ["Wake up, operator."],
         ["This is Zion."],
-        ["We've detected unusual instability within the Matrix."],,
+        ["We've detected unusual instability within the Matrix."],
         ["I was chosen to investigate."],
         ["Something is wrong with the global job market."],
         ["1000+ applications later, I have some answers."],
@@ -275,8 +259,7 @@
       ];
 
 
-      var WAIT_BEFORE_START = 3000;  
-      var DOTS_BEFORE_TYPING = 2400; 
+      var WAIT_BEFORE_START = 2000;  
       var PARAGRAPH_PAUSE = 900;     
       var BUTTON_DELAY = 700;        
 
@@ -284,8 +267,6 @@
       // Elementy strony
       var message = document.getElementById("message");
       var cursor = document.getElementById("cursor");
-      var statusText = document.getElementById("statusText");
-      var dots = Array.prototype.slice.call(document.querySelectorAll("#dots span"));
       var enter = document.getElementById("enter");
 
 
@@ -337,86 +318,47 @@
 
 
 
-      var dotsTimer = null;
-
-      function startDots() {
-        var n = 0;
-
-        dotsTimer = setInterval(function () {
-          n = (n + 1) % 4;
-
-          dots.forEach(function (dot, i) {
-            dot.classList.toggle("on", i < n);
-          });
-        }, 450);
-      }
-
-      function stopDots() {
-        clearInterval(dotsTimer);
-
-        dots.forEach(function (dot) {
-          dot.classList.add("on");
-        });
-      }
-
-
       async function run() {
-
-
+      
+        // Najpierw przez 3 sekundy mruga sam prostokąt
         await sleep(WAIT_BEFORE_START);
-
-
-        statusText.classList.add("on");
-        statusText.after(cursor);
-        startDots();
-
-        await sleep(DOTS_BEFORE_TYPING);
-
-
+      
+        // Następnie rozpoczyna się pisanie tekstu
         for (var i = 0; i < paragraphs.length; i++) {
           var para = paragraphs[i];
-
+      
           para.el.prepend(cursor);
           cursor.scrollIntoView({ block: "nearest" });
-
+      
           for (var j = 0; j < para.chars.length; j++) {
             var c = para.chars[j];
-
+      
             c.classList.add("on");
             c.after(cursor);
-
+      
             await sleep(delayFor(c.textContent));
           }
-
+      
           await sleep(PARAGRAPH_PAUSE);
         }
-
-
-        stopDots();
+      
+        // Koniec transmisji i pojawienie się przycisku
         await sleep(BUTTON_DELAY);
-
-        // ZMIANA: koniec przekazu, kursor znika w momencie pojawienia się przycisku
+      
         cursor.classList.add("done");
         enter.classList.add("show");
         enter.scrollIntoView({ block: "nearest" });
       }
-
-
-
+      
+      
       function showEverything() {
-        statusText.classList.add("on");
-
-        dots.forEach(function (dot) {
-          dot.classList.add("on");
-        });
-
+      
         paragraphs.forEach(function (para) {
           para.chars.forEach(function (c) {
             c.classList.add("on");
           });
         });
-
-        // ZMIANA: bez animacji też chowamy kursor, bo przycisk jest od razu widoczny
+      
         cursor.classList.add("done");
         enter.classList.add("show");
       }

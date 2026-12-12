@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>1000CV | Full Reports</title>
+  <meta name="description" content="1000CV.com">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="1000CV.com">
+  <meta property="og:title" content="THE JOB MARKET INVESTIGATION">
+  <meta property="og:description" content="1000CV.com">
+  <meta property="og:image" content="https://1000CV.com/img/og-image-final.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <style>
+    :root { --green: #00ff41; color-scheme: dark; }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; background: #000; color: var(--green); }
+
+    body {
+      min-height: 100vh;
+      min-height: 100svh;
+      display: flex;
+      flex-direction: column;
+      padding: calc(env(safe-area-inset-top, 0px) + 2.5rem) 1.25rem 0;
+      font-family: ui-monospace, "Cascadia Mono", "SF Mono", Menlo, Consolas, monospace;
+      font-size: clamp(15px, 3.9vw, 20px);
+      line-height: 1.7;
+    }
+
+    h1 {
+      margin: 0;
+      padding-left: 0.35em;
+      position: absolute;
+      top: calc(env(safe-area-inset-top, 0px) + 2.5rem);
+      right: 1.25rem;
+      text-align: right;
+      font-size: clamp(1.6rem, 6vw, 2.4rem);
+      font-weight: 400;
+      letter-spacing: 0.35em;
+    }
+
+    /* TRANSMISJA */
+    .terminal {
+      width: 100%;
+      max-width: 38rem;
+      margin: clamp(5rem, 16vh, 10rem) 0 0 clamp(0rem, 6vw, 3rem);
+    }
+    .line {
+      margin: 0 0 1.1rem;
+      opacity: 0;
+      transition: opacity 0.15s ease;
+    }
+    .line.on { opacity: 1; }
+    .ch { visibility: hidden; }
+    .ch.on { visibility: visible; }
+
+    .cursor { position: relative; display: inline-block; width: 0; height: 1em; vertical-align: text-bottom; }
+    .cursor::after {
+      content: "";
+      position: absolute;
+      left: 2px;
+      top: 0.05em;
+      width: 2px;
+      height: 1.1em;
+      background: #fff;
+      animation: blink 1s steps(1) infinite;
+    }
+    .cursor.done::after { display: none; }
+    @keyframes blink { 50% { opacity: 0; } }
+
+    /* PRZYCISKI: trzy identyczne, w jednym rzędzie, wyśrodkowane */
+    .actions {
+      display: flex;
+      justify-content: center;
+      gap: 1.5rem;
+      margin: 2rem auto 0;
+      width: 100%;
+    }
+    .btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 14rem;
+      height: 3.4rem;
+      font: inherit;
+      letter-spacing: 0.08em;
+      text-decoration: none;
+      color: var(--green);
+      background: #000;
+      border: 1px solid var(--green);
+      box-shadow: 0 0 8px rgba(0, 255, 65, 0.35);
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.6s ease, visibility 0s linear 0.6s, background 0.25s ease, box-shadow 0.25s ease;
+    }
+    .actions.show .btn {
+      opacity: 1;
+      visibility: visible;
+      transition: opacity 0.6s ease, visibility 0s linear 0s, background 0.25s ease, box-shadow 0.25s ease;
+    }
+    .btn:hover, .btn:focus-visible {
+      background: #04210b;
+      box-shadow: 0 0 18px rgba(0, 255, 65, 0.8);
+      outline: none;
+    }
+    .btn:focus-visible { outline: 2px solid var(--green); outline-offset: 4px; }
+
+    /* STOPKA: na samym dole */
+    footer {
+      margin-top: auto;
+      padding: 3rem 0 calc(env(safe-area-inset-bottom, 0px) + 2rem);
+      text-align: center;
+    }
+    footer a { color: var(--green); text-decoration: none; letter-spacing: 0.06em; }
+    footer a:hover, footer a:focus-visible { text-decoration: underline; outline: none; }
+    footer a:focus-visible { outline: 2px solid var(--green); outline-offset: 4px; }
+
+    /* telefon: przyciski pionowo */
+    @media (max-width: 48rem) {
+      .actions { flex-direction: column; align-items: center; gap: 1rem; }
+      .btn { width: min(100%, 18rem); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .cursor::after { animation: none; }
+      .line, .btn, .actions.show .btn { transition: none; }
+    }
+  </style>
+
+  <noscript>
+    <style>
+      .line { opacity: 1; }
+      .btn { opacity: 1; visibility: visible; }
+    </style>
+  </noscript>
+</head>
+
+<body>
+
+  <h1>1000CV</h1>
+
+  <main class="terminal">
+    <p class="line">Operator, the investigation is complete.</p>
+    <p class="line">Three platforms. One investigation.</p>
+    <p class="line">The full reports are ready.</p>
+    <p class="line">Choose your system and access the data.<span id="cursor" class="cursor"></span></p>
+  </main>
+
+  <nav class="actions" id="actions" aria-label="Full reports">
+    <a class="btn" href="https://github.com/fin-dech/1000cv/blob/main/reports/1000cv.pbix" target="_blank" rel="noopener">[ POWER BI ]</a>
+    <a class="btn" href="https://github.com/fin-dech/1000cv/blob/main/reports/1000cv.twbx" target="_blank" rel="noopener">[ TABLEAU ]</a>
+    <a class="btn" href="https://datastudio.google.com/reporting/6dc54f52-0807-4a26-87be-caa0edb6a987" target="_blank" rel="noopener">[ DATA STUDIO ]</a>
+  </nav>
+
+  <footer>
+    <a href="/test/1.html">← Back to 1000CV</a>
+  </footer>
+
+  <script>
+  (function () {
+    var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var lines = Array.from(document.querySelectorAll(".line"));
+    var actions = document.getElementById("actions");
+    var cursor = document.getElementById("cursor");
+  
+    var START = 350;
+    var CHAR_SPEED = 24;
+    var LINE_PAUSE = 160;
+    var BUTTON_DELAY = 350;
+  
+    function sleep(ms) {
+      return new Promise(function(resolve) {
+        setTimeout(resolve, ms);
+      });
+    }
+  
+    // Zamień tekst każdej linii na osobne litery
+    lines.forEach(function(line) {
+      var hasCursor = line.contains(cursor);
+      var text = line.textContent;
+  
+      line.textContent = "";
+  
+      Array.from(text).forEach(function(char) {
+        var span = document.createElement("span");
+        span.className = "ch";
+        span.textContent = char;
+        line.appendChild(span);
+      });
+  
+      if (hasCursor) {
+        line.appendChild(cursor);
+      }
+    });
+  
+    function finish() {
+      cursor.classList.add("done");
+      actions.classList.add("show");
+    }
+  
+    if (reduce) {
+      lines.forEach(function(line) {
+        line.classList.add("on");
+        line.querySelectorAll(".ch").forEach(function(ch) {
+          ch.classList.add("on");
+        });
+      });
+      finish();
+      return;
+    }
+  
+    async function run() {
+      await sleep(START);
+  
+      for (var i = 0; i < lines.length; i++) {
+        var line = lines[i];
+        var chars = line.querySelectorAll(".ch");
+  
+        line.classList.add("on");
+  
+        // Kursor podąża za aktualnie wyświetlaną literą
+        line.insertBefore(cursor, chars[0] || null);
+  
+        for (var j = 0; j < chars.length; j++) {
+          chars[j].classList.add("on");
+          chars[j].after(cursor);
+          await sleep(CHAR_SPEED);
+        }
+  
+        await sleep(LINE_PAUSE);
+      }
+  
+      await sleep(BUTTON_DELAY);
+      finish();
+    }
+  
+    run();
+  })();
+</script>
+
+</body>
+</html>

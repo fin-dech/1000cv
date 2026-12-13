@@ -275,6 +275,40 @@
     .missing .zoom { display: none; }
     .missing .ph { display: flex; }
 
+    /* ROZDZIAŁY I–III: zrzut w naturalnej szerokości pikselowej (bez rozciągania do kontenera),
+       a cały panel dopasowuje się do swojej zawartości.
+       Reguły dotyczą wyłącznie .panel.shot, więc rozdział V (.shots) zostaje bez zmian. */
+    .panel.wide.shot {
+      width: fit-content;                              /* ramka = najszersza zawartość (zrzut lub kolumna tekstu 46rem) */
+      max-width: min(90rem, calc(100% - 1.5rem));      /* na małych ekranach nadal mieści się w oknie */
+    }
+
+    .panel.shot figure {
+      width: fit-content;                              /* figura = szerokość zrzutu */
+      max-width: 100%;
+      margin: 0 auto 1.5rem;                           /* wyśrodkowanie */
+    }
+    .panel.shot figure.missing { width: 100%; }        /* placeholder zachowuje dawny wygląd */
+
+    .panel.shot .zoom {
+      width: fit-content;                              /* przycisk i ramka = dokładnie szerokość zrzutu */
+      max-width: 100%;
+      margin: 0 auto;
+    }
+
+    .panel.shot .zoom img {
+      width: auto;                                     /* naturalna szerokość pliku, bez powiększania */
+      max-width: 100%;                                 /* zmniejsza się tylko wtedy, gdy brakuje miejsca */
+      height: auto;                                    /* zachowane proporcje */
+    }
+
+    /* podpis nie poszerza figury: ma szerokość zrzutu i jest wyśrodkowany */
+    .panel.shot figcaption {
+      width: 0;
+      min-width: 100%;
+      text-align: center;
+    }
+
     /* NOWE: CHAPTER V — te same zrzuty w trzech narzędziach */
     .tool { margin: 0 0 2.5rem; }
     .tool:last-child { margin-bottom: 0.5rem; }

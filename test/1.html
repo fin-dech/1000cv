@@ -68,8 +68,8 @@
     @keyframes blink { 50% { opacity: 0; } }
 
     /* NAGŁÓWKI ODSŁANIANE PRZY SCROLLU */
-    .stage { height: 200vh; position: relative; }
-    .pin { position: sticky; top: 0; height: 100vh; display: grid; place-items: center; padding: 1.2rem; }
+    .stage { position: relative; }
+    .pin { min-height: 70vh; display: grid; place-items: center; padding: 1.2rem; }
 
     /* NOWE: linia w stylu terminala nad nagłówkiem rozdziału, np. "> chapter II loaded_" */
     .term {
@@ -346,106 +346,75 @@
     }
     .pill-link:focus-visible { outline: 2px solid var(--green); outline-offset: 10px; }
 
+        /* pigułki: miękkie kapsułki żelowe */
     .pill {
+      position: relative;
+      isolation: isolate;
       display: block;
       width: 8.5rem;
       height: 3.6rem;
       border-radius: 999px;
+      background:
+        radial-gradient(120% 90% at 50% 118%, var(--pill-glow) 0%, transparent 62%),
+        linear-gradient(180deg, var(--pill-top) 0%, var(--pill-mid) 55%, var(--pill-bot) 100%);
+      box-shadow:
+        0 8px 16px -6px rgba(0, 0, 0, 0.55),
+        0 0 18px var(--pill-aura),
+        inset 0 -6px 10px -2px var(--pill-rim),
+        inset 0 4px 8px -2px rgba(255, 255, 255, 0.22);
       transition: transform 0.3s ease, box-shadow 0.3s ease;
     }
-
-    /* pigułki: miękkie kapsułki o satynowej powierzchni */
-    .pill {
-      position: relative;
-      isolation: isolate;
-      overflow: hidden;
-      border-radius: 999px;
-    }
     
+    /* rozproszony połysk, bez ostrej krawędzi */
     .pill::before {
       content: "";
       position: absolute;
-      left: 8%;
-      right: 8%;
-      top: 5%;
-      height: 38%;
+      left: 10%;
+      right: 10%;
+      top: 8%;
+      height: 42%;
       border-radius: 999px;
-      background: linear-gradient(
-        180deg,
-        rgba(255,255,255,.32),
-        rgba(255,255,255,.12) 55%,
-        transparent
-      );
-      filter: blur(2px);
+      background: radial-gradient(ellipse at 50% 0%, rgba(255, 255, 255, 0.38), rgba(255, 255, 255, 0.08) 60%, transparent 80%);
+      filter: blur(3px);
+      pointer-events: none;
     }
     
+    /* miękkie przyciemnienie krawędzi: daje objętość */
     .pill::after {
       content: "";
       position: absolute;
       inset: 0;
       border-radius: inherit;
-      background: linear-gradient(
-        180deg,
-        transparent 45%,
-        rgba(0,0,0,.04) 100%
-      );
-      box-shadow: inset 0 1px 2px rgba(255,255,255,.16);
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06), inset 0 0 14px rgba(0, 0, 0, 0.18);
+      pointer-events: none;
     }
     
-    /* BLUE CAPSULE */
     .blue .pill {
       transform: rotate(-8deg);
-      background: linear-gradient(
-        180deg,
-        #9bcaff 0%,
-        #79b3f5 35%,
-        #4c91e5 70%,
-        #3576c9 100%
-      );
-      box-shadow:
-        0 5px 12px rgba(0,0,0,.28),
-        0 0 16px rgba(47,128,255,.22),
-        inset 0 2px 4px rgba(255,255,255,.28),
-        inset 0 -3px 7px rgba(15,55,110,.18);
+      --pill-top: #78b8ff;
+      --pill-mid: #3f8ff0;
+      --pill-bot: #2a63c6;
+      --pill-glow: rgba(160, 210, 255, 0.55);
+      --pill-rim: rgba(8, 38, 110, 0.45);
+      --pill-aura: rgba(47, 128, 255, 0.28);
+      --pill-aura-hover: rgba(47, 128, 255, 0.55);
     }
     
-    /* RED CAPSULE */
     .red .pill {
       transform: rotate(8deg);
-      background: linear-gradient(
-        180deg,
-        #ffaaaa 0%,
-        #f58484 35%,
-        #e95c5c 70%,
-        #c94242 100%
-      );
-      box-shadow:
-        0 5px 12px rgba(0,0,0,.28),
-        0 0 16px rgba(255,42,42,.22),
-        inset 0 2px 4px rgba(255,255,255,.28),
-        inset 0 -3px 7px rgba(100,20,20,.18);
+      --pill-top: #ff8f8f;
+      --pill-mid: #f0564f;
+      --pill-bot: #c93a3a;
+      --pill-glow: rgba(255, 195, 175, 0.5);
+      --pill-rim: rgba(100, 10, 20, 0.45);
+      --pill-aura: rgba(255, 42, 42, 0.28);
+      --pill-aura-hover: rgba(255, 42, 42, 0.55);
     }
     
-    /* HOVER */
     .pill-link:hover .pill,
     .pill-link:focus-visible .pill {
       transform: scale(1.08) rotate(0deg);
-    }
-    
-    .blue:hover .pill,
-    .blue:focus-visible .pill {
-      box-shadow:
-        0 7px 15px rgba(0,0,0,.3),
-        0 0 26px rgba(47,128,255,.48),
-        inset 0 2px 5px rgba(255,255,255,.32);
-    }
-    
-    .red:hover .pill,
-    .red:focus-visible .pill {
-      box-shadow:
-        0 7px 15px rgba(0,0,0,.3),
-        0 0 26px rgba(255,42,42,.48),
-        inset 0 2px 5px rgba(255,255,255,.32);
+      --pill-aura: var(--pill-aura-hover);
     }
     
     /* napis pod pigułką: ukryty do najechania, miejsce zarezerwowane, więc nic się nie przesuwa */
@@ -466,8 +435,7 @@
       .reveal .ch { opacity: 1; transition: none; }
       .hint::after { animation: none; }
       .pill, .pill-label { transition: none; }
-      .stage { height: auto; }
-      .pin { position: static; height: auto; padding: 4rem 1.2rem 2rem; }
+      .pin { min-height: auto; padding: 4rem 1.2rem 2rem; }
     }
 
     #mail,

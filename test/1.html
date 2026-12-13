@@ -117,6 +117,13 @@
     .js .panel { opacity: 0; transform: translateY(24px); transition: opacity 0.9s ease, transform 0.9s ease; }
     .js .panel.in { opacity: 1; transform: none; }
 
+    /* panele z dużymi zrzutami (rozdziały I–III): samo pojawianie się (opacity), bez przesuwania.
+       Przesuwanie o 24px rastrowało cały panel jako warstwę z ułamkowym przesunięciem i rozmywało obrazy. */
+    .js .panel.shot { transform: none; transition: opacity 0.9s ease; }
+
+    /* po zakończeniu animacji panel jest zwykłym, statycznym elementem (bez śladu po przejściu) */
+    .js .panel.settled { transition: none; transform: none; opacity: 1; }
+
     .panel h2, .panel h3 { color: var(--green); margin: 0 0 0.8rem; }
     .panel h2 { font-size: clamp(1.3rem, 3.5vw, 2rem); }
     .panel h3 { font-size: 1.1rem; margin-top: 1.8rem; }
@@ -258,9 +265,6 @@
 
     /* ZRZUTY */
     figure { margin: 0 0 1.5rem; }
-
-    /* duże zrzuty w rozdziałach I–III: ok. 15% mniejsze, wyśrodkowane (rozdział V nie ma tu figure) */
-    .panel.wide > figure { width: 85%; margin: 0 auto 1.5rem; }
 
     .zoom { display: block; width: 100%; padding: 0; background: none; border: 1px solid var(--dim); cursor: zoom-in; }
     .zoom:focus-visible { outline: 2px solid var(--green); outline-offset: 3px; }
@@ -436,7 +440,7 @@
 
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
-      .js .hero-content, .js .panel { opacity: 1; transform: none; transition: none; }
+      .js .hero-content, .js .panel, .js .panel.shot { opacity: 1; transform: none; transition: none; }
       .js .term { opacity: 1; transition: none; }
       .term::after { animation: none; }
       .reveal .ch { opacity: 1; transition: none; }
@@ -534,7 +538,7 @@
       </div>
     </section>
 
-    <section class="panel wide" aria-label="The Overview">
+    <section class="panel wide shot" aria-label="The Overview">
       <figure>
         <button class="zoom" type="button" aria-label="Enlarge the Overview report page">
           <img src="/img/pbi-overview.png" alt="Power BI report page Overview: applications per quarter, invitation rate per quarter and recruitment outcome per quarter" loading="lazy"
@@ -565,7 +569,7 @@
       </div>
     </section>
 
-    <section class="panel wide" aria-label="The Process">
+    <section class="panel wide shot" aria-label="The Process">
       <div class="two">
         <div>
           <b>NO RESPONSE</b>
@@ -617,7 +621,7 @@
       </div>
     </section>
 
-    <section class="panel wide" aria-label="The Segments">
+    <section class="panel wide shot" aria-label="The Segments">
       <figure>
         <button class="zoom" type="button" aria-label="Enlarge the Segments report page">
           <img src="/img/pbi-segments.png" alt="Power BI report page Segments: silence by job category, company type, website and position, with 95% confidence intervals" loading="lazy"
@@ -964,6 +968,15 @@
         }, { threshold: 0.05 });
 
         panels.forEach(function (p) { io.observe(p); });
+
+        // po zakończeniu pojawiania się panel traci wszelkie ślady przejścia (zwykły, statyczny element)
+        panels.forEach(function (p) {
+          p.addEventListener("transitionend", function (e) {
+            if (e.target === p && e.propertyName === "opacity" && p.classList.contains("in")) {
+              p.classList.add("settled");
+            }
+          });
+        });
       }
 
       /* POWIĘKSZANIE ZRZUTÓW */

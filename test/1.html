@@ -266,6 +266,10 @@
     /* ZRZUTY */
     figure { margin: 0 0 1.5rem; }
 
+    /* duże zrzuty w rozdziałach I–III: 90% szerokości, wyśrodkowane.
+       Ramka (.zoom) i podpis (figcaption) mają szerokość figure, więc zmniejszają się razem ze zdjęciem. */
+    .panel.shot > figure { width: 90%; margin: 0 auto 1.5rem; }
+
     .zoom { display: block; width: 100%; padding: 0; background: none; border: 1px solid var(--dim); cursor: zoom-in; }
     .zoom:focus-visible { outline: 2px solid var(--green); outline-offset: 3px; }
     .zoom img { display: block; width: 100%; height: auto; }

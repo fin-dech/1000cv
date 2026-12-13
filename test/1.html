@@ -120,12 +120,12 @@
     .panel p { margin: 0 0 1rem; }
     .panel ul { margin: 0 0 1rem; padding-left: 1.2rem; }
 
-    /* szerokie panele (zrzuty): tekst w wyśrodkowanej kolumnie */
+    /* szerokie panele (zrzuty): tekst w węższej, wyśrodkowanej kolumnie */
     .panel.wide > p,
     .panel.wide > ul,
     .panel.wide > h3,
     .panel.wide > .two {
-      max-width: 72ch;
+      max-width: 46rem;
       margin-left: auto;
       margin-right: auto;
     }
@@ -171,9 +171,87 @@
 
     /* DWA RODZAJE CISZY */
     .two { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 0.8rem; margin: 1rem 0 1.5rem; }
-    .two div { border: 1px solid var(--dim); padding: 1rem; }
-    .two b { display: block; color: var(--green); }
-    .two .num { font-size: 2rem; color: var(--ink); }
+    .two div { border: 1px solid var(--dim); border-top: 3px solid var(--green); padding: 1rem 1.2rem; background: rgba(0, 255, 65, 0.03); }
+    .two b { display: block; color: var(--green); font-size: 0.8rem; letter-spacing: 0.16em; }
+    .two .num { font-size: 2.4rem; line-height: 1.3; color: var(--ink); }
+    .two p { margin: 0.2rem 0 0; }
+
+    /* ANALIZA (rozdziały I–III): log ustaleń z wyraźnymi etykietami */
+    .panel.wide > ul.log {
+      list-style: none;
+      margin: 1.8rem auto 0;
+      padding: 0;
+      border-left: 1px solid var(--dim);
+    }
+    .panel .log li {
+      position: relative;
+      display: grid;
+      grid-template-columns: 6.6rem minmax(0, 1fr);
+      gap: 0.3rem 1.1rem;
+      align-items: start;
+      margin: 0;
+      padding: 1rem 0 1rem 1.2rem;
+      border-top: 1px dashed rgba(15, 107, 39, 0.6);
+      font-size: 0.98rem;
+      line-height: 1.7;
+    }
+    .panel .log li:first-child { border-top: 0; }
+    .panel .log li::before {
+      content: "";
+      position: absolute;
+      left: -4px;
+      top: 1.55rem;
+      width: 7px;
+      height: 7px;
+      background: var(--bg);
+      border: 1px solid var(--green);
+    }
+    .panel .log .tag {
+      display: block;
+      margin: 0.1rem 0 0;
+      padding: 0.2em 0.4em;
+      text-align: center;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      background: var(--green);
+      color: #000;
+      border: 1px solid var(--green);
+    }
+    .panel .log .tag.observed { background: transparent; color: var(--ink); border: 1px dashed var(--ink); }
+    .panel .log .tag.hypothesis { background: transparent; color: var(--muted); border: 1px dotted var(--muted); }
+
+    /* notatka pod zrzutem: wyróżniony akapit wyjaśniający */
+    .panel.wide > p.note {
+      margin-top: 1.8rem;
+      margin-bottom: 0;
+      padding: 0.9rem 1.1rem;
+      border: 1px solid var(--dim);
+      border-left: 3px solid var(--green);
+      background: rgba(0, 255, 65, 0.04);
+      color: var(--ink);
+      font-size: 0.92rem;
+      line-height: 1.7;
+    }
+    .panel.wide > p.note.first { margin-top: 1rem; margin-bottom: 1.8rem; }
+
+    /* podtytuł wewnątrz rozdziału (Reading the funnel) */
+    .panel.wide > h3 {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      margin-top: 2.4rem;
+      margin-bottom: 0.2rem;
+      font-size: 0.85rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+    .panel.wide > h3::after { content: ""; flex: 1; height: 1px; background: var(--dim); }
+
+    @media (max-width: 40rem) {
+      .panel .log li { grid-template-columns: 1fr; gap: 0.5rem; padding-left: 1rem; }
+      .panel .log .tag { justify-self: start; padding: 0.2em 0.8em; }
+    }
 
     /* ZRZUTY */
     figure { margin: 0 0 1.5rem; }
@@ -410,12 +488,12 @@
         <figcaption>Applications, invitations and outcomes by quarter. Click to enlarge.</figcaption>
       </figure>
 
-      <ul>
+      <ul class="log">
         <li><span class="tag">MEASURED</span>Silence is the most common outcome in every quarter: “no response” ranges from 67.1% to 78.2%.</li>
         <li><span class="tag">MEASURED</span>Volume peaked in Q2 2026 (511 applications). The highest invitation rate was in Q1 (7.5%). In Q2 it fell to 3.7%.</li>
         <li><span class="tag">MEASURED</span>Q4 2025 only includes December, so it can’t be fairly compared with the full quarters.</li>
       </ul>
-      <p>The first suspect is my CV. Chapter IV looks at what the evidence says.</p>
+      <p class="note">The first suspect is my CV. Chapter IV looks at what the evidence says.</p>
     </section>
 
     <!-- II · PROCESS -->
@@ -442,7 +520,7 @@
           <p class="small">The recruiter made contact or invited me. Then nothing.</p>
         </div>
       </div>
-      <p class="small">One label, two meanings. As an outcome, “no response” means the application never got an answer (766). In the chart of how replies were closed,
+      <p class="small note first">One label, two meanings. As an outcome, “no response” means the application never got an answer (766). In the chart of how replies were closed,
       “no response” marks the 26 ghosted cases: the employer made contact, then nobody closed the process. Same words, different groups.</p>
 
       <figure>
@@ -454,14 +532,14 @@
         <figcaption>Where each application ended, how employers closed their replies, and what happened to the invitations. Click to enlarge.</figcaption>
       </figure>
 
-      <ul>
+      <ul class="log">
         <li><span class="tag">MEASURED</span>18 of the 26 ghosted cases went quiet after the invitation but before a first interview. The other 8 went quiet after it. All 26 started with an invitation.</li>
         <li><span class="tag">MEASURED</span>Most replies closed the process without an invitation. The biggest reasons: “another candidate selected” (165) and postings that had already expired (48).</li>
         <li><span class="tag">MEASURED</span>Five cases reached Stage 2 or beyond: three rejections, one on hold, one I withdrew from. I logged my own decisions too.</li>
       </ul>
 
       <h3>Reading the funnel</h3>
-      <ul>
+      <ul class="log">
         <li><span class="tag">MEASURED</span>Stage 1 means a real recruitment interview: a video call with HR, or a phone call of around 30 minutes. Short screening calls, emails and scheduling messages don’t count.</li>
         <li><span class="tag">MEASURED</span>An invitation means an employer contacted me and asked for a conversation. Of the 48 invitations, 24 turned into a real interview and 24 didn’t. Yes, exactly 24 and 24. It’s a coincidence, not a duplicated row.</li>
         <li><span class="tag observed">OBSERVED</span>Not in the dataset: how the first interviews went. See Chapter IV.</li>
@@ -489,12 +567,12 @@
         <figcaption>Results by job category, employer type, website and position, with 95% confidence intervals (they show how much room for error each rate has). Click to enlarge.</figcaption>
       </figure>
 
-      <ul>
+      <ul class="log">
         <li><span class="tag">MEASURED</span>The no-reply rates are very close: 73.1% to 77.8% across job categories, 73.5% to 75.1% across employer types.</li>
         <li><span class="tag">MEASURED</span>Invitation rates vary more: 5.5% for Data &amp; BI, 4.0% for Data Engineering, 2.8% for Business Analysis. But the confidence intervals overlap a lot, so the gaps aren’t conclusive.</li>
         <li><span class="tag">MEASURED</span>LinkedIn accounted for 19 of the 26 ghosted cases. The ghosting rate was much higher for agencies (76.5% of invitations) than for direct employers (41.9%).</li>
       </ul>
-      <p class="small">
+      <p class="small note">
         Ghosting rates here are out of the 48 invitations, not all 1,027 applications. The numbers are small, so I
         treat these differences as clues, not proof.
       </p>
@@ -689,11 +767,11 @@
       var mail = document.getElementById("mail");
       var mailAddress = document.getElementById("mail-address");
       var addr = ["alexandre.dehina", "yahoo.com"].join("@");
-      
+
       mail.href = "mailto:" + addr;
       mailAddress.href = "mailto:" + addr;
       mailAddress.textContent = addr;
-      
+
 
       var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 

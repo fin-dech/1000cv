@@ -48,7 +48,6 @@
 
     #rain { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; background: var(--bg); }
 
-    /* HERO */
     .hero { min-height: 100vh; display: grid; place-items: center; text-align: center; padding: 6rem 1.2rem 3rem; }
     .js .hero-content { opacity: 0; transition: opacity 1.4s ease; }
     .js .hero-content.show { opacity: 1; }
@@ -67,11 +66,9 @@
     .hint::after { content: "_"; animation: blink 1s steps(1) infinite; }
     @keyframes blink { 50% { opacity: 0; } }
 
-    /* NAGŁÓWKI ODSŁANIANE PRZY SCROLLU */
     .stage { position: relative; }
     .pin { min-height: 70vh; display: grid; place-items: center; padding: 1.2rem; }
 
-    /* NOWE: linia w stylu terminala nad nagłówkiem rozdziału, np. "> chapter II loaded_" */
     .term {
       margin: 0 0 1rem;
       text-align: center;
@@ -95,13 +92,11 @@
       word-break: normal;
     }
 
-    /* słowo = niepodzielny blok, więc zawijanie następuje tylko między wyrazami */
     .reveal .w { display: inline-block; white-space: nowrap; }
     .reveal .ch { opacity: 0; transition: opacity 0.12s; }
     .reveal .ch.on { opacity: 1; }
     .caption { text-align: center; margin: 1.2rem auto 0; max-width: 46ch; min-height: 3.2em; }
 
-    /* PANELE */
     .panel {
       width: calc(100% - 1.5rem);
       max-width: 52rem;
@@ -111,17 +106,13 @@
       border: 1px solid var(--dim);
     }
 
-    /* szerszy panel dla zrzutów raportu */
     .panel.wide { max-width: 90rem; padding: clamp(0.8rem, 2vw, 1.6rem); }
 
     .js .panel { opacity: 0; transform: translateY(24px); transition: opacity 0.9s ease, transform 0.9s ease; }
     .js .panel.in { opacity: 1; transform: none; }
 
-    /* panele z dużymi zrzutami (rozdziały I–III): samo pojawianie się (opacity), bez przesuwania.
-       Przesuwanie o 24px rastrowało cały panel jako warstwę z ułamkowym przesunięciem i rozmywało obrazy. */
     .js .panel.shot { transform: none; transition: opacity 0.9s ease; }
 
-    /* po zakończeniu animacji panel jest zwykłym, statycznym elementem (bez śladu po przejściu) */
     .js .panel.settled { transition: none; transform: none; opacity: 1; }
 
     .panel h2, .panel h3 { color: var(--green); margin: 0 0 0.8rem; }
@@ -130,7 +121,6 @@
     .panel p { margin: 0 0 1rem; }
     .panel ul { margin: 0 0 1rem; padding-left: 1.2rem; }
 
-    /* szerokie panele (zrzuty): tekst w węższej, wyśrodkowanej kolumnie */
     .panel.wide > p,
     .panel.wide > ul,
     .panel.wide > h3,
@@ -143,7 +133,6 @@
     .lead { font-size: 1.15rem; color: var(--green); }
     .small { color: var(--muted); font-size: 0.9rem; }
 
-    /* ZNACZNIKI */
     .tag {
       display: inline-block;
       padding: 0 0.45em;
@@ -158,17 +147,14 @@
     .tag.hypothesis { border-style: dotted; color: var(--muted); border-color: var(--muted); }
     .legend { display: flex; flex-wrap: wrap; gap: 0.6rem 1.4rem; margin: 1rem 0 1.5rem; font-size: 0.9rem; }
 
-    /* KPI */
     .kpis { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0.8rem; margin-top: 1.5rem; }
 
-    /* tablet: 3 kafelki w pierwszym rzędzie, 2 szersze w drugim */
     @media (max-width: 52rem) {
       .kpis { grid-template-columns: repeat(6, 1fr); }
       .kpi { grid-column: span 2; }
       .kpi:nth-child(n+4) { grid-column: span 3; }
     }
 
-    /* telefon: po dwa, ostatni na całą szerokość */
     @media (max-width: 34rem) {
       .kpis { grid-template-columns: repeat(2, 1fr); }
       .kpi, .kpi:nth-child(n+4) { grid-column: auto; }
@@ -179,14 +165,12 @@
     .kpi.zero b { color: var(--red); }
     .kpi span { font-size: 0.85rem; color: var(--muted); }
 
-    /* DWA RODZAJE CISZY */
     .two { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 0.8rem; margin: 1rem 0 1.5rem; }
     .two div { border: 1px solid var(--dim); border-top: 3px solid var(--green); padding: 1rem 1.2rem; background: rgba(0, 255, 65, 0.03); }
     .two b { display: block; color: var(--green); font-size: 0.8rem; letter-spacing: 0.16em; }
     .two .num { font-size: 2.4rem; line-height: 1.3; color: var(--ink); }
     .two p { margin: 0.2rem 0 0; }
 
-    /* ANALIZA (rozdziały I–III): log ustaleń z wyraźnymi etykietami */
     .panel.wide > ul.log {
       list-style: none;
       margin: 1.8rem auto 0;
@@ -231,7 +215,6 @@
     .panel .log .tag.observed { background: transparent; color: var(--ink); border: 1px dashed var(--ink); }
     .panel .log .tag.hypothesis { background: transparent; color: var(--muted); border: 1px dotted var(--muted); }
 
-    /* notatka pod zrzutem: wyróżniony akapit wyjaśniający */
     .panel.wide > p.note {
       margin-top: 1.8rem;
       margin-bottom: 0;
@@ -245,7 +228,6 @@
     }
     .panel.wide > p.note.first { margin-top: 1rem; margin-bottom: 1.8rem; }
 
-    /* podtytuł wewnątrz rozdziału (Reading the funnel) */
     .panel.wide > h3 {
       display: flex;
       align-items: center;
@@ -263,7 +245,6 @@
       .panel .log .tag { justify-self: start; padding: 0.2em 0.8em; }
     }
 
-    /* ZRZUTY */
     figure { margin: 0 0 1.5rem; }
 
     .zoom { display: block; width: 100%; padding: 0; background: none; border: 1px solid var(--dim); cursor: zoom-in; }
@@ -275,46 +256,40 @@
     .missing .zoom { display: none; }
     .missing .ph { display: flex; }
 
-    /* ROZDZIAŁY I–III: zrzut w naturalnej szerokości pikselowej (bez rozciągania do kontenera),
-       a cały panel dopasowuje się do swojej zawartości.
-       Reguły dotyczą wyłącznie .panel.shot, więc rozdział V (.shots) zostaje bez zmian. */
     .panel.wide.shot {
-      width: fit-content;                              /* ramka = najszersza zawartość (zrzut lub kolumna tekstu 46rem) */
-      max-width: min(90rem, calc(100% - 1.5rem));      /* na małych ekranach nadal mieści się w oknie */
+      width: fit-content;
+      max-width: min(90rem, calc(100% - 1.5rem));
     }
 
     .panel.shot figure {
-      width: fit-content;                              /* figura = szerokość zrzutu */
+      width: fit-content;
       max-width: 100%;
-      margin: 0 auto 1.5rem;                           /* wyśrodkowanie */
+      margin: 0 auto 1.5rem;
     }
-    .panel.shot figure.missing { width: 100%; }        /* placeholder zachowuje dawny wygląd */
+    .panel.shot figure.missing { width: 100%; }
 
     .panel.shot .zoom {
-      width: fit-content;                              /* przycisk i ramka = dokładnie szerokość zrzutu */
+      width: fit-content;
       max-width: 100%;
       margin: 0 auto;
     }
 
     .panel.shot .zoom img {
-      width: auto;                                     /* naturalna szerokość pliku, bez powiększania */
-      max-width: 100%;                                 /* zmniejsza się tylko wtedy, gdy brakuje miejsca */
-      height: auto;                                    /* zachowane proporcje */
+      width: auto;
+      max-width: 100%;
+      height: auto;
     }
 
-    /* podpis nie poszerza figury: ma szerokość zrzutu i jest wyśrodkowany */
     .panel.shot figcaption {
       width: 0;
       min-width: 100%;
       text-align: center;
     }
 
-    /* NOWE: CHAPTER V — te same zrzuty w trzech narzędziach */
     .tool { margin: 0 0 2.5rem; }
     .tool:last-child { margin-bottom: 0.5rem; }
     .tool h3 { margin: 0 0 1rem; text-align: center; letter-spacing: 0.08em; }
 
-    /* 3 kolumny, 2 rzędy: zdjęcia, potem podpisy bezpośrednio pod nimi */
     .shots {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -324,7 +299,6 @@
     }
     .shots .cap { margin: 0; text-align: center; font-size: clamp(0.7rem, 2.4vw, 0.9rem); color: var(--muted); }
 
-    /* LIGHTBOX: obraz zawsze mieści się w ekranie, z zachowaniem proporcji */
     .lightbox {
       position: fixed;
       inset: 0;
@@ -361,11 +335,9 @@
     }
     .lb-close:focus-visible { outline: 2px solid var(--green); outline-offset: 3px; }
 
-    /* STOPKA (tu kończy się deszcz znaków, tło jest pełne) */
     footer { padding: 5rem 1.2rem calc(env(safe-area-inset-bottom, 0px) + 3rem); text-align: center; color: var(--muted); background: var(--bg); }
     footer p { margin: 0.5rem 0; }
 
-    /* NOWE: MAKE YOUR CHOICE */
     .choice { padding: 5rem 0 4rem; }
     .choice h2 {
       margin: 0 0 3rem;
@@ -388,7 +360,6 @@
     }
     .pill-link:focus-visible { outline: 2px solid var(--green); outline-offset: 10px; }
 
-    /* pigułki: miękkie kapsułki żelowe (jeden materiał, kolor z zmiennych) */
     .pill {
       position: relative;
       isolation: isolate;
@@ -408,7 +379,6 @@
       transition: transform 0.3s ease, box-shadow 0.3s ease;
     }
 
-    /* szeroki, rozproszony połysk u góry: łagodny, bez ostrej krawędzi */
     .pill::before {
       content: "";
       position: absolute;
@@ -422,7 +392,6 @@
       pointer-events: none;
     }
 
-    /* mały miękki refleks + przyciemnienie krawędzi, które daje wrażenie objętości */
     .pill::after {
       content: "";
       position: absolute;
@@ -462,14 +431,12 @@
       --pill-aura: var(--pill-aura-hover);
     }
 
-    /* napis pod pigułką: ukryty do najechania, miejsce zarezerwowane, więc nic się nie przesuwa */
     .pill-label { min-height: 3.6rem; opacity: 0; transition: opacity 0.3s ease; font-size: 0.95rem; line-height: 1.5; }
     .pill-label b { display: block; letter-spacing: 0.12em; }
     .blue .pill-label b { color: #8cc4ff; }
     .red .pill-label b { color: #ff8a8a; }
     .pill-link:hover .pill-label, .pill-link:focus-visible .pill-label { opacity: 1; }
 
-    /* ekrany dotykowe nie mają najechania, więc napisy są widoczne od razu */
     @media (hover: none) { .pill-label { opacity: 1; } }
 
     @media (prefers-reduced-motion: reduce) {
@@ -502,14 +469,10 @@
   </style>
 </head>
 
-
 <body>
-
   <canvas id="rain" aria-hidden="true"></canvas>
 
   <main>
-
-    <!-- HERO -->
     <section class="hero">
       <div class="hero-content" id="heroContent">
         <h1>1000CV</h1>
@@ -519,7 +482,6 @@
       </div>
     </section>
 
-    <!-- SIGNAL -->
     <section class="stage" data-text="SIGNAL RECEIVED">
       <div class="pin">
         <div>
@@ -530,7 +492,6 @@
       </div>
     </section>
 
-    <!-- THE TEST -->
     <section class="panel" aria-labelledby="test-h">
       <h2 id="test-h">The Test</h2>
       <p class="lead">One claim. 1,027 applications. I kept track of every one.</p>
@@ -538,7 +499,6 @@
         Between December 2025 and September 2026, I applied for 1,027 data jobs and logged each one:
         where I found it, the role, the type of employer, what happened and how far I got. I used the same
         filters throughout: remote work, no live-coding stage and a minimum hourly rate.
-
         This is my job search, not a picture of the entire market.
       </p>
       <p>
@@ -561,7 +521,6 @@
       </div>
     </section>
 
-    <!-- I · OVERVIEW -->
     <section class="stage" data-text="I · THE OVERVIEW">
       <div class="pin">
         <div>
@@ -592,7 +551,6 @@
       <p class="note">The first suspect is my CV. Chapter IV looks at what the evidence says.</p>
     </section>
 
-    <!-- II · PROCESS -->
     <section class="stage" data-text="II · THE PROCESS">
       <div class="pin">
         <div>
@@ -644,7 +602,6 @@
       </ul>
     </section>
 
-    <!-- III · SEGMENTS -->
     <section class="stage" data-text="III · THE SEGMENTS">
       <div class="pin">
         <div>
@@ -678,7 +635,6 @@
       </p>
     </section>
 
-    <!-- IV · FIELD NOTES -->
     <section class="stage" data-text="IV · FIELD NOTES">
       <div class="pin">
         <div>
@@ -719,7 +675,6 @@
       <p class="small">The log has no field for call length or tone, so this can’t be tested against the report.</p>
     </section>
 
-    <!-- HOW TO READ -->
     <section class="panel" aria-labelledby="read-h">
       <h2 id="read-h">How to read this</h2>
       <p>
@@ -743,7 +698,6 @@
       <p class="small">With 48 invitations and only 5 cases reaching Stage 2 or beyond, differences between segments are clues, not conclusions.</p>
     </section>
 
-    <!-- WHAT NEXT -->
     <section class="panel" aria-labelledby="next-h">
       <h2 id="next-h">What I see → what could be done</h2>
       <p class="small">Ideas, not findings.</p>
@@ -755,8 +709,6 @@
       </ul>
     </section>
 
-
-    <!-- V · SAME REPORT, THREE BI TOOLS -->
     <section class="stage" data-text="V · SAME REPORT, THREE BI TOOLS">
       <div class="pin">
         <div>
@@ -822,15 +774,12 @@
           <p class="cap">Segments</p>
         </div>
       </div>
-
     </section>
-
   </main>
 
   <footer>
     <p>end of transmission</p>
 
-    <!-- MAKE YOUR CHOICE -->
     <section class="choice" aria-labelledby="choice-h">
       <h2 id="choice-h">MAKE YOUR CHOICE</h2>
 
@@ -859,11 +808,8 @@
     <img alt="">
   </div>
 
-
   <script>
     (function () {
-
-      /* MAIL */
       var mail = document.getElementById("mail");
       var mailAddress = document.getElementById("mail-address");
       var addr = ["alexandre.dehina", "yahoo.com"].join("@");
@@ -872,10 +818,8 @@
       mailAddress.href = "mailto:" + addr;
       mailAddress.textContent = addr;
 
-
       var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-      /* HERO po 2 sekundach */
       var HERO_DELAY = 1000;
       var heroContent = document.getElementById("heroContent");
 
@@ -885,7 +829,6 @@
         setTimeout(function () { heroContent.classList.add("show"); }, HERO_DELAY);
       }
 
-      /* DESZCZ ZNAKÓW */
       var canvas = document.getElementById("rain");
       var ctx = canvas.getContext("2d");
       var chars = "アイウエオカキクケコサシスセソタチツテトナニヌネノ0123456789".split("");
@@ -924,8 +867,7 @@
       addEventListener("resize", resize);
       if (!reduce) { requestAnimationFrame(draw); }
 
-      /* NAGŁÓWKI: scroll tylko uruchamia animację (raz). Dalej litery pojawiają się same i zostają. */
-      var LETTER_DELAY = 55; // ms między literami
+      var LETTER_DELAY = 55;
 
       var stages = Array.prototype.map.call(document.querySelectorAll(".stage"), function (el) {
         var heading = el.querySelector(".reveal");
@@ -935,7 +877,6 @@
         heading.setAttribute("aria-label", text);
         heading.textContent = "";
 
-        // litery pogrupowane w słowa, żeby zawijanie następowało tylko między wyrazami
         text.split(" ").forEach(function (word, wi) {
           if (wi > 0) { heading.appendChild(document.createTextNode(" ")); }
 
@@ -966,7 +907,7 @@
       function play(st) {
         if (st.started) { return; }
         st.started = true;
-        if (st.term) { st.term.classList.add("on"); }  // napis "> chapter ... loaded" zostaje na stałe
+        if (st.term) { st.term.classList.add("on"); }
         st.letters.forEach(function (s, i) {
           setTimeout(function () { s.classList.add("on"); }, i * LETTER_DELAY);
         });
@@ -977,7 +918,6 @@
       } else {
         var so = new IntersectionObserver(function (entries) {
           entries.forEach(function (e) {
-            // start, gdy sekcja jest widoczna w ~70% albo została już minięta
             if (e.intersectionRatio >= 0.7 || e.boundingClientRect.top < 0) {
               var st = stages.filter(function (x) { return x.pin === e.target; })[0];
               if (st) { play(st); }
@@ -989,7 +929,6 @@
         stages.forEach(function (st) { so.observe(st.pin); });
       }
 
-      /* PANELE WCHODZĄ PŁYNNIE */
       var panels = document.querySelectorAll(".panel");
 
       if (reduce || !("IntersectionObserver" in window)) {
@@ -1003,7 +942,6 @@
 
         panels.forEach(function (p) { io.observe(p); });
 
-        // po zakończeniu pojawiania się panel traci wszelkie ślady przejścia (zwykły, statyczny element)
         panels.forEach(function (p) {
           p.addEventListener("transitionend", function (e) {
             if (e.target === p && e.propertyName === "opacity" && p.classList.contains("in")) {
@@ -1013,7 +951,6 @@
         });
       }
 
-      /* POWIĘKSZANIE ZRZUTÓW */
       var lightbox = document.getElementById("lightbox");
       var lightImg = lightbox.querySelector("img");
       var closeBtn = document.getElementById("lbClose");
@@ -1041,9 +978,7 @@
       addEventListener("keydown", function (e) {
         if (e.key === "Escape" && lightbox.classList.contains("open")) { closeLightbox(); }
       });
-
     })();
   </script>
-
 </body>
 </html>

@@ -91,11 +91,14 @@
       letter-spacing: 0.06em;
       color: var(--green);
       text-shadow: 0 0 16px rgba(0, 255, 65, 0.5);
-      overflow-wrap: anywhere;
+      overflow-wrap: normal;
+      word-break: normal;
     }
 
-    .reveal span { opacity: 0; transition: opacity 0.12s; }
-    .reveal span.on { opacity: 1; }
+    /* słowo = niepodzielny blok, więc zawijanie następuje tylko między wyrazami */
+    .reveal .w { display: inline-block; white-space: nowrap; }
+    .reveal .ch { opacity: 0; transition: opacity 0.12s; }
+    .reveal .ch.on { opacity: 1; }
     .caption { text-align: center; margin: 1.2rem auto 0; max-width: 46ch; min-height: 3.2em; }
 
     /* PANELE */
@@ -351,21 +354,43 @@
       transition: transform 0.3s ease, box-shadow 0.3s ease;
     }
 
+    /* pigułki: miękkie, obłe kapsułki (te same kolory, proporcje, obrót i hover) */
+    .pill { position: relative; }
+    .pill::before {
+      content: "";
+      position: absolute;
+      left: 9%; right: 9%; top: 7%; height: 40%;
+      border-radius: 999px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0.07) 75%, transparent);
+      filter: blur(1px);
+    }
+    .pill::after {
+      content: "";
+      position: absolute;
+      left: 14%; right: 14%; bottom: 6%; height: 24%;
+      border-radius: 999px;
+      background: radial-gradient(ellipse at 50% 100%, rgba(255, 255, 255, 0.2), transparent 70%);
+    }
+
     .blue .pill {
       transform: rotate(-8deg);
-      background: linear-gradient(180deg, #8cc4ff 0%, #2f80ff 45%, #0b3a8a 100%);
-      box-shadow: 0 0 18px rgba(47, 128, 255, 0.45), inset 0 3px 6px rgba(255, 255, 255, 0.35), inset 0 -6px 10px rgba(0, 0, 0, 0.35);
+      background:
+        radial-gradient(ellipse 85% 120% at 50% 12%, rgba(255, 255, 255, 0.16), transparent 62%),
+        linear-gradient(180deg, #a9d3ff 0%, #6aa8ff 18%, #2f80ff 50%, #1d5fd0 78%, #0f3f96 100%);
+      box-shadow: 0 9px 18px rgba(0, 0, 0, 0.5), 0 0 20px rgba(47, 128, 255, 0.35), inset 0 2px 5px rgba(255, 255, 255, 0.35), inset 0 -9px 14px rgba(5, 25, 80, 0.45), inset 0 0 0 1px rgba(255, 255, 255, 0.08);
     }
 
     .red .pill {
       transform: rotate(8deg);
-      background: linear-gradient(180deg, #ff9a9a 0%, #ff2a2a 45%, #7a0b0b 100%);
-      box-shadow: 0 0 18px rgba(255, 42, 42, 0.45), inset 0 3px 6px rgba(255, 255, 255, 0.35), inset 0 -6px 10px rgba(0, 0, 0, 0.35);
+      background:
+        radial-gradient(ellipse 85% 120% at 50% 12%, rgba(255, 255, 255, 0.16), transparent 62%),
+        linear-gradient(180deg, #ffb0b0 0%, #ff6a6a 18%, #ff2a2a 50%, #c41515 78%, #7a0b0b 100%);
+      box-shadow: 0 9px 18px rgba(0, 0, 0, 0.5), 0 0 20px rgba(255, 42, 42, 0.35), inset 0 2px 5px rgba(255, 255, 255, 0.35), inset 0 -9px 14px rgba(70, 5, 5, 0.45), inset 0 0 0 1px rgba(255, 255, 255, 0.08);
     }
 
     .pill-link:hover .pill, .pill-link:focus-visible .pill { transform: scale(1.1) rotate(0deg); }
-    .blue:hover .pill, .blue:focus-visible .pill { box-shadow: 0 0 34px rgba(47, 128, 255, 0.9), inset 0 3px 6px rgba(255, 255, 255, 0.4), inset 0 -6px 10px rgba(0, 0, 0, 0.35); }
-    .red:hover .pill, .red:focus-visible .pill { box-shadow: 0 0 34px rgba(255, 42, 42, 0.9), inset 0 3px 6px rgba(255, 255, 255, 0.4), inset 0 -6px 10px rgba(0, 0, 0, 0.35); }
+    .blue:hover .pill, .blue:focus-visible .pill { box-shadow: 0 10px 20px rgba(0, 0, 0, 0.5), 0 0 34px rgba(47, 128, 255, 0.85), inset 0 2px 5px rgba(255, 255, 255, 0.4), inset 0 -9px 14px rgba(5, 25, 80, 0.45), inset 0 0 0 1px rgba(255, 255, 255, 0.1); }
+    .red:hover .pill, .red:focus-visible .pill { box-shadow: 0 10px 20px rgba(0, 0, 0, 0.5), 0 0 34px rgba(255, 42, 42, 0.85), inset 0 2px 5px rgba(255, 255, 255, 0.4), inset 0 -9px 14px rgba(70, 5, 5, 0.45), inset 0 0 0 1px rgba(255, 255, 255, 0.1); }
 
     /* napis pod pigułką: ukryty do najechania, miejsce zarezerwowane, więc nic się nie przesuwa */
     .pill-label { min-height: 3.6rem; opacity: 0; transition: opacity 0.3s ease; font-size: 0.95rem; line-height: 1.5; }
@@ -382,7 +407,7 @@
       .js .hero-content, .js .panel { opacity: 1; transform: none; transition: none; }
       .js .term { opacity: 1; transition: none; }
       .term::after { animation: none; }
-      .reveal span { opacity: 1; transition: none; }
+      .reveal .ch { opacity: 1; transition: none; }
       .hint::after { animation: none; }
       .pill, .pill-label { transition: none; }
       .stage { height: auto; }
@@ -489,7 +514,7 @@
       </figure>
 
       <h3>Quarterly findings</h3>
-      
+
       <ul class="log">
         <li><span class="tag">MEASURED</span>Silence is the most common outcome in every quarter: “no response” ranges from 67.1% to 78.2%.</li>
         <li><span class="tag">MEASURED</span>Volume peaked in Q2 2026 (511 applications). The highest invitation rate was in Q1 (7.5%). In Q2 it fell to 3.7%.</li>
@@ -535,7 +560,7 @@
       </figure>
 
       <h3>Where applications stopped</h3>
-      
+
       <ul class="log">
         <li><span class="tag">MEASURED</span>18 of the 26 ghosted cases went quiet after the invitation but before a first interview. The other 8 went quiet after it. All 26 started with an invitation.</li>
         <li><span class="tag">MEASURED</span>Most replies closed the process without an invitation. The biggest reasons: “another candidate selected” (165) and postings that had already expired (48).</li>
@@ -830,45 +855,70 @@
       addEventListener("resize", resize);
       if (!reduce) { requestAnimationFrame(draw); }
 
-      /* NAGŁÓWKI ODSŁANIANE LITERA PO LITERZE + linia terminala */
+      /* NAGŁÓWKI: scroll tylko uruchamia animację (raz). Dalej litery pojawiają się same i zostają. */
+      var LETTER_DELAY = 55; // ms między literami
+
       var stages = Array.prototype.map.call(document.querySelectorAll(".stage"), function (el) {
         var heading = el.querySelector(".reveal");
-        var term = el.querySelector(".term");
         var text = el.dataset.text;
+        var letters = [];
 
         heading.setAttribute("aria-label", text);
         heading.textContent = "";
 
-        var spans = text.split("").map(function (ch) {
-          var s = document.createElement("span");
-          s.setAttribute("aria-hidden", "true");
-          s.textContent = (ch === " ") ? "\u00a0" : ch;
-          heading.appendChild(s);
-          return s;
+        // litery pogrupowane w słowa, żeby zawijanie następowało tylko między wyrazami
+        text.split(" ").forEach(function (word, wi) {
+          if (wi > 0) { heading.appendChild(document.createTextNode(" ")); }
+
+          var w = document.createElement("span");
+          w.className = "w";
+          w.setAttribute("aria-hidden", "true");
+
+          word.split("").forEach(function (ch) {
+            var s = document.createElement("span");
+            s.className = "ch";
+            s.textContent = ch;
+            w.appendChild(s);
+            letters.push(s);
+          });
+
+          heading.appendChild(w);
         });
 
-        return { el: el, spans: spans, term: term };
+        return { pin: el.querySelector(".pin"), term: el.querySelector(".term"), letters: letters, started: false };
       });
 
-      function update() {
-        if (reduce) { return; }
-        var vh = innerHeight;
+      function showAll(st) {
+        st.started = true;
+        if (st.term) { st.term.classList.add("on"); }
+        st.letters.forEach(function (s) { s.classList.add("on"); });
+      }
 
-        stages.forEach(function (st) {
-          var r = st.el.getBoundingClientRect();
-          var p = Math.min(Math.max(-r.top / (r.height - vh), 0), 1);
-          var n = Math.round(p * 1.5 * st.spans.length);
-
-          st.spans.forEach(function (s, i) { s.classList.toggle("on", i < n); });
-
-          // linia "> chapter ... loaded" pojawia się razem z początkiem przewijania sekcji
-          if (st.term) { st.term.classList.toggle("on", p > 0); }
+      function play(st) {
+        if (st.started) { return; }
+        st.started = true;
+        if (st.term) { st.term.classList.add("on"); }  // napis "> chapter ... loaded" zostaje na stałe
+        st.letters.forEach(function (s, i) {
+          setTimeout(function () { s.classList.add("on"); }, i * LETTER_DELAY);
         });
       }
 
-      addEventListener("scroll", update, { passive: true });
-      addEventListener("resize", update);
-      update();
+      if (reduce || !("IntersectionObserver" in window)) {
+        stages.forEach(showAll);
+      } else {
+        var so = new IntersectionObserver(function (entries) {
+          entries.forEach(function (e) {
+            // start, gdy sekcja jest widoczna w ~70% albo została już minięta
+            if (e.intersectionRatio >= 0.7 || e.boundingClientRect.top < 0) {
+              var st = stages.filter(function (x) { return x.pin === e.target; })[0];
+              if (st) { play(st); }
+              so.unobserve(e.target);
+            }
+          });
+        }, { threshold: [0, 0.7] });
+
+        stages.forEach(function (st) { so.observe(st.pin); });
+      }
 
       /* PANELE WCHODZĄ PŁYNNIE */
       var panels = document.querySelectorAll(".panel");

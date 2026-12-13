@@ -108,12 +108,14 @@
 
     .panel.wide { max-width: 90rem; padding: clamp(0.8rem, 2vw, 1.6rem); }
 
-    .js .panel { opacity: 0; transform: translateY(24px); transition: opacity 0.9s ease, transform 0.9s ease; }
-    .js .panel.in { opacity: 1; transform: none; }
-
-    .js .panel.shot { opacity: 1; transform: none; transition: none; }
-
-    .js .panel.settled { transition: none; transform: none; opacity: 1; }
+    .js .panel,
+    .js .panel.in,
+    .js .panel.shot,
+    .js .panel.settled {
+      opacity: 1;
+      transform: none;
+      transition: none;
+    }
 
     .panel h2, .panel h3 { color: var(--green); margin: 0 0 0.8rem; }
     .panel h2 { font-size: clamp(1.3rem, 3.5vw, 2rem); }

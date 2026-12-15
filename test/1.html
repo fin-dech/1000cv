@@ -980,6 +980,18 @@
       addEventListener("keydown", function (e) {
         if (e.key === "Escape" && lightbox.classList.contains("open")) { closeLightbox(); }
       });
+
+      function preloadChapterV() {
+        document.querySelectorAll(".shots img").forEach(function (img) {
+          img.loading = "eager";
+        });
+      }
+
+      if (document.readyState === "complete") {
+        preloadChapterV();
+      } else {
+        addEventListener("load", preloadChapterV);
+      }
     })();
   </script>
 </body>

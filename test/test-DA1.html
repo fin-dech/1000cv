@@ -14,10 +14,6 @@
    <script>document.documentElement.classList.add("js");</script>
    
    <style>
-   /* 1000CV | wspólna baza stylów dla podstron "O mnie" (test-DA1, test-DE1)
-      Kolory i efekty ustawia każda podstrona w swoim <style>.
-      Zmienne: --bg --panel --panel-soft --nav-bg --line --muted --ink
-               --accent --accent-text --glow --route --route-text */
    
    *{box-sizing:border-box}
    html{background:var(--bg);scroll-behavior:smooth;scroll-padding-top:4.2rem}
@@ -26,7 +22,7 @@
    a{color:var(--accent-text)}
    a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
    
-   /* NAWIGACJA */
+
    nav{position:sticky;top:0;z-index:10;display:flex;align-items:center;gap:.4rem 1.4rem;
      padding:.8rem clamp(1rem,4vw,2.5rem);padding-top:calc(env(safe-area-inset-top,0px) + .8rem);
      background:var(--nav-bg);border-bottom:1px solid var(--line);backdrop-filter:blur(4px)}
@@ -36,7 +32,7 @@
    nav a.route{font-size:.82rem;color:var(--route-text);border:1px solid var(--route);padding:0 .7em}
    nav a.route:hover{color:var(--bg);background:var(--route-text)}
    
-   /* UKŁAD */
+
    main{padding-bottom:2rem}
    section{max-width:68rem;margin:0 auto;padding:4.5rem clamp(1rem,4vw,2.5rem) 1rem}
    h2{margin:0 0 1.6rem;font-size:clamp(1.5rem,4vw,2.2rem);letter-spacing:.05em;color:var(--ink)}
@@ -45,7 +41,7 @@
    p{margin:0 0 1rem}
    .box{background:var(--panel);border:1px solid var(--line);padding:clamp(1rem,3vw,1.6rem)}
    
-   /* HERO */
+
    .hero{min-height:calc(100vh - 3.5rem);display:grid;grid-template-columns:1.2fr 1fr;
      gap:clamp(1.5rem,5vw,4rem);align-items:center;padding-top:3rem}
    .hero>div:first-child{background:var(--panel-soft);padding:clamp(1rem,3vw,1.6rem)}
@@ -63,7 +59,7 @@
    .portrait.missing img{display:none}
    .portrait.missing .ph{display:grid}
    
-   /* ABOUT */
+
    .story{max-width:68ch}
    .story p{font-size:1.02rem}
    .story p:last-child{margin-bottom:0}
@@ -72,25 +68,25 @@
    .facts b{display:block;font-size:1.5rem;color:var(--accent);line-height:1.3}
    .facts span{font-size:.85rem;color:var(--muted)}
    
-   /* SKILLS */
+
    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));gap:1rem}
    .chips{display:flex;flex-wrap:wrap;gap:.4rem;margin:0;padding:0;list-style:none}
    .chips li{padding:0 .6em;border:1px solid var(--line);font-size:.85rem}
    .skill p{font-size:.9rem;color:var(--muted);margin:.6rem 0 0}
    
-   /* KONTAKT I STOPKA */
+
    .contact{text-align:center;padding-bottom:3rem}
    .contact p{max-width:46ch;margin-left:auto;margin-right:auto}
    .contact .cta{justify-content:center}
    footer{padding:2rem 1.2rem calc(env(safe-area-inset-bottom,0px) + 2.5rem);text-align:center;
      color:var(--muted);font-size:.9rem;background:var(--bg)}
    footer a{margin:0 .8rem;white-space:nowrap;text-decoration:none}
-   
-   /* POJAWIANIE SIĘ BLOKÓW */
+
+      
    .js .rv{opacity:0;transition:opacity .8s ease}
    .js .rv.in{opacity:1}
    
-   /* TELEFON: menu w jednym wierszu, bez kotwic */
+
    @media (max-width:48rem){
      nav .anchor{display:none}
      nav .long{display:none}
@@ -98,7 +94,7 @@
      .portrait{max-width:20rem;order:-1}
    }
    
-   /* OGRANICZONY RUCH */
+
    @media (prefers-reduced-motion:reduce){
      html{scroll-behavior:auto}
      *,*::before,*::after{animation:none!important;transition:none!important}
@@ -107,7 +103,7 @@
    
    </style>
    
-   <!-- Tylko to, co jest specyficzne dla ścieżki Data Analyst: kolory, deszcz, terminal -->
+ 
    <style>
    :root{
      --bg:#000;--panel:rgba(0,0,0,.9);--panel-soft:rgba(0,0,0,.62);--nav-bg:rgba(0,0,0,.88);
@@ -139,7 +135,6 @@
    </nav>
    
    <main>
-   <!-- HERO -->
    <section class="hero" aria-label="Introduction">
      <div>
        <p class="term">&gt; session: jacked_in</p>
@@ -153,7 +148,7 @@
      </figure>
    </section>
    
-   <!-- ABOUT -->
+
    <section id="about">
      <h2>About me</h2>
      <div class="story box rv">
@@ -170,7 +165,7 @@
      </div>
    </section>
    
-   <!-- SKILLS -->
+
    <section id="skills">
      <h2>Skills</h2>
      <div class="grid">
@@ -204,12 +199,12 @@
      </div>
    </section>
    
-   <!-- CONTACT -->
+
    <section id="contact" class="contact">
      <h2>Contact</h2>
      <p class="rv">If you have data that needs a report people will actually use, write to me.</p>
      <div class="cta rv">
-       <!-- Adres składany w JavaScript (mniej spamu). Bez JS zostaje zapis tekstowy i LinkedIn. -->
+   
        <a class="btn solid" id="mail" href="#contact">alexandre.dehina [at] yahoo.com</a>
        <a class="btn" href="https://www.linkedin.com/in/alexandre-dehina-646116183" target="_blank" rel="noopener">LinkedIn</a>
      </div>
@@ -224,13 +219,13 @@
    (function(){
      var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
    
-     /* E-mail składany dopiero w przeglądarce */
+
      var mail = document.getElementById("mail");
      var addr = ["alexandre.dehina", "yahoo.com"].join("@");
      mail.href = "mailto:" + addr;
      mail.textContent = addr;
    
-     /* Bloki pojawiają się raz, spokojnie */
+
      var items = document.querySelectorAll(".rv");
      if (reduce || !("IntersectionObserver" in window)) {
        items.forEach(function(e){ e.classList.add("in"); });
@@ -243,12 +238,12 @@
        items.forEach(function(e){ io.observe(e); });
      }
    
-     /* Deszcz: ograniczony ruch = brak animacji */
+
      if (reduce) return;
    
      var canvas = document.getElementById("rain");
      var ctx = canvas.getContext("2d");
-     var chars = "0123456789%Σ".split("");   /* cyfry i wybrane symbole, bez katakany */
+     var chars = "0123456789%Σ".split("");   
      var size, cols, drops, W, H, last = 0, running = true, k = 1;
    
      function resize(){
@@ -256,29 +251,29 @@
        W = innerWidth; H = innerHeight;
        canvas.width = W * dpr; canvas.height = H * dpr;
        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-       size = W < 600 ? 28 : 22;               /* większy znak = mniej kolumn (strona główna: 16) */
+       size = W < 600 ? 28 : 22;               
        cols = Math.ceil(W / size);
        drops = Array.from({ length: cols }, function(){ return Math.random() * -60; });
        ctx.fillStyle = "#000"; ctx.fillRect(0, 0, W, H);
        onScroll();
      }
    
-     /* k: 1 w sekcji hero, spada do 0 niżej (efekt najsilniejszy na górze) */
+
      function onScroll(){ k = Math.max(0, 1 - scrollY / (H * 0.9)); }
    
      function draw(t){
        if (!running) return;
-       if (t - last > 95) {                    /* wolniej niż strona główna (55 ms) */
+       if (t - last > 95) {                    
          last = t;
          ctx.fillStyle = "rgba(0,0,0,0.1)";
          ctx.fillRect(0, 0, W, H);
          ctx.font = size + "px monospace";
          for (var i = 0; i < cols; i++) {
-           if (i % 3 !== 0) continue; // rysuj tylko co trzecią kolumnę
+           if (i % 3 !== 0) continue; 
    
            var y = drops[i] * size;
-           var e = Math.abs((i * size + size / 2) / W - 0.5) * 2;   /* 0 = środek, 1 = brzeg */
-           var a = (0.1 + 0.8 * e * e) * (0.3 + 0.7 * k);           /* mocniej przy brzegach i w hero */
+           var e = Math.abs((i * size + size / 2) / W - 0.5) * 2;  
+           var a = (0.1 + 0.8 * e * e) * (0.3 + 0.7 * k);         
            ctx.fillStyle = Math.random() > 0.97
              ? "rgba(191,255,208," + Math.min(1, a + 0.2) + ")"
              : "rgba(0,255,65," + a + ")";

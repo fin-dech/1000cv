@@ -464,8 +464,14 @@
       text-decoration: none;
     }
 
-    footer a[href="/test/test-reports"] {
-      text-decoration: none;
+
+    footer a[href="/test/test-reports"]:hover,
+    footer a[href="/test/test-reports"]:focus-visible,
+    footer #mail:hover,
+    footer #mail:focus-visible,
+    footer #mail-address:hover,
+    footer #mail-address:focus-visible {
+        text-decoration: underline;
     }
 
     @media (max-width: 34rem) {

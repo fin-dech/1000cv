@@ -261,6 +261,15 @@
       var cursor = document.getElementById("cursor");
       var enter = document.getElementById("enter");
 
+      /* Auto-scroll only until the visitor touches, scrolls or presses a key.
+         After that the script never moves the page, so it cannot fight the
+         browser's own scrolling or the show/hide of the toolbars. */
+      var follow = true;
+      function stopFollow() { follow = false; }
+      ["touchstart", "wheel", "keydown", "mousedown"].forEach(function (type) {
+        addEventListener(type, stopFollow, { passive: true, once: true });
+      });
+
       function sleep(ms) {
         return new Promise(function (resolve) {
           setTimeout(resolve, ms);
@@ -310,7 +319,7 @@
           var para = paragraphs[i];
 
           para.el.prepend(cursor);
-          cursor.scrollIntoView({ block: "nearest" });
+          if (follow) { cursor.scrollIntoView({ block: "nearest" }); }
 
           for (var j = 0; j < para.chars.length; j++) {
             var c = para.chars[j];
@@ -328,7 +337,7 @@
 
         cursor.classList.add("done");
         enter.classList.add("show");
-        enter.scrollIntoView({ block: "nearest" });
+        if (follow) { enter.scrollIntoView({ block: "nearest" }); }
       }
 
       function showEverything() {

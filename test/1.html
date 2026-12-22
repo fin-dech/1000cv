@@ -846,24 +846,24 @@
       var chars = "アイウエオカキクケコサシスセソタチツテトナニヌネノ0123456789".split("");
       var size = 16, cols, drops, last = 0;
       var coarse = window.matchMedia("(pointer: coarse)").matches;
-      var W, H, D, viewH; /* H: canvas height, viewH: visible viewport height */
+      var W, H, D, viewH; 
 
       function resize() {
-        viewH = innerHeight; /* always current, even if the canvas stays */
+        viewH = innerHeight; 
 
-        /* measure the size CSS gives the canvas (100lvh), not screen.* */
+       
         canvas.style.height = "";
         var w = canvas.clientWidth;
         var h = canvas.clientHeight;
         var dpr = Math.min(window.devicePixelRatio || 1, 2);
         var sameWidth = w === W;
 
-        /* touch: never shrink while the width is unchanged */
+    
         if (coarse && sameWidth) { h = Math.max(h, H); }
         if (coarse) { canvas.style.height = h + "px"; }
         if (sameWidth && h === H && dpr === D) { return; }
 
-        /* same width: keep the picture and the drops */
+    
         var old = null;
         if (sameWidth) {
           old = canvas.cloneNode();
@@ -1007,7 +1007,7 @@
           lightImg.alt = img.alt;
           lightbox.classList.add("open");
           var root = document.documentElement;
-          /* keep the width only if a scrollbar really takes space */
+    
           if (innerWidth > root.clientWidth) { root.style.scrollbarGutter = "stable"; }
           root.classList.add("lb-open");
           lightbox.scrollTop = 0;
@@ -1024,7 +1024,7 @@
       }
 
       lightbox.addEventListener("click", closeLightbox);
-      /* block one-finger scroll of the page; pinch zoom and panning when zoomed still work */
+
       lightbox.addEventListener("touchmove", function (e) {
         var zoomed = window.visualViewport && window.visualViewport.scale > 1.01;
         if (e.touches.length === 1 && !zoomed) { e.preventDefault(); }
@@ -1033,7 +1033,6 @@
         if (e.key === "Escape" && lightbox.classList.contains("open")) { closeLightbox(); }
       });
 
-      /* chapter V: load its screenshots only when the reader gets close */
       var tools = document.querySelector(".tool").parentNode;
       if ("IntersectionObserver" in window) {
         var vo = new IntersectionObserver(function (entries) {

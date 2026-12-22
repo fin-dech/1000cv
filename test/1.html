@@ -46,9 +46,9 @@
 
     a { color: var(--green); }
 
-    #rain { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; background: var(--bg); }
+    #rain { position: fixed; inset: 0; width: 100%; height: 100vh; height: 100lvh; z-index: -1; background: var(--bg); }
 
-    .hero { min-height: 100vh; display: grid; place-items: center; text-align: center; padding: 6rem 1.2rem 3rem; }
+    .hero { min-height: 100vh; min-height: 100svh; display: grid; place-items: center; text-align: center; padding: 6rem 1.2rem 3rem; }
     .js .hero-content { opacity: 0; transition: opacity 1.4s ease; }
     .js .hero-content.show { opacity: 1; }
 
@@ -67,7 +67,7 @@
     @keyframes blink { 50% { opacity: 0; } }
 
     .stage { position: relative; }
-    .pin { min-height: 70vh; display: grid; place-items: center; padding: 1.2rem; }
+    .pin { min-height: 70vh; min-height: 70svh; display: grid; place-items: center; padding: 1.2rem; }
 
     .term {
       margin: 0 0 1rem;
@@ -308,26 +308,32 @@
       display: none;
       align-items: center;
       justify-content: center;
-      padding: 3.2rem 1rem 1rem;
+      padding: calc(env(safe-area-inset-top, 0px) + 3.2rem) max(1rem, env(safe-area-inset-right, 0px)) calc(env(safe-area-inset-bottom, 0px) + 1rem) max(1rem, env(safe-area-inset-left, 0px));
       background: rgba(0, 0, 0, 0.96);
       overflow: hidden;
+      overscroll-behavior: contain;
       cursor: zoom-out;
     }
     .lightbox.open { display: flex; }
+    html.lb-open { overflow: hidden; }
     .lightbox img {
       display: block;
       width: auto;
       height: auto;
-      max-width: calc(100vw - 2rem);
-      max-height: calc(100vh - 4.2rem);
-      max-height: calc(100dvh - 4.2rem);
+      max-width: calc(100vw - max(1rem, env(safe-area-inset-left, 0px)) - max(1rem, env(safe-area-inset-right, 0px)));
+      max-height: calc(100vh - 4.2rem - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px));
+      max-height: calc(100dvh - 4.2rem - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px));
       object-fit: contain;
+    }
+
+    @supports not (height: 100dvh) {
+      .lightbox img { max-height: 100%; }
     }
 
     .lb-close {
       position: fixed;
       top: calc(env(safe-area-inset-top, 0px) + 0.7rem);
-      right: 1rem;
+      right: max(1rem, env(safe-area-inset-right, 0px));
       padding: 0.4em 0.9em;
       font: inherit;
       color: var(--green);
@@ -839,30 +845,61 @@
       var ctx = canvas.getContext("2d");
       var chars = "アイウエオカキクケコサシスセソタチツテトナニヌネノ0123456789".split("");
       var size = 16, cols, drops, last = 0;
+      var coarse = window.matchMedia("(pointer: coarse)").matches;
+      var W, H, D, viewH; /* H: canvas height, viewH: visible viewport height */
 
       function resize() {
+        viewH = innerHeight; /* always current, even if the canvas stays */
+
+        /* measure the size CSS gives the canvas (100lvh), not screen.* */
+        canvas.style.height = "";
+        var w = canvas.clientWidth;
+        var h = canvas.clientHeight;
         var dpr = Math.min(window.devicePixelRatio || 1, 2);
-        canvas.width = innerWidth * dpr;
-        canvas.height = innerHeight * dpr;
+        var sameWidth = w === W;
+
+        /* touch: never shrink while the width is unchanged */
+        if (coarse && sameWidth) { h = Math.max(h, H); }
+        if (coarse) { canvas.style.height = h + "px"; }
+        if (sameWidth && h === H && dpr === D) { return; }
+
+        /* same width: keep the picture and the drops */
+        var old = null;
+        if (sameWidth) {
+          old = canvas.cloneNode();
+          old.getContext("2d").drawImage(canvas, 0, 0);
+        }
+        var oldDpr = D;
+
+        W = w;
+        H = h;
+        D = dpr;
+        canvas.width = W * dpr;
+        canvas.height = H * dpr;
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-        cols = Math.ceil(innerWidth / size);
-        drops = Array.from({ length: cols }, function () { return Math.random() * -50; });
         ctx.fillStyle = "#010a03";
-        ctx.fillRect(0, 0, innerWidth, innerHeight);
+        ctx.fillRect(0, 0, W, H);
+
+        if (old) {
+          ctx.drawImage(old, 0, 0, old.width / oldDpr, old.height / oldDpr);
+        } else {
+          cols = Math.ceil(W / size);
+          drops = Array.from({ length: cols }, function () { return Math.random() * -50; });
+        }
       }
 
       function draw(t) {
         if (t - last > 55) {
           last = t;
           ctx.fillStyle = "rgba(1, 10, 3, 0.12)";
-          ctx.fillRect(0, 0, innerWidth, innerHeight);
+          ctx.fillRect(0, 0, W, H);
           ctx.font = size + "px monospace";
 
           for (var i = 0; i < cols; i++) {
             var y = drops[i] * size;
             ctx.fillStyle = Math.random() > 0.96 ? "#d8ffe2" : "#00b82e";
             ctx.fillText(chars[(Math.random() * chars.length) | 0], i * size, y);
-            if (y > innerHeight && Math.random() > 0.975) { drops[i] = 0; }
+            if (y > viewH && Math.random() > 0.975) { drops[i] = 0; }
             drops[i]++;
           }
         }
@@ -969,6 +1006,10 @@
           lightImg.src = img.src;
           lightImg.alt = img.alt;
           lightbox.classList.add("open");
+          var root = document.documentElement;
+          /* keep the width only if a scrollbar really takes space */
+          if (innerWidth > root.clientWidth) { root.style.scrollbarGutter = "stable"; }
+          root.classList.add("lb-open");
           lightbox.scrollTop = 0;
           lightbox.scrollLeft = 0;
           closeBtn.focus();
@@ -977,24 +1018,30 @@
 
       function closeLightbox() {
         lightbox.classList.remove("open");
+        document.documentElement.classList.remove("lb-open");
+        document.documentElement.style.scrollbarGutter = "";
         if (lastFocus) { lastFocus.focus(); }
       }
 
       lightbox.addEventListener("click", closeLightbox);
+      /* block one-finger scroll of the page; pinch zoom and panning when zoomed still work */
+      lightbox.addEventListener("touchmove", function (e) {
+        var zoomed = window.visualViewport && window.visualViewport.scale > 1.01;
+        if (e.touches.length === 1 && !zoomed) { e.preventDefault(); }
+      }, { passive: false });
       addEventListener("keydown", function (e) {
         if (e.key === "Escape" && lightbox.classList.contains("open")) { closeLightbox(); }
       });
 
-      function preloadChapterV() {
-        document.querySelectorAll(".shots img").forEach(function (img) {
-          img.loading = "eager";
-        });
-      }
-
-      if (document.readyState === "complete") {
-        preloadChapterV();
-      } else {
-        addEventListener("load", preloadChapterV);
+      /* chapter V: load its screenshots only when the reader gets close */
+      var tools = document.querySelector(".tool").parentNode;
+      if ("IntersectionObserver" in window) {
+        var vo = new IntersectionObserver(function (entries) {
+          if (!entries.some(function (e) { return e.isIntersecting; })) { return; }
+          tools.querySelectorAll(".shots img").forEach(function (img) { img.loading = "eager"; });
+          vo.disconnect();
+        }, { rootMargin: "800px 0px" });
+        vo.observe(tools);
       }
     })();
   </script>

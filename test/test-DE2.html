@@ -29,7 +29,7 @@ html{background:
   radial-gradient(ellipse 70vw 50vh at 50% -12%,rgba(76,201,255,.12),transparent 70%) fixed,
   linear-gradient(180deg,#0d131c 0%,#0a0e14 50%,#070a0f 100%) fixed,#0a0e14}
 
-html::before{content:"";position:fixed;inset:0;z-index:-3;pointer-events:none;background:
+html::before{content:"";position:fixed;inset:0;height:100vh;height:100lvh;z-index:-3;pointer-events:none;background:
   radial-gradient(circle at 7px 7px,rgba(76,201,255,.95) 2px,rgba(76,201,255,.25) 4px,transparent 7px) 21px 0/14px 470px repeat-y,
   radial-gradient(circle at 7px 7px,rgba(255,179,71,.9) 2px,rgba(255,179,71,.2) 4px,transparent 7px) 63px 0/14px 690px repeat-y,
   repeating-linear-gradient(180deg,transparent 0 300px,#0a1017 300px 306px,#4a6076 306px 308px,#0a1017 308px 314px,transparent 314px 520px) 10px 0/38px 100% no-repeat,
@@ -40,14 +40,14 @@ html::before{content:"";position:fixed;inset:0;z-index:-3;pointer-events:none;ba
   linear-gradient(90deg,#05080c 0,#1b2836 20%,#3b4e63 40%,#1c2a39 64%,#06090d 100%) calc(100% - 42px) 0/26px 100% no-repeat,
   linear-gradient(90deg,#05080c 0,#17222e 25%,#2f3f50 45%,#16212c 70%,#06090d 100%) calc(100% - 72px) 0/14px 100% no-repeat}
 
-body::before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;background:
+body::before{content:"";position:fixed;inset:0;height:100vh;height:100lvh;z-index:-2;pointer-events:none;background:
   radial-gradient(circle at 30px 241px,rgba(150,190,230,.3) 1.5px,transparent 2.2px) 0 0/60px 244px,
   repeating-linear-gradient(0deg,transparent 0 240px,rgba(0,0,0,.5) 240px 243px,rgba(120,170,220,.09) 243px 244px),
   repeating-linear-gradient(90deg,transparent 0 57px,rgba(0,0,0,.4) 57px 59px,rgba(120,170,220,.07) 59px 60px);
   -webkit-mask-image:linear-gradient(90deg,#000 0,rgba(0,0,0,.6) 9%,transparent 24%,transparent 76%,rgba(0,0,0,.6) 91%,#000 100%);
   mask-image:linear-gradient(90deg,#000 0,rgba(0,0,0,.6) 9%,transparent 24%,transparent 76%,rgba(0,0,0,.6) 91%,#000 100%)}
 
-body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:
+body::after{content:"";position:fixed;inset:0;height:100vh;height:100lvh;z-index:-1;pointer-events:none;background:
   radial-gradient(ellipse 22vw 38vh at 4% 0,rgba(76,201,255,.1),transparent 70%),
   radial-gradient(ellipse 22vw 38vh at 96% 0,rgba(76,201,255,.08),transparent 70%),
   linear-gradient(0deg,rgba(0,0,0,.5),transparent 20%),
@@ -77,7 +77,7 @@ p{margin:0 0 1rem}
 .box>*{position:relative;z-index:1}
 
 /* HERO: photo left, wider text panel right */
-.hero{min-height:calc(100vh - 3.5rem);display:grid;grid-template-columns:1fr 1.2fr;gap:clamp(1.5rem,5vw,4rem);align-items:center;padding-top:3rem}
+.hero{min-height:calc(100vh - 3.5rem);min-height:calc(100svh - 3.5rem);display:grid;grid-template-columns:1fr 1.2fr;gap:clamp(1.5rem,5vw,4rem);align-items:center;padding-top:3rem}
 .hero>div{background:rgba(10,14,20,.78);padding:clamp(1rem,3vw,1.6rem)}
 .cam{margin:0;position:relative}
 .frame{position:relative;aspect-ratio:4/5;background:#0c1118;border:1px solid var(--line);overflow:hidden}
@@ -185,10 +185,10 @@ footer a{margin:0 .8rem;white-space:nowrap;text-decoration:none}
 <section id="about">
   <h2>About me</h2>
   <div class="story rv">
-    <p>I started out as an analyst. In 2020 I analysed e-commerce data, and after that sales data. I used SQL to combine SAP SD data and improve sales reporting, and I used variance analysis to help with budgeting. I presented the results to management.</p>
+    <p>I started out as an analyst. In 2020 I analysed e-commerce data, and after that sales data. There I joined SAP SD data with SQL queries so the sales numbers could be trusted, and I used variance analysis to help with budgeting. I presented the results to management.</p>
     <p>Next I worked as a business data analyst, closer to the data itself. I wrote and tuned SQL queries behind our reporting pipelines to make the data more accurate. I built semantic models in Power BI and published 20+ dashboards that people could use on their own. I also automated recurring reports with VBA, which cut the manual work by about 50%.</p>
-    <p>Now I work in Business Intelligence, on the data engineering side. The work covers ETL/ELT pipelines based on Data Vault and Business Vault modeling, and data flows into Snowflake and other cloud platforms. This work prepares data for reporting and further analysis. I deal with deployments across DEV, UAT and PROD, write the technical and business documentation, and automate alerts and the scheduled distribution of reports.</p>
-    <p>A big part of the job is keeping those flows trustworthy. I monitor data quality, find the root cause when something breaks in production and fix it. I also work on the reporting end: connecting warehouse flows to semantic models and dashboards in Birst, and defining KPIs with stakeholders. My background in analysis helps me understand what people need from the data and how they use it.</p>
+    <p>Now I work in Business Intelligence, on the data engineering side. The work covers ETL/ELT pipelines based on Data Vault and Business Vault modeling, and data flows into Snowflake and other cloud platforms. The aim is to get analytics-ready data to the reporting layer reliably. I deal with deployments across DEV, UAT and PROD, write the technical and business documentation, and automate alerts and the scheduled distribution of reports.</p>
+    <p>A big part of the job is keeping those flows trustworthy. I monitor data quality, find the root cause when something breaks in production and fix it. I also work on the reporting end: connecting warehouse flows to semantic models and dashboards in Birst, and defining KPIs with stakeholders. Because of my analyst background, I try to build pipelines with the person using the data in mind.</p>
   </div>
   <div class="facts rv">
     <div><b>Data Vault 2.0</b><span>modeling experience</span></div>
@@ -205,10 +205,6 @@ footer a{margin:0 .8rem;white-space:nowrap;text-decoration:none}
     <div class="box skill rv">
       <h3>ETL / ELT &amp; Data Engineering</h3>
       <ul class="chips"><li>SQL</li><li>CTE</li><li>Stored Procedures</li><li>Query Optimization</li><li>ETL / ELT</li><li>Data Pipelines</li><li>Data Integration</li><li>Data Transformation</li><li>Pipeline Monitoring</li><li>Troubleshooting</li><li>Python</li><li>Pandas</li><li>NumPy</li><li>API</li><li>Automation / Scripting</li></ul>
-    </div>
-   <div class="box skill rv">
-      <h3>BI &amp; Semantic Layer</h3>
-      <ul class="chips"><li>Power BI</li><li>DAX</li><li>Row-Level Security</li><li>Incremental Refresh</li><li>Birst</li><li>Tableau</li><li>Looker</li><li>Looker Studio (Google Data Studio)</li><li>Semantic Modeling</li><li>Data Visualization</li><li>Reporting Automation</li><li>Excel</li><li>Power Query</li><li>VBA</li></ul>
     </div>
     <div class="box skill rv">
       <h3>Data Warehousing &amp; Modeling</h3>
@@ -227,12 +223,16 @@ footer a{margin:0 .8rem;white-space:nowrap;text-decoration:none}
       <ul class="chips"><li>Snowflake</li><li>Infor Cloud</li><li>GCP</li><li>BigQuery</li><li>AWS</li><li>Microsoft Fabric</li></ul>
     </div>
     <div class="box skill rv">
+      <h3>BI &amp; Semantic Layer</h3>
+      <ul class="chips"><li>Power BI</li><li>DAX</li><li>Row-Level Security</li><li>Incremental Refresh</li><li>Birst</li><li>Tableau</li><li>Looker</li><li>Looker Studio (Google Data Studio)</li><li>Semantic Modeling</li><li>Data Visualization</li><li>Reporting Automation</li><li>Excel</li><li>Power Query</li><li>VBA</li></ul>
+    </div>
+    <div class="box skill rv">
       <h3>Tools &amp; Ecosystem</h3>
       <ul class="chips"><li>Git</li><li>GitLab</li><li>PowerShell</li><li>DBeaver</li><li>SQL Server Management Studio (SSMS)</li><li>Visual Studio Code</li><li>Postman</li><li>Jira</li><li>Confluence</li><li>Lucidchart</li><li>SAP</li><li>Salesforce</li><li>ServiceNow</li><li>MS Access</li><li>Google Analytics 4</li></ul>
     </div>
     <div class="box skill rv">
-      <h3>Working Knowledge</h3>
-      <ul class="chips"><li>dbt</li><li>Apache Airflow</li><li>Databricks</li><li>Azure</li><li>Kafka</li><li>Spark</li><li>PySpark</li><li>Docker</li><li>Kubernetes</li><li>Redshift</li><li>AWS Lambda</li><li>Qlik</li></ul>
+      <h3>Working knowledge</h3>
+      <ul class="chips dim"><li>dbt</li><li>Apache Airflow</li><li>Databricks</li><li>Azure</li><li>Kafka</li><li>Spark</li><li>PySpark</li><li>Docker</li><li>Kubernetes</li><li>Redshift</li><li>AWS Lambda</li><li>Qlik</li></ul>
     </div>
     <div class="box skill rv">
       <h3>Languages</h3>

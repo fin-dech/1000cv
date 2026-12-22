@@ -261,9 +261,7 @@
       var cursor = document.getElementById("cursor");
       var enter = document.getElementById("enter");
 
-      /* Auto-scroll only until the visitor touches, scrolls or presses a key.
-         After that the script never moves the page, so it cannot fight the
-         browser's own scrolling or the show/hide of the toolbars. */
+
       var follow = true;
       function stopFollow() { follow = false; }
       ["touchstart", "wheel", "keydown", "mousedown"].forEach(function (type) {

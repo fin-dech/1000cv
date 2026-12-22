@@ -42,7 +42,7 @@
    .box{background:var(--panel);border:1px solid var(--line);padding:clamp(1rem,3vw,1.6rem)}
    
 
-   .hero{min-height:calc(100vh - 3.5rem);display:grid;grid-template-columns:1.2fr 1fr;
+   .hero{min-height:calc(100vh - 3.5rem);min-height:calc(100svh - 3.5rem);display:grid;grid-template-columns:1.2fr 1fr;
      gap:clamp(1.5rem,5vw,4rem);align-items:center;padding-top:3rem}
    .hero>div:first-child{background:var(--panel-soft);padding:clamp(1rem,3vw,1.6rem)}
    .hero h1{margin:0;font-size:clamp(2.2rem,7vw,4.4rem);line-height:1.05;letter-spacing:.03em}
@@ -172,17 +172,14 @@
        <div class="box skill rv">
          <h3>Data Analysis &amp; BI</h3>
          <ul class="chips"><li>Power BI</li><li>Power BI Service</li><li>DAX</li><li>Row-Level Security</li><li>Incremental Refresh</li><li>Tableau</li><li>Looker</li><li>Data Studio</li><li>Birst</li><li>Data Visualization</li><li>KPI Design</li><li>MS Excel</li><li>Pivot tables</li><li>Power Query</li><li>VBA</li></ul>
-         <p>Semantic models, dashboards and automated reporting for self-service analytics.</p>
        </div>
        <div class="box skill rv">
          <h3>Programming &amp; ETL</h3>
          <ul class="chips"><li>SQL</li><li>CTE</li><li>Query optimization</li><li>ETL</li><li>Data warehouse</li><li>Data Modeling</li><li>Dimensional Modeling</li><li>Star Schema</li><li>Data Lakehouse</li><li>Medallion Architecture</li><li>Data Quality</li><li>Data Validation</li><li>Python</li><li>Pandas</li><li>NumPy</li><li>API</li><li>Automation</li></ul>
-         <p>SQL for data warehouse and ETL work. Python for Pandas, NumPy, APIs and automation.</p>
        </div>
        <div class="box skill rv">
          <h3>Process Intelligence &amp; Modeling</h3>
          <ul class="chips"><li>Process analysis</li><li>Process mining</li><li>Data interpretation</li><li>KPI development</li><li>BPMN</li><li>UML</li></ul>
-         <p>From business issue to events, attributes, report and recommendation.</p>
        </div>
        <div class="box skill rv">
          <h3>Tools &amp; Platforms</h3>
@@ -245,11 +242,19 @@
      var ctx = canvas.getContext("2d");
      var chars = "0123456789%Σ".split("");   
      var size, cols, drops, W, H, last = 0, running = true, k = 1;
+     var coarse = matchMedia("(pointer: coarse)").matches;
+     var viewH;  /* visible viewport height; H is the allocated canvas height */
    
      function resize(){
+       var w = innerWidth;
+       var h = coarse ? Math.max(screen.width, screen.height) : innerHeight;
+       viewH = innerHeight;
+       /* touch: toolbar show/hide changes only viewH, so keep the canvas */
+       if (coarse && w === W && h === H) { onScroll(); return; }
        var dpr = Math.min(devicePixelRatio || 1, 2);
-       W = innerWidth; H = innerHeight;
+       W = w; H = h;
        canvas.width = W * dpr; canvas.height = H * dpr;
+       if (coarse) { canvas.style.width = W + "px"; canvas.style.height = H + "px"; }
        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
        size = W < 600 ? 28 : 22;               
        cols = Math.ceil(W / size);
@@ -259,7 +264,7 @@
      }
    
 
-     function onScroll(){ k = Math.max(0, 1 - scrollY / (H * 0.9)); }
+     function onScroll(){ k = Math.max(0, 1 - scrollY / (viewH * 0.9)); }
    
      function draw(t){
        if (!running) return;
@@ -278,7 +283,8 @@
              ? "rgba(191,255,208," + Math.min(1, a + 0.2) + ")"
              : "rgba(0,255,65," + a + ")";
            ctx.fillText(chars[(Math.random() * chars.length) | 0], i * size, y);
-           if (y > H && Math.random() > 0.98) drops[i] = 0;
+           /* viewH, not H: same drop cycle and density as before */
+           if (y > viewH && Math.random() > 0.98) drops[i] = 0;
            drops[i]++;
          }
        }

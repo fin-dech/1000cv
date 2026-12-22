@@ -40,14 +40,14 @@
       letter-spacing: 0.35em;
     }
 
-    /* TRANSMISJA */
+  
     .terminal {
       width: 100%;
       max-width: 38rem;
       margin: clamp(5rem, 16vh, 10rem) 0 0 clamp(0rem, 6vw, 3rem);
     }
 
-    /* telefon: tekst bez dodatkowego lewego marginesu, wyśrodkowany między równymi paddingami */
+  
     @media (max-width: 40rem) {
       .terminal { margin-left: 0; }
     }
@@ -76,7 +76,7 @@
     .cursor.done::after { display: none; }
     @keyframes blink { 50% { opacity: 0; } }
 
-    /* PRZYCISKI: trzy identyczne, w jednym rzędzie, wyśrodkowane */
+  
     .actions {
       display: flex;
       justify-content: center;
@@ -113,7 +113,7 @@
     }
     .btn:focus-visible { outline: 2px solid var(--green); outline-offset: 4px; }
 
-    /* STOPKA: na samym dole */
+
     footer {
       margin-top: auto;
       padding: 3rem 0 calc(env(safe-area-inset-bottom, 0px) + 2rem);
@@ -123,7 +123,7 @@
     footer a:hover, footer a:focus-visible { text-decoration: underline; outline: none; }
     footer a:focus-visible { outline: 2px solid var(--green); outline-offset: 4px; }
 
-    /* telefon: przyciski pionowo */
+  
     @media (max-width: 48rem) {
       .actions { flex-direction: column; align-items: center; gap: 1rem; }
       .btn { width: min(100%, 18rem); }
@@ -186,7 +186,7 @@
       });
     }
   
-    // Zamień tekst każdej linii na osobne litery
+  
     lines.forEach(function(line) {
       var hasCursor = line.contains(cursor);
       var text = line.textContent;
@@ -230,7 +230,7 @@
   
         line.classList.add("on");
   
-        // Kursor podąża za aktualnie wyświetlaną literą
+       
         line.insertBefore(cursor, chars[0] || null);
   
         for (var j = 0; j < chars.length; j++) {

@@ -20,7 +20,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:ui-monospace,"Ca
 a{color:var(--blue2)}
 a:focus-visible,button:focus-visible{outline:2px solid var(--amber);outline-offset:3px}
 
-/* NAWIGACJA */
+
 nav{position:sticky;top:0;z-index:10;display:flex;align-items:center;gap:.4rem 1.3rem;padding:.8rem clamp(1rem,4vw,2.5rem);padding-top:calc(env(safe-area-inset-top,0px) + .8rem);background:var(--bg);border-bottom:1px solid var(--line)}
 nav .home{font-weight:700;letter-spacing:.06em;text-decoration:none;color:var(--ink);margin-right:auto;white-space:nowrap}
 nav .home:hover{color:var(--blue2)}
@@ -29,17 +29,17 @@ nav a:not(.home):not(.route):hover{color:var(--blue2)}
 .route{font-size:.82rem;text-decoration:none;color:#00ff41;border:1px solid #00ff41;padding:0 .7em;white-space:nowrap}
 .route:hover{color:var(--bg);background:#00ff41;border-color:#00ff41}
 
-/* UKŁAD */
+
 main{padding-bottom:2rem}
 section{max-width:68rem;margin:0 auto;padding:4.5rem clamp(1rem,4vw,2.5rem) 1rem}
 h2{margin:0 0 1.6rem;font-size:clamp(1.5rem,4vw,2.2rem);letter-spacing:.04em;color:var(--ink)}
 h3{margin:0 0 .5rem;color:var(--blue2);font-size:1rem}
 p{margin:0 0 1rem}
 
-/* KARTY */
+
 .box{padding:clamp(1.1rem,3vw,1.7rem);background:var(--panel);border:1px solid var(--line)}
 
-/* HERO */
+
 .hero{min-height:calc(100vh - 3.5rem);min-height:calc(100svh - 3.5rem);display:grid;grid-template-columns:1fr 1.2fr;gap:clamp(1.5rem,5vw,4rem);align-items:center;padding-top:3rem}
 .cam{margin:0}
 .frame{position:relative;aspect-ratio:4/5;background:var(--panel);border:1px solid var(--line);overflow:hidden}
@@ -55,13 +55,13 @@ p{margin:0 0 1rem}
 .lead{max-width:52ch;font-size:1.05rem}
 .cta{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.6rem}
 
-/* PRZYCISKI */
+
 .btn{display:inline-block;padding:.6rem 1.2rem;border:1px solid var(--blue);color:var(--blue2);text-decoration:none}
 .btn:hover{color:var(--ink);border-color:var(--blue2)}
 .btn.solid{background:var(--blue);border-color:var(--blue);color:#04080d;font-weight:700}
 .btn.solid:hover{background:var(--blue2);border-color:var(--blue2);color:#04080d}
 
-/* ABOUT */
+
 .story{max-width:68ch}
 .story p{font-size:1.02rem}
 .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(11rem,1fr));gap:.8rem;margin-top:1.6rem}
@@ -69,14 +69,14 @@ p{margin:0 0 1rem}
 .facts b{display:block;font-size:1.05rem;color:var(--ink);line-height:1.4}
 .facts span{font-size:.85rem;color:var(--muted)}
 
-/* SKILLS */
+
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(17rem,1fr));gap:1.1rem}
 .chips{display:flex;flex-wrap:wrap;gap:.4rem;margin:0;padding:0;list-style:none}
 .chips li{padding:0 .6em;border:1px solid var(--line);font-size:.85rem}
 .chips.dim li{color:var(--muted)}
 .skill>p{font-size:.88rem;color:var(--muted);margin:.8rem 0 0}
 
-/* KONTAKT I STOPKA */
+
 .contact{text-align:center;padding-bottom:2rem}
 .contact p{max-width:46ch;margin-left:auto;margin-right:auto}
 .contact .cta{justify-content:center}
@@ -212,7 +212,7 @@ footer a{margin:0 .8rem;white-space:nowrap;text-decoration:none}
 
 <script>
 (function(){
-  /* E-mail składany dopiero w przeglądarce */
+
   var mail = document.getElementById("mail");
   var addr = ["alexandre.dehina", "yahoo.com"].join("@");
   mail.href = "mailto:" + addr;

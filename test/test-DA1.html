@@ -249,7 +249,7 @@
        var w = innerWidth;
        var h = coarse ? Math.max(screen.width, screen.height) : innerHeight;
        viewH = innerHeight;
-       /* touch: toolbar show/hide changes only viewH, so keep the canvas */
+     
        if (coarse && w === W && h === H) { onScroll(); return; }
        var dpr = Math.min(devicePixelRatio || 1, 2);
        W = w; H = h;

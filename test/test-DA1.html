@@ -244,7 +244,7 @@
      var chars = "0123456789%Σ".split("");   
      var size, cols, drops, W, H, last = 0, running = true, k = 1;
      var coarse = matchMedia("(pointer: coarse)").matches;
-     var viewH;  /* visible viewport height; H is the allocated canvas height */
+     var viewH;  
    
      function resize(){
        var w = innerWidth;
@@ -284,7 +284,7 @@
              ? "rgba(191,255,208," + Math.min(1, a + 0.2) + ")"
              : "rgba(0,255,65," + a + ")";
            ctx.fillText(chars[(Math.random() * chars.length) | 0], i * size, y);
-           /* viewH, not H: same drop cycle and density as before */
+         
            if (y > viewH && Math.random() > 0.98) drops[i] = 0;
            drops[i]++;
          }

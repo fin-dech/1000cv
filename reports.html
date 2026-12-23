@@ -114,9 +114,11 @@
     .btn:focus-visible { outline: 2px solid var(--green); outline-offset: 4px; }
 
 
+    /* Stały dolny odstęp: env(safe-area-inset-bottom) zmienia się, gdy pasek przeglądarki
+       się chowa lub pojawia, co przesuwało stopkę i zmieniało wysokość strony. */
     footer {
       margin-top: auto;
-      padding: 3rem 0 calc(env(safe-area-inset-bottom, 0px) + 2rem);
+      padding: 3rem 0 4rem;
       text-align: center;
     }
     footer a { color: var(--green); text-decoration: none; letter-spacing: 0.06em; font-size: 14px; }

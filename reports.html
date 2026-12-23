@@ -12,36 +12,12 @@
   <meta property="og:description" content="1000CV.com">
   <meta property="og:image" content="https://1000CV.com/img/og-image-final.png">
   <meta name="twitter:card" content="summary_large_image">
-  <script>
-    /* In-app browsers resize the whole window when their toolbar moves, so vh/svh change too.
-       On touch, measure the height once; measure again only when the width changes. */
-    (function () {
-      if (!window.matchMedia("(pointer: coarse)").matches) { return; }
-      var root = document.documentElement, width = 0;
-      function lock() {
-        if (innerWidth === width || !innerHeight) { return; }
-        width = innerWidth;
-        root.style.setProperty("--app-h", innerHeight + "px");
-        root.classList.add("vh-lock");
-      }
-      lock();
-      addEventListener("resize", lock);
-      addEventListener("orientationchange", function () {
-        setTimeout(function () { width = 0; lock(); }, 300);
-      });
-    })();
-  </script>
-
   <style>
     :root { --green: #00ff41; color-scheme: dark; }
     * { box-sizing: border-box; }
     html, body { margin: 0; background: #000; color: var(--green); }
 
     body {
-      min-height: 100vh;
-      min-height: 100svh;
-      display: flex;
-      flex-direction: column;
       padding: calc(env(safe-area-inset-top, 0px) + 2.5rem) 1.25rem 0;
       font-family: ui-monospace, "Cascadia Mono", "SF Mono", Menlo, Consolas, monospace;
       font-size: clamp(15px, 3.9vw, 20px);
@@ -64,7 +40,8 @@
     .terminal {
       width: 100%;
       max-width: 38rem;
-      margin: clamp(5rem, 16vh, 10rem) 0 0 clamp(0rem, 6vw, 3rem);
+      margin: 7rem 0 0 clamp(0rem, 6vw, 3rem);
+      display: flow-root;
     }
 
 
@@ -137,7 +114,6 @@
     /* Stały dolny odstęp: env(safe-area-inset-bottom) zmienia się, gdy pasek przeglądarki
        się chowa lub pojawia, co przesuwało stopkę i zmieniało wysokość strony. */
     footer {
-      margin-top: auto;
       padding: 3rem 0 4rem;
       text-align: center;
     }
@@ -156,8 +132,17 @@
       .line, .btn, .actions.show .btn { transition: none; }
     }
 
-    .vh-lock body { min-height: var(--app-h); }
-    .vh-lock .terminal { margin-top: clamp(5rem, calc(var(--app-h) * 0.16), 10rem); }
+    @media (pointer: coarse) and (min-width: 48rem) {
+      .terminal { margin-top: 10rem; }
+    }
+
+    /* Układ zależny od wysokości okna tylko przy myszce. Na dotyku strona ma
+       naturalną wysokość, więc pasek przeglądarki w aplikacji jej nie zmienia. */
+    @media (pointer: fine) {
+      body { min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; }
+      .terminal { margin-top: clamp(5rem, 16vh, 10rem); }
+      footer { margin-top: auto; }
+    }
   </style>
 
   <noscript>

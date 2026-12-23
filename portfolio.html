@@ -22,6 +22,26 @@
 
   <script>document.documentElement.classList.add("js");</script>
 
+  <script>
+    /* In-app browsers resize the whole window when their toolbar moves, so vh/svh change too.
+       On touch, measure the height once; measure again only when the width changes. */
+    (function () {
+      if (!window.matchMedia("(pointer: coarse)").matches) { return; }
+      var root = document.documentElement, width = 0;
+      function lock() {
+        if (innerWidth === width || !innerHeight) { return; }
+        width = innerWidth;
+        root.style.setProperty("--app-h", innerHeight + "px");
+        root.classList.add("vh-lock");
+      }
+      lock();
+      addEventListener("resize", lock);
+      addEventListener("orientationchange", function () {
+        setTimeout(function () { width = 0; lock(); }, 300);
+      });
+    })();
+  </script>
+
   <style>
     :root {
       --bg: #010a03;
@@ -490,6 +510,11 @@
       .red .pill {
         transform: rotate(0deg);
       }
+    }
+
+    .vh-lock .hero { min-height: var(--app-h); }
+    @media (prefers-reduced-motion: no-preference) {
+      .vh-lock .pin { min-height: calc(var(--app-h) * 0.7); }
     }
   </style>
 

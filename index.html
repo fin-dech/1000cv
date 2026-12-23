@@ -20,6 +20,26 @@
   <meta name="twitter:description" content="1000CV.com">
   <meta name="twitter:image" content="https://1000CV.com/img/og-image-final.png">
 
+  <script>
+    /* In-app browsers resize the whole window when their toolbar moves, so vh/svh change too.
+       On touch, measure the height once; measure again only when the width changes. */
+    (function () {
+      if (!window.matchMedia("(pointer: coarse)").matches) { return; }
+      var root = document.documentElement, width = 0;
+      function lock() {
+        if (innerWidth === width || !innerHeight) { return; }
+        width = innerWidth;
+        root.style.setProperty("--app-h", innerHeight + "px");
+        root.classList.add("vh-lock");
+      }
+      lock();
+      addEventListener("resize", lock);
+      addEventListener("orientationchange", function () {
+        setTimeout(function () { width = 0; lock(); }, 300);
+      });
+    })();
+  </script>
+
   <style>
     :root {
       --green: #00ff41;
@@ -187,6 +207,9 @@
         transition: none;
       }
     }
+
+    .vh-lock body { min-height: var(--app-h); }
+    .vh-lock .terminal { margin-top: clamp(5rem, calc(var(--app-h) * 0.16), 10rem); }
   </style>
 
   <noscript>
@@ -260,7 +283,6 @@
       var message = document.getElementById("message");
       var cursor = document.getElementById("cursor");
       var enter = document.getElementById("enter");
-
 
       var follow = true;
       function stopFollow() { follow = false; }

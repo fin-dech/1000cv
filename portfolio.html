@@ -22,26 +22,6 @@
 
   <script>document.documentElement.classList.add("js");</script>
 
-  <script>
-    /* In-app browsers resize the whole window when their toolbar moves, so vh/svh change too.
-       On touch, measure the height once; measure again only when the width changes. */
-    (function () {
-      if (!window.matchMedia("(pointer: coarse)").matches) { return; }
-      var root = document.documentElement, width = 0;
-      function lock() {
-        if (innerWidth === width || !innerHeight) { return; }
-        width = innerWidth;
-        root.style.setProperty("--app-h", innerHeight + "px");
-        root.classList.add("vh-lock");
-      }
-      lock();
-      addEventListener("resize", lock);
-      addEventListener("orientationchange", function () {
-        setTimeout(function () { width = 0; lock(); }, 300);
-      });
-    })();
-  </script>
-
   <style>
     :root {
       --bg: #010a03;
@@ -512,9 +492,18 @@
       }
     }
 
-    .vh-lock .hero { min-height: var(--app-h); }
-    @media (prefers-reduced-motion: no-preference) {
-      .vh-lock .pin { min-height: calc(var(--app-h) * 0.7); }
+    /* Dotyk: stałe wysokości, więc paski przeglądarki nie zmieniają układu. */
+    @media (pointer: coarse) {
+      .hero { min-height: 44rem; }
+      @media (prefers-reduced-motion: no-preference) { .pin { min-height: 31rem; } }
+    }
+    @media (pointer: coarse) and (min-width: 48rem) {
+      .hero { min-height: 60rem; }
+      @media (prefers-reduced-motion: no-preference) { .pin { min-height: 42rem; } }
+    }
+    @media (pointer: coarse) and (orientation: landscape) and (max-width: 60rem) {
+      .hero { min-height: 24rem; }
+      @media (prefers-reduced-motion: no-preference) { .pin { min-height: 18rem; } }
     }
   </style>
 
@@ -894,6 +883,8 @@
       function resize() {
         viewH = innerHeight;
 
+        /* touch: toolbar movement keeps the width, so leave the canvas alone */
+        if (coarse && canvas.clientWidth === W) { return; }
 
         canvas.style.height = "";
         var w = canvas.clientWidth;
@@ -902,8 +893,10 @@
         var sameWidth = w === W;
 
 
-        if (coarse && sameWidth) { h = Math.max(h, H); }
-        if (coarse) { canvas.style.height = h + "px"; }
+        if (coarse) {
+          h = Math.max(h, screen.height); /* spare height for hidden toolbars */
+          canvas.style.height = h + "px";
+        }
         if (sameWidth && h === H && dpr === D) { return; }
 
 

@@ -12,6 +12,26 @@
   <meta property="og:description" content="1000CV.com">
   <meta property="og:image" content="https://1000CV.com/img/og-image-final.png">
   <meta name="twitter:card" content="summary_large_image">
+  <script>
+    /* In-app browsers resize the whole window when their toolbar moves, so vh/svh change too.
+       On touch, measure the height once; measure again only when the width changes. */
+    (function () {
+      if (!window.matchMedia("(pointer: coarse)").matches) { return; }
+      var root = document.documentElement, width = 0;
+      function lock() {
+        if (innerWidth === width || !innerHeight) { return; }
+        width = innerWidth;
+        root.style.setProperty("--app-h", innerHeight + "px");
+        root.classList.add("vh-lock");
+      }
+      lock();
+      addEventListener("resize", lock);
+      addEventListener("orientationchange", function () {
+        setTimeout(function () { width = 0; lock(); }, 300);
+      });
+    })();
+  </script>
+
   <style>
     :root { --green: #00ff41; color-scheme: dark; }
     * { box-sizing: border-box; }
@@ -40,14 +60,14 @@
       letter-spacing: 0.35em;
     }
 
-  
+
     .terminal {
       width: 100%;
       max-width: 38rem;
       margin: clamp(5rem, 16vh, 10rem) 0 0 clamp(0rem, 6vw, 3rem);
     }
 
-  
+
     @media (max-width: 40rem) {
       .terminal { margin-left: 0; }
     }
@@ -76,7 +96,7 @@
     .cursor.done::after { display: none; }
     @keyframes blink { 50% { opacity: 0; } }
 
-  
+
     .actions {
       display: flex;
       justify-content: center;
@@ -125,7 +145,7 @@
     footer a:hover, footer a:focus-visible { text-decoration: underline; outline: none; }
     footer a:focus-visible { outline: 2px solid var(--green); outline-offset: 4px; }
 
-  
+
     @media (max-width: 48rem) {
       .actions { flex-direction: column; align-items: center; gap: 1rem; }
       .btn { width: min(100%, 18rem); }
@@ -135,6 +155,9 @@
       .cursor::after { animation: none; }
       .line, .btn, .actions.show .btn { transition: none; }
     }
+
+    .vh-lock body { min-height: var(--app-h); }
+    .vh-lock .terminal { margin-top: clamp(5rem, calc(var(--app-h) * 0.16), 10rem); }
   </style>
 
   <noscript>
@@ -176,42 +199,41 @@
     var lines = Array.from(document.querySelectorAll(".line"));
     var actions = document.getElementById("actions");
     var cursor = document.getElementById("cursor");
-  
+
     var START = 350;
     var CHAR_SPEED = 32;
     var LINE_PAUSE = 160;
     var BUTTON_DELAY = 350;
-  
+
     function sleep(ms) {
       return new Promise(function(resolve) {
         setTimeout(resolve, ms);
       });
     }
-  
-  
+
     lines.forEach(function(line) {
       var hasCursor = line.contains(cursor);
       var text = line.textContent;
-  
+
       line.textContent = "";
-  
+
       Array.from(text).forEach(function(char) {
         var span = document.createElement("span");
         span.className = "ch";
         span.textContent = char;
         line.appendChild(span);
       });
-  
+
       if (hasCursor) {
         line.appendChild(cursor);
       }
     });
-  
+
     function finish() {
       cursor.classList.add("done");
       actions.classList.add("show");
     }
-  
+
     if (reduce) {
       lines.forEach(function(line) {
         line.classList.add("on");
@@ -222,32 +244,31 @@
       finish();
       return;
     }
-  
+
     async function run() {
       await sleep(START);
-  
+
       for (var i = 0; i < lines.length; i++) {
         var line = lines[i];
         var chars = line.querySelectorAll(".ch");
-  
+
         line.classList.add("on");
-  
-       
+
         line.insertBefore(cursor, chars[0] || null);
-  
+
         for (var j = 0; j < chars.length; j++) {
           chars[j].classList.add("on");
           chars[j].after(cursor);
           await sleep(CHAR_SPEED);
         }
-  
+
         await sleep(LINE_PAUSE);
       }
-  
+
       await sleep(BUTTON_DELAY);
       finish();
     }
-  
+
     run();
   })();
 </script>

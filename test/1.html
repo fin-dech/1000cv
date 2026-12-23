@@ -299,6 +299,7 @@
       row-gap: 0.5rem;
       align-items: start;
     }
+    .shots img { aspect-ratio: auto 16 / 9; }
     .shots .cap { margin: 0; text-align: center; font-size: clamp(0.7rem, 2.4vw, 0.9rem); color: var(--muted); }
 
     .lightbox {
@@ -464,14 +465,24 @@
       text-decoration: none;
     }
 
-
     footer a[href="/test/test-reports"] {
-    text-decoration: none;
-    }  
+      display: inline-block;
+      margin: 0.6rem 0 1rem;
+      padding: 0.7rem 1.4rem;
+      border: 1px solid var(--green);
+      color: var(--green);
+      background: rgba(0, 255, 65, 0.1);
+      text-decoration: none;
+    }
+    footer a[href="/test/test-reports"]:hover,
+    footer a[href="/test/test-reports"]:focus-visible { background: rgba(0, 255, 65, 0.22); }
+    footer a[href="/test/test-reports"]:focus-visible { outline: 2px solid var(--green); outline-offset: 3px; }
 
-    footer a:hover,
-    footer a:focus-visible {
-        text-decoration: underline;
+    footer #mail:hover,
+    footer #mail:focus-visible,
+    footer #mail-address:hover,
+    footer #mail-address:focus-visible {
+      text-decoration: underline;
     }
 
     @media (max-width: 34rem) {
@@ -552,7 +563,7 @@
     <section class="panel wide shot" aria-label="The Overview">
       <figure>
         <button class="zoom" type="button" aria-label="Enlarge the Overview report page">
-          <img src="/img/pbi-overview.png" alt="Power BI report page Overview: applications per quarter, invitation rate per quarter and recruitment outcome per quarter" loading="lazy"
+          <img src="/img/pbi-overview.png" alt="Power BI report page Overview: applications per quarter, invitation rate per quarter and recruitment outcome per quarter" loading="lazy" decoding="async"
                onerror="this.closest('figure').classList.add('missing')">
         </button>
         <div class="ph">Screenshot placeholder: add img/pbi-overview.png</div>
@@ -597,7 +608,7 @@
 
       <figure>
         <button class="zoom" type="button" aria-label="Enlarge the Process report page">
-          <img src="/img/pbi-process.png" alt="Power BI report page Process: where applications ended, how responses were closed, invited cases and cases that reached Stage 2 and beyond" loading="lazy"
+          <img src="/img/pbi-process.png" alt="Power BI report page Process: where applications ended, how responses were closed, invited cases and cases that reached Stage 2 and beyond" loading="lazy" decoding="async"
                onerror="this.closest('figure').classList.add('missing')">
         </button>
         <div class="ph">Screenshot placeholder: add img/pbi-process.png</div>
@@ -633,7 +644,7 @@
     <section class="panel wide shot" aria-label="The Segments">
       <figure>
         <button class="zoom" type="button" aria-label="Enlarge the Segments report page">
-          <img src="/img/pbi-segments.png" alt="Power BI report page Segments: silence by job category, company type, website and position, with 95% confidence intervals" loading="lazy"
+          <img src="/img/pbi-segments.png" alt="Power BI report page Segments: silence by job category, company type, website and position, with 95% confidence intervals" loading="lazy" decoding="async"
                onerror="this.closest('figure').classList.add('missing')">
         </button>
         <div class="ph">Screenshot placeholder: add img/pbi-segments.png</div>
@@ -743,13 +754,13 @@
         <h3>POWER BI</h3>
         <div class="shots">
           <button class="zoom" type="button" aria-label="Enlarge Power BI Overview">
-            <img src="/img/pbi-overview.png" alt="Power BI report page Overview" loading="lazy">
+            <img data-src="/img/pbi-overview.png" alt="Power BI report page Overview" decoding="async">
           </button>
           <button class="zoom" type="button" aria-label="Enlarge Power BI Process">
-            <img src="/img/pbi-process.png" alt="Power BI report page Process" loading="lazy">
+            <img data-src="/img/pbi-process.png" alt="Power BI report page Process" decoding="async">
           </button>
           <button class="zoom" type="button" aria-label="Enlarge Power BI Segments">
-            <img src="/img/pbi-segments.png" alt="Power BI report page Segments" loading="lazy">
+            <img data-src="/img/pbi-segments.png" alt="Power BI report page Segments" decoding="async">
           </button>
           <p class="cap">Overview</p>
           <p class="cap">Process</p>
@@ -761,13 +772,13 @@
         <h3>TABLEAU</h3>
         <div class="shots">
           <button class="zoom" type="button" aria-label="Enlarge Tableau Overview">
-            <img src="/img/tableau-overview.png" alt="Tableau dashboard Overview" loading="lazy">
+            <img data-src="/img/tableau-overview.png" alt="Tableau dashboard Overview" decoding="async">
           </button>
           <button class="zoom" type="button" aria-label="Enlarge Tableau Process">
-            <img src="/img/tableau-process.png" alt="Tableau dashboard Process" loading="lazy">
+            <img data-src="/img/tableau-process.png" alt="Tableau dashboard Process" decoding="async">
           </button>
           <button class="zoom" type="button" aria-label="Enlarge Tableau Segments">
-            <img src="/img/tableau-segments.png" alt="Tableau dashboard Segments" loading="lazy">
+            <img data-src="/img/tableau-segments.png" alt="Tableau dashboard Segments" decoding="async">
           </button>
           <p class="cap">Overview</p>
           <p class="cap">Process</p>
@@ -779,13 +790,13 @@
         <h3>DATA STUDIO</h3>
         <div class="shots">
           <button class="zoom" type="button" aria-label="Enlarge Data Studio Overview">
-            <img src="/img/ds-overview.png" alt="Data Studio report page Overview" loading="lazy">
+            <img data-src="/img/ds-overview.png" alt="Data Studio report page Overview" decoding="async">
           </button>
           <button class="zoom" type="button" aria-label="Enlarge Data Studio Process">
-            <img src="/img/ds-process.png" alt="Data Studio report page Process" loading="lazy">
+            <img data-src="/img/ds-process.png" alt="Data Studio report page Process" decoding="async">
           </button>
           <button class="zoom" type="button" aria-label="Enlarge Data Studio Segments">
-            <img src="/img/ds-segments.png" alt="Data Studio report page Segments" loading="lazy">
+            <img data-src="/img/ds-segments.png" alt="Data Studio report page Segments" decoding="async">
           </button>
           <p class="cap">Overview</p>
           <p class="cap">Process</p>
@@ -852,24 +863,25 @@
       var chars = "アイウエオカキクケコサシスセソタチツテトナニヌネノ0123456789".split("");
       var size = 16, cols, drops, last = 0;
       var coarse = window.matchMedia("(pointer: coarse)").matches;
-      var W, H, D, viewH; 
+      var lightbox = document.getElementById("lightbox");
+      var W, H, D, viewH;
 
       function resize() {
-        viewH = innerHeight; 
+        viewH = innerHeight;
 
-       
+
         canvas.style.height = "";
         var w = canvas.clientWidth;
         var h = canvas.clientHeight;
         var dpr = Math.min(window.devicePixelRatio || 1, 2);
         var sameWidth = w === W;
 
-    
+
         if (coarse && sameWidth) { h = Math.max(h, H); }
         if (coarse) { canvas.style.height = h + "px"; }
         if (sameWidth && h === H && dpr === D) { return; }
 
-    
+
         var old = null;
         if (sameWidth) {
           old = canvas.cloneNode();
@@ -895,7 +907,7 @@
       }
 
       function draw(t) {
-        if (t - last > 55) {
+        if (t - last > 55 && !lightbox.classList.contains("open")) {
           last = t;
           ctx.fillStyle = "rgba(1, 10, 3, 0.12)";
           ctx.fillRect(0, 0, W, H);
@@ -904,7 +916,7 @@
           for (var i = 0; i < cols; i++) {
             var y = drops[i] * size;
             ctx.fillStyle = Math.random() > 0.96 ? "#d8ffe2" : "#00b82e";
-            ctx.fillText(chars[(Math.random() * chars.length) | 0], i * size, y);
+            if (y < H + size) { ctx.fillText(chars[(Math.random() * chars.length) | 0], i * size, y); }
             if (y > viewH && Math.random() > 0.975) { drops[i] = 0; }
             drops[i]++;
           }
@@ -1000,7 +1012,6 @@
         });
       }
 
-      var lightbox = document.getElementById("lightbox");
       var lightImg = lightbox.querySelector("img");
       var closeBtn = document.getElementById("lbClose");
       var lastFocus = null;
@@ -1009,11 +1020,11 @@
         btn.addEventListener("click", function () {
           var img = btn.querySelector("img");
           lastFocus = btn;
-          lightImg.src = img.src;
+          lightImg.src = img.src || img.dataset.src;
           lightImg.alt = img.alt;
           lightbox.classList.add("open");
           var root = document.documentElement;
-    
+
           if (innerWidth > root.clientWidth) { root.style.scrollbarGutter = "stable"; }
           root.classList.add("lb-open");
           lightbox.scrollTop = 0;
@@ -1039,14 +1050,23 @@
         if (e.key === "Escape" && lightbox.classList.contains("open")) { closeLightbox(); }
       });
 
-      var tools = document.querySelector(".tool").parentNode;
+
+      function loadRow(row) {
+        row.querySelectorAll("img[data-src]").forEach(function (img) {
+          img.src = img.dataset.src;
+          img.removeAttribute("data-src");
+        });
+      }
+      var rows = document.querySelectorAll(".tool");
       if ("IntersectionObserver" in window) {
         var vo = new IntersectionObserver(function (entries) {
-          if (!entries.some(function (e) { return e.isIntersecting; })) { return; }
-          tools.querySelectorAll(".shots img").forEach(function (img) { img.loading = "eager"; });
-          vo.disconnect();
-        }, { rootMargin: "800px 0px" });
-        vo.observe(tools);
+          entries.forEach(function (e) {
+            if (e.isIntersecting) { loadRow(e.target); vo.unobserve(e.target); }
+          });
+        }, { rootMargin: "600px 0px" });
+        rows.forEach(function (row) { vo.observe(row); });
+      } else {
+        rows.forEach(loadRow);
       }
     })();
   </script>

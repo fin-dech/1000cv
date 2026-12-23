@@ -111,8 +111,7 @@
     .btn:focus-visible { outline: 2px solid var(--green); outline-offset: 4px; }
 
 
-    /* Stały dolny odstęp: env(safe-area-inset-bottom) zmienia się, gdy pasek przeglądarki
-       się chowa lub pojawia, co przesuwało stopkę i zmieniało wysokość strony. */
+
     footer {
       padding: 3rem 0 4rem;
       text-align: center;
@@ -136,8 +135,7 @@
       .terminal { margin-top: 10rem; }
     }
 
-    /* Układ zależny od wysokości okna tylko przy myszce. Na dotyku strona ma
-       naturalną wysokość, więc pasek przeglądarki w aplikacji jej nie zmienia. */
+
     @media (pointer: fine) {
       body { min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; }
       .terminal { margin-top: clamp(5rem, 16vh, 10rem); }

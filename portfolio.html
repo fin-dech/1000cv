@@ -492,7 +492,7 @@
       }
     }
 
-    /* Dotyk: stałe wysokości, więc paski przeglądarki nie zmieniają układu. */
+
     @media (pointer: coarse) {
       .hero { min-height: 44rem; }
       @media (prefers-reduced-motion: no-preference) { .pin { min-height: 31rem; } }
@@ -883,7 +883,7 @@
       function resize() {
         viewH = innerHeight;
 
-        /* touch: toolbar movement keeps the width, so leave the canvas alone */
+
         if (coarse && canvas.clientWidth === W) { return; }
 
         canvas.style.height = "";
@@ -894,7 +894,7 @@
 
 
         if (coarse) {
-          h = Math.max(h, screen.height); /* spare height for hidden toolbars */
+          h = Math.max(h, screen.height); 
           canvas.style.height = h + "px";
         }
         if (sameWidth && h === H && dpr === D) { return; }

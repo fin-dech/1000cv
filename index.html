@@ -20,26 +20,6 @@
   <meta name="twitter:description" content="1000CV.com">
   <meta name="twitter:image" content="https://1000CV.com/img/og-image-final.png">
 
-  <script>
-    /* In-app browsers resize the whole window when their toolbar moves, so vh/svh change too.
-       On touch, measure the height once; measure again only when the width changes. */
-    (function () {
-      if (!window.matchMedia("(pointer: coarse)").matches) { return; }
-      var root = document.documentElement, width = 0;
-      function lock() {
-        if (innerWidth === width || !innerHeight) { return; }
-        width = innerWidth;
-        root.style.setProperty("--app-h", innerHeight + "px");
-        root.classList.add("vh-lock");
-      }
-      lock();
-      addEventListener("resize", lock);
-      addEventListener("orientationchange", function () {
-        setTimeout(function () { width = 0; lock(); }, 300);
-      });
-    })();
-  </script>
-
   <style>
     :root {
       --green: #00ff41;
@@ -58,8 +38,6 @@
     }
 
     body {
-      min-height: 100vh;
-      min-height: 100svh;
       padding:
         calc(env(safe-area-inset-top, 0px) + 2.5rem)
         1.25rem
@@ -83,7 +61,7 @@
 
     .terminal {
       max-width: 46rem;
-      margin: clamp(5rem, 16vh, 10rem) 0 0 clamp(0rem, 6vw, 3rem);
+      margin: 7rem 0 0 clamp(0rem, 6vw, 3rem);
     }
 
     @media (max-width: 40rem) {
@@ -208,8 +186,22 @@
       }
     }
 
-    .vh-lock body { min-height: var(--app-h); }
-    .vh-lock .terminal { margin-top: clamp(5rem, calc(var(--app-h) * 0.16), 10rem); }
+
+    @media (pointer: coarse) {
+      body { padding-bottom: 3rem; }
+    }
+    @media (pointer: coarse) and (min-width: 48rem) {
+      .terminal { margin-top: 10rem; }
+    }
+    @media (pointer: coarse) and (orientation: landscape) and (max-width: 60rem) {
+      .terminal { margin-top: 5rem; }
+    }
+
+   
+    @media (pointer: fine) {
+      body { min-height: 100vh; min-height: 100svh; }
+      .terminal { margin-top: clamp(5rem, 16vh, 10rem); }
+    }
   </style>
 
   <noscript>

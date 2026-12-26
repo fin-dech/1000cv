@@ -251,7 +251,7 @@
 
     .zoom { display: block; width: 100%; padding: 0; background: none; border: 1px solid var(--dim); cursor: zoom-in; }
     .zoom:focus-visible { outline: 2px solid var(--green); outline-offset: 3px; }
-    .zoom img { display: block; width: 100%; height: auto; }
+    .zoom img { display: block; max-width: 100%; height: auto; }
     figcaption { margin-top: 0.6rem; font-size: 0.9rem; color: var(--muted); }
 
     .ph { display: none; aspect-ratio: 16 / 9; align-items: center; justify-content: center; text-align: center; padding: 1rem; color: var(--muted); border: 1px dashed var(--dim); }
@@ -276,12 +276,6 @@
       margin: 0 auto;
     }
 
-    .panel.shot .zoom img {
-      width: auto;
-      max-width: 100%;
-      height: auto;
-    }
-
     .panel.shot figcaption {
       width: 0;
       min-width: 100%;
@@ -299,7 +293,7 @@
       row-gap: 0.5rem;
       align-items: start;
     }
-    .shots img { aspect-ratio: auto 16 / 9; }
+    .shots img { width: 100%; aspect-ratio: auto 16 / 9; }
     .shots .cap { margin: 0; text-align: center; font-size: clamp(0.7rem, 2.4vw, 0.9rem); color: var(--muted); }
 
     .lightbox {
@@ -577,7 +571,7 @@
     <section class="panel wide shot" aria-label="The Overview">
       <figure>
         <button class="zoom" type="button" aria-label="Enlarge the Overview report page">
-          <img src="/img/pbi-overview.png" alt="Power BI report page Overview: applications per quarter, invitation rate per quarter and recruitment outcome per quarter" loading="lazy" decoding="async"
+          <img src="/img/pbi-overview.png" width="1313" height="736" alt="Power BI report page Overview: applications per quarter, invitation rate per quarter and recruitment outcome per quarter" loading="lazy" decoding="async"
                onerror="this.closest('figure').classList.add('missing')">
         </button>
         <div class="ph">Screenshot placeholder: add img/pbi-overview.png</div>
@@ -622,7 +616,7 @@
 
       <figure>
         <button class="zoom" type="button" aria-label="Enlarge the Process report page">
-          <img src="/img/pbi-process.png" alt="Power BI report page Process: where applications ended, how responses were closed, invited cases and cases that reached Stage 2 and beyond" loading="lazy" decoding="async"
+          <img src="/img/pbi-process.png" width="1314" height="736" alt="Power BI report page Process: where applications ended, how responses were closed, invited cases and cases that reached Stage 2 and beyond" loading="lazy" decoding="async"
                onerror="this.closest('figure').classList.add('missing')">
         </button>
         <div class="ph">Screenshot placeholder: add img/pbi-process.png</div>
@@ -658,7 +652,7 @@
     <section class="panel wide shot" aria-label="The Segments">
       <figure>
         <button class="zoom" type="button" aria-label="Enlarge the Segments report page">
-          <img src="/img/pbi-segments.png" alt="Power BI report page Segments: silence by job category, company type, website and position, with 95% confidence intervals" loading="lazy" decoding="async"
+          <img src="/img/pbi-segments.png" width="1316" height="738" alt="Power BI report page Segments: silence by job category, company type, website and position, with 95% confidence intervals" loading="lazy" decoding="async"
                onerror="this.closest('figure').classList.add('missing')">
         </button>
         <div class="ph">Screenshot placeholder: add img/pbi-segments.png</div>
@@ -875,7 +869,7 @@
       var canvas = document.getElementById("rain");
       var ctx = canvas.getContext("2d");
       var chars = "アイウエオカキクケコサシスセソタチツテトナニヌネノ0123456789".split("");
-      var size = 16, cols, drops, last = 0;
+      var size = 16, cols, drops = [], last = 0;
       var coarse = window.matchMedia("(pointer: coarse)").matches;
       var lightbox = document.getElementById("lightbox");
       var W, H, D, viewH;
@@ -890,18 +884,17 @@
         var w = canvas.clientWidth;
         var h = canvas.clientHeight;
         var dpr = Math.min(window.devicePixelRatio || 1, 2);
-        var sameWidth = w === W;
 
 
         if (coarse) {
           h = Math.max(h, screen.height); 
           canvas.style.height = h + "px";
         }
-        if (sameWidth && h === H && dpr === D) { return; }
+        if (w === W && h === H && dpr === D) { return; }
 
 
         var old = null;
-        if (sameWidth) {
+        if (W && H) {
           old = canvas.cloneNode();
           old.getContext("2d").drawImage(canvas, 0, 0);
         }
@@ -918,10 +911,11 @@
 
         if (old) {
           ctx.drawImage(old, 0, 0, old.width / oldDpr, old.height / oldDpr);
-        } else {
-          cols = Math.ceil(W / size);
-          drops = Array.from({ length: cols }, function () { return Math.random() * -50; });
         }
+
+        // keep existing drops, only add the missing columns
+        cols = Math.ceil(W / size);
+        while (drops.length < cols) { drops.push(Math.random() * -50); }
       }
 
       function draw(t) {

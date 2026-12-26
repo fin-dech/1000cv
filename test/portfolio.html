@@ -338,7 +338,7 @@
     }
     .lb-close:focus-visible { outline: 2px solid var(--green); outline-offset: 3px; }
 
-    footer { padding: 5rem 1.2rem 3rem; text-align: center; color: var(--muted); background: var(--bg); }
+    footer { padding: 5rem 1.2rem calc(env(safe-area-inset-bottom, 0px) + 3rem); text-align: center; color: var(--muted); background: var(--bg); }
     footer p { margin: 0.5rem 0; }
 
     .choice { padding: 5rem 0 4rem; }

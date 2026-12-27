@@ -31,11 +31,21 @@
     }
 
     html,
-    body {
-      margin: 0;
-      background: #000000;
-      color: var(--green);
-    }
+    html {
+  margin: 0;
+  min-height: 100%;
+  background: #000000;
+  overflow-anchor: none;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100svh;
+  background: #000000;
+  color: var(--green);
+  overflow-anchor: none;
+}
 
     body {
       padding:

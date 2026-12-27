@@ -23,6 +23,7 @@
   <style>
     :root {
       --green: #00ff41;
+      --gap-top: 7rem;
       color-scheme: dark;
     }
 
@@ -37,7 +38,22 @@
       color: var(--green);
     }
 
+
+    html {
+      height: 100%;
+      overflow: hidden;
+      overscroll-behavior: none;
+    }
+
+ 
     body {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden auto;
+      overscroll-behavior: none;
+      scrollbar-width: none;
       padding:
         calc(env(safe-area-inset-top, 0px) + 2.5rem)
         1.25rem
@@ -45,6 +61,22 @@
       font-family: ui-monospace, "Cascadia Mono", "SF Mono", Menlo, Consolas, monospace;
       font-size: clamp(15px, 3.9vw, 20px);
       line-height: 1.7;
+    }
+
+    body::-webkit-scrollbar {
+      display: none;
+    }
+
+    
+    body::before {
+      content: "";
+      flex: 0 1 var(--gap-top);
+      min-height: 3rem;
+    }
+
+    .gap {
+      flex: 0 1000 4.9rem;
+      min-height: 0.5rem;
     }
 
     h1 {
@@ -60,8 +92,9 @@
     }
 
     .terminal {
+      flex: none;
       max-width: 46rem;
-      margin: 7rem 0 0 clamp(0rem, 6vw, 3rem);
+      margin: 0 0 0 clamp(0rem, 6vw, 3rem);
     }
 
     @media (max-width: 40rem) {
@@ -118,7 +151,7 @@
     }
 
     .action {
-      margin: 6rem auto 0;
+      flex: none;
       text-align: center;
     }
 
@@ -186,33 +219,18 @@
       }
     }
 
-
     @media (pointer: coarse) {
       body { padding-bottom: 3rem; }
     }
     @media (pointer: coarse) and (min-width: 48rem) {
-      .terminal { margin-top: 10rem; }
+      :root { --gap-top: 10rem; }
     }
     @media (pointer: coarse) and (orientation: landscape) and (max-width: 60rem) {
-      .terminal { margin-top: 5rem; }
+      :root { --gap-top: 5rem; }
     }
-
-   
     @media (pointer: fine) {
-      body { min-height: 100vh; min-height: 100svh; }
-      .terminal { margin-top: clamp(5rem, 16vh, 10rem); }
+      :root { --gap-top: clamp(5rem, 16vh, 10rem); }
     }
-
-    html {
-      overflow-y: scroll !important;
-      scrollbar-gutter: stable;
-    }
-    
-    body {
-      overflow-x: hidden;
-    }
-
-    
   </style>
 
   <noscript>
@@ -260,6 +278,8 @@
 
   </main>
 
+  <div class="gap" aria-hidden="true"></div>
+
   <div class="action">
     <a class="enter" id="enter" href="https://1000CV.com/portfolio.html">[ ENTER THE MATRIX ]</a>
   </div>
@@ -286,7 +306,6 @@
       var message = document.getElementById("message");
       var cursor = document.getElementById("cursor");
       var enter = document.getElementById("enter");
-
 
       function sleep(ms) {
         return new Promise(function (resolve) {
@@ -354,7 +373,6 @@
 
         cursor.classList.add("done");
         enter.classList.add("show");
-
       }
 
       function showEverything() {

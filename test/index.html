@@ -276,11 +276,6 @@
       var cursor = document.getElementById("cursor");
       var enter = document.getElementById("enter");
 
-      var follow = true;
-      function stopFollow() { follow = false; }
-      ["touchstart", "wheel", "keydown", "mousedown"].forEach(function (type) {
-        addEventListener(type, stopFollow, { passive: true, once: true });
-      });
 
       function sleep(ms) {
         return new Promise(function (resolve) {
